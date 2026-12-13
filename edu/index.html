@@ -4379,34 +4379,6 @@ function updatePurse(){
   var el=document.getElementById("ptTotal"); if(el) el.textContent=fmt(totalPoints());
 }
 
-/* ---------- 2단: 중·고등 학년 고르기 ---------- */
-function renderStage(st){
-  showOnly(viewGrade); backBtn.hidden=false; setTabs("tree"); setTier(st+"1");
-  var label=st==="m"?"중등":"고등";
-  var grades=GR.filter(function(g){return g.stage===(st==="m"?"mid":"high");});
-  setCrumbs([{n:"큰 나무",p:""}],label);
-  var tot=UNITS.filter(function(u){return u.g.charAt(0)===st;}).length;
-  var dn=doneUnits().filter(function(u){return u.g.charAt(0)===st;}).length;
-  var html='<div class="vhead"><div class="vk">2단 · '+label+' 가지</div><h2>'+label+' 가지</h2>'+
-    '<p>'+label+'은 학년별로 과목 구성이 달라요. 학년을 고르면 1~4분기 단원 지도가 펼쳐집니다. <b>'+dn+'/'+tot+'</b> 완료.</p></div>'+
-    centerNode("","학년 고르기",label,st==="m"?"줄기가 굵어지는 시기":"열매를 고르는 시기")+
-    '<div class="branch"><svg class="branch-svg" aria-hidden="true"></svg><div class="subj-grid">';
-  grades.forEach(function(g){
-    var s=SUBS[g.k]||[];
-    var n=UNITS.filter(function(u){return u.g===g.k;}).length, d=gradeDone(g.k).length;
-    html+='<button class="subj" data-nav="'+g.k+'">'+
-      '<span class="sicon gnum">'+esc(g.n.replace(/[^0-9]/g,""))+'</span>'+
-      '<span style="min-width:0"><span class="sname">'+esc(g.n)+'</span>'+
-      '<span class="sdesc">'+s.map(function(x){return x.n;}).join(" · ")+'</span></span>'+
-      '<span class="sright"><span class="scount">'+d+'/'+n+' 단원</span>'+
-      '<span class="bar"><i style="width:'+(n?Math.round(d/n*100):0)+'%"></i></span><span class="arrow">→</span></span></button>';
-  });
-  html+='</div></div>';
-  html+='<div class="grade-note" style="margin-top:14px">📌 '+label+' 교육과정과 교과서는 학교·출판사에 따라 단원 순서가 달라요. 여기서는 대표 흐름으로 정리했습니다. <button class="btn mini" data-nav="free" style="margin-left:4px">🎁 무료 꿀사이트</button></div>';
-  viewGrade.innerHTML=html;
-  requestAnimationFrame(function(){ afterRender(viewGrade); });
-}
-
 /* ---------- 마인드맵 공통 ---------- */
 var MM_PAL=["#C0392B","#1F6FB2","#2E7D4F","#8A5B33","#6A4C93","#A9761A","#2F6B6B","#9C3A54"];
 var MM_CHIP=["#FEF3C7","#DCEEFB","#DCF0DF","#FBE4D5","#EAE2F6","#F6EBC9","#D9EFEC","#F8DBE4"];
