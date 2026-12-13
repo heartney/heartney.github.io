@@ -4516,10 +4516,11 @@ function readStep(u){
   var ps=PASSAGES[u.id];
   if(!ps) return visualStep(u);
   var poem=(ps.kind==="동시"||ps.kind==="동요");
+  var draw=(ps.kind==="그림 학습");
   var lines=(ps.lines||[]).map(function(l){ return '<span class="pv">'+esc(l)+'</span>'; }).join("");
   var tr=ps.tr?'<div class="ptr">'+ps.tr.map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div>':'';
   var art=artOf(ps.art,ps.args);
-  return '<div class="fstep sread"><div class="fhead"><span class="fno">Step 1</span><b>'+(poem?'지문 읽기':'지문 읽고 그림 보기')+'</b><span class="ftime">3번 읽기 · 3분</span></div>'+
+  return '<div class="fstep sread"><div class="fhead"><span class="fno">Step 1</span><b>'+(poem?'지문 읽기':(draw?'그림 보고 읽기':'지문 읽고 그림 보기'))+'</b><span class="ftime">'+(draw?'3번 보기 · 3분':'3번 읽기 · 3분')+'</span></div>'+
     '<div class="readwrap">'+
       (art?'<figure class="readart">'+art+'</figure>':'')+
       '<div class="pbox '+(poem?'poem':'book')+'">'+
