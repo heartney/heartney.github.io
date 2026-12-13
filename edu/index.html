@@ -197,13 +197,15 @@
   .stat .u{font-size:12px;color:var(--ink2);font-family:var(--hand)}
 
   /* ---------- 큰 나무: 수채화 원화 + 팻말 ---------- */
-  .tree-stage{position:relative;width:100%;max-width:780px;margin:12px auto 0;aspect-ratio:900/1200}
+  .tree-stage{position:relative;width:100%;max-width:780px;margin:18px auto 2px;aspect-ratio:900/1200}
   .tree-stage:before{
     content:"";position:absolute;inset:7% 0 1%;z-index:-1;pointer-events:none;
     background:radial-gradient(58% 48% at 50% 62%,rgba(247,231,187,.55),rgba(247,231,187,0) 72%);
     filter:blur(12px)
   }
-  .tree-photo{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px;
+  .tree-photo{display:block;width:100%;height:100%;object-fit:contain;border-radius:14px;
+    border:1px solid rgba(255,253,247,.75);
+    box-shadow:0 24px 60px -24px rgba(122,92,48,.55),0 4px 14px -6px rgba(122,92,48,.22);
     filter:saturate(1.07) contrast(1.03);-webkit-user-drag:none;user-select:none}
 
   .tnode{
@@ -908,9 +910,8 @@
     <div class="hero">
       <div class="kicker"><i></i>2026.12 · sketch note no.1</div>
       <h1>큰 배움의 나무,<br><span class="hl">1페이지 생각 통장</span></h1>
-      <p class="lede">뿌리(유아)에서 줄기(초1~6), 가지(중등·고등)까지 <b>나무를 타고 내려가면</b> 단원 하나가 나옵니다.
-        단원마다 딱 한 페이지 — 핵심 3줄, 검증된 무료 사이트, 사고력·하브루타·IB 질문, 그리고 공책 사진과 도장.
-        완료한 만큼 나무에 <b>열매</b>가 달립니다.</p>
+      <p class="lede">뿌리(유아)에서 초1~6, 중등·고등까지 <b>나무를 타고 내려가면</b> 단원 하나가 나옵니다.
+        단원마다 딱 한 페이지 — 지문·그림·연습·질문까지, 끝낸 만큼 나무에 <b>열매</b>가 달려요.</p>
       <div class="stats" id="treeStats"></div>
       <a class="hero-pack" href="https://www.postype.com/@heartney20" target="_blank" rel="noopener">
         <span class="hp-ico" aria-hidden="true">📚</span>
@@ -4563,7 +4564,7 @@ function renderUnit(gk,sk,uid){
       '<button class="btn mini" data-act="parent">📘 부모용 지도책</button>'+
       '<button class="btn mini" data-nav="free">🎁 무료 꿀사이트</button>'+
     '</div>'+
-    packRibbon()+
+    (/^[mh]/.test(u.g)?"":packRibbon())+
     parentPanel(u);
 
   html+='<article class="sheet"><div class="sbody">';
@@ -4631,7 +4632,7 @@ function renderUnit(gk,sk,uid){
 
   html+='</div></article>';
 
-  html+=packCard(u);
+  if(!/^[mh]/.test(u.g)) html+=packCard(u);
 
   html+='<div class="done-row" style="margin:14px 0 4px">'+
     (prev?'<button class="btn mini" data-nav="'+u.g+"/"+u.s+"/"+prev.id+'">← '+esc(prev.t)+'</button>':'')+
@@ -4727,14 +4728,17 @@ function chainOf(u){
 var PACK_URL="https://www.postype.com/@heartney20";
 function packRibbon(){
   return '<a class="pack-ribbon" href="'+PACK_URL+'" target="_blank" rel="noopener">'+
-    '<span aria-hidden="true">📚</span><span>PDF 묶음 · <b>초1 전 과목 58단원 + 부모 지도책</b></span>'+
+    '<span aria-hidden="true">📚</span><span>전 단원 PDF · <b>초1 58단원 + 부모 지도책</b></span>'+
     '<span class="pr-go">보기 ↗</span></a>';
 }
 function packCard(u){
+  var g1=u.g==="g1";
   return '<aside class="pack-card">'+
     '<div class="pc-head"><span class="pc-k">full package</span><span class="pc-badge">PDF · A4 인쇄용</span></div>'+
     '<h3>초1 전 과목 58단원 + 부모 지도책 한 권</h3>'+
-    '<p>지금 보는 「'+esc(u.t)+'」 같은 1페이지 학습지를 초1 전 과목으로 묶은 PDF입니다. 지문·그림·연습 2문항·사고 질문 4개가 단원마다 한 장으로 정리됩니다.</p>'+
+    '<p>'+(g1?"지금 보는 「"+esc(u.t)+"」 같은 1페이지 학습지를 초1 전 과목 58단원으로 묶은 PDF입니다.":
+      "초1 전 과목 58단원을 한 묶음으로 정리한 PDF입니다. 지금 보는 「"+esc(u.t)+"」처럼 단원마다 한 장으로 구성됩니다.")+
+    ' 지문·그림·연습 2문항·사고 질문 4개가 단원마다 한 장으로 정리됩니다.</p>'+
     '<ul class="pc-list">'+
       '<li>단원별 1페이지 학습지 — 지문·그림·연습·질문까지 아이 손에 바로</li>'+
       '<li>부모 지도책 한 권 — 정답 대신 묻는 말, 학년별 연결 지도</li>'+
