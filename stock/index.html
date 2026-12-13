@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF9F2">
+<title>유튜버 시장뷰 성적표</title>
+<meta name="description" content="'지금 사라'던 채널, 따라했으면 얼마 남았을까. 공개 영상 발언을 그날 종가에 기록하고 실제 지수와 채점한 성적표입니다.">
+<meta name="author" content="하트니">
+<link rel="canonical" href="https://inae84park-debug.github.io/stock/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하트니 생활·재테크 도구 연구소">
+<meta property="og:title" content="유튜버 시장뷰 성적표">
+<meta property="og:description" content="'지금 사라'던 채널, 따라했으면 얼마 남았을까. 공개 영상 발언을 그날 종가에 기록하고 실제 지수와 채점한 성적표입니다.">
+<meta property="og:url" content="https://inae84park-debug.github.io/stock/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="유튜버 시장뷰 성적표">
+<meta name="twitter:description" content="'지금 사라'던 채널, 따라했으면 얼마 남았을까. 공개 영상 발언을 그날 종가에 기록하고 실제 지수와 채점한 성적표입니다.">
+<style>
+  :root{
+    --paper:#FBF9F2;
+    --paper-2:#F4F1E6;
+    --card:#FFFDF7;
+    --grid:rgba(22,28,33,.055);
+    --rule:rgba(22,28,33,.14);
+    --rule-2:rgba(22,28,33,.30);
+    --ink:#15191C;
+    --ink-soft:#5A6167;
+    --ink-faint:#8B9298;
+    --red:#C62B21;
+    --red-soft:#F7E3E0;
+    --hit:#0F7A4F;
+    --hit-soft:#DCEFE4;
+    --miss:#C62B21;
+    --pending:#8A7327;
+    --pending-soft:#F3ECD5;
+    --hi:#FFE58C;
+    --blue:#1F4C8C;
+    --shadow:0 12px 30px rgba(30,26,16,.10);
+    --font-body:Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif;
+    --font-num:"Barlow Condensed", "JetBrains Mono", ui-monospace, sans-serif;
+    --font-mono:"JetBrains Mono", ui-monospace, monospace;
+    --font-title:"Black Han Sans", Pretendard, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14171A;
+      --paper-2:#191D21;
+      --card:#1C2125;
+      --grid:rgba(255,255,255,.045);
+      --rule:rgba(255,255,255,.12);
+      --rule-2:rgba(255,255,255,.26);
+      --ink:#F2EFE6;
+      --ink-soft:#A9B0B6;
+      --ink-faint:#798086;
+      --red:#F0665A;
+      --red-soft:#33201E;
+      --hit:#57C99A;
+      --hit-soft:#17302A;
+      --miss:#F0665A;
+      --pending:#D6BE6E;
+      --pending-soft:#2C281A;
+      --hi:#6A5A1E;
+      --blue:#7FA8E8;
+      --shadow:0 14px 34px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 27px, var(--grid) 27px 28px),
+      repeating-linear-gradient(90deg, transparent 0 27px, var(--grid) 27px 28px),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    padding-bottom:calc(150px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  @media (min-width:720px){
+    .wrap{max-width:900px;padding:0 28px}
+  }
+  a{color:inherit}
+
+  /* ---------- header ---------- */
+  header{padding:22px 0 10px}
+  .kicker{
+    display:flex;flex-wrap:nowrap;gap:7px;align-items:center;
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.01em;color:var(--ink-soft);
+    white-space:nowrap;overflow:hidden;
+  }
+  .kicker #asof{overflow:hidden;text-overflow:ellipsis}
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block}
+  h1{
+    font-family:var(--font-title);font-weight:400;
+    font-size:clamp(30px,9vw,44px);line-height:1.08;
+    margin:10px 0 6px;letter-spacing:-0.02em;
+  }
+  h1 .mark{
+    background:linear-gradient(transparent 58%, var(--hi) 58%, var(--hi) 92%, transparent 92%);
+    padding:0 2px;
+  }
+  .sub{margin:0;font-size:13px;color:var(--ink-soft);max-width:46ch}
+  .sub b{color:var(--ink)}
+
+  /* market strip */
+  .strip{
+    margin:14px 0 0;padding:0;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;min-width:0;
+    border:1px solid var(--rule);border-radius:4px;background:var(--card);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  @media (min-width:560px){ .strip{grid-template-columns:repeat(5,minmax(0,1fr))} }
+  .m{padding:8px 10px;border-left:1px dashed var(--rule);border-top:1px dashed var(--rule);min-width:0}
+  .m:nth-child(-n+3){border-top:0}
+  .m:nth-child(3n+1){border-left:0}
+  @media (min-width:560px){
+    .m{border-top:0!important;border-left:1px dashed var(--rule)!important}
+    .m:first-child{border-left:0!important}
+  }
+  .m .n{font-size:10px;color:var(--ink-faint);letter-spacing:.02em;white-space:nowrap}
+  .m .v{font-family:var(--font-num);font-size:17.5px;font-weight:600;letter-spacing:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m .c{font-family:var(--font-mono);font-size:10px;letter-spacing:0;white-space:nowrap}
+  .up{color:var(--hit)}
+  .down{color:var(--miss)}
+
+  /* ---------- verdict headline ---------- */
+  .headline{
+    margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule-2);border-left:5px solid var(--red);
+    background:var(--card);box-shadow:var(--shadow);border-radius:3px;
+  }
+  .headline .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--red);text-transform:uppercase}
+  .headline p{margin:4px 0 0;font-size:14.5px;font-weight:600;line-height:1.5}
+  .headline p em{font-style:normal;background:linear-gradient(transparent 60%, var(--hi) 60%, var(--hi) 94%, transparent 94%)}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:20;
+    margin:16px -16px 0;padding:8px 16px;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+    display:flex;gap:6px;overflow-x:auto;min-width:0;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;appearance:none;border:1px solid var(--rule-2);background:transparent;
+    color:var(--ink-soft);font-family:var(--font-body);font-size:12.5px;font-weight:600;
+    padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* ---------- section titles ---------- */
+  .sec{margin-top:24px}
+  .sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+  .sec-h h2{
+    font-family:var(--font-title);font-weight:400;font-size:20px;margin:0;letter-spacing:-0.01em;
+  }
+  .sec-h .note{font-size:11px;color:var(--ink-faint);font-family:var(--font-mono)}
+
+  /* ---------- ranking board ---------- */
+  .board{border:1px solid var(--rule-2);border-radius:4px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+  .row{
+    display:grid;grid-template-columns:34px 1fr auto;gap:0 10px;
+    padding:13px 12px;border-top:1px solid var(--rule);align-items:start;
+  }
+  .row:first-child{border-top:0}
+  .row.is-top{background:linear-gradient(90deg, var(--hit-soft), transparent 75%)}
+  .rank{
+    font-family:var(--font-num);font-size:22px;font-weight:700;line-height:1;color:var(--ink-faint);
+    padding-top:2px;text-align:center;
+  }
+  .row.is-top .rank{color:var(--hit)}
+  .who{min-width:0}
+  .who .name{font-size:14.5px;font-weight:700;line-height:1.3;display:flex;flex-wrap:wrap;gap:5px;align-items:center;word-break:keep-all}
+  .who .chan{font-size:10.5px;color:var(--ink-soft);margin-top:1px;letter-spacing:-0.02em;word-break:keep-all}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .chip{
+    font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;padding:2px 6px;border-radius:3px;
+    border:1px solid var(--rule);color:var(--ink-soft);background:var(--paper-2);white-space:nowrap;
+  }
+  .chip.s-강세{color:var(--hit);border-color:var(--hit);background:transparent}
+  .chip.s-약세{color:var(--miss);border-color:var(--miss);background:transparent}
+  .chip.s-관망,.chip.s-중립{color:var(--pending);border-color:var(--pending);background:transparent}
+  .chip.subs{background:transparent;border-style:dashed;color:var(--ink-faint)}
+  .num{text-align:right;min-width:104px}
+  .big{font-family:var(--font-num);font-size:29px;font-weight:700;line-height:1;letter-spacing:-0.01em}
+  .big.pos{color:var(--hit)}
+  .big.neg{color:var(--miss)}
+  .won{font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);margin-top:3px;white-space:nowrap}
+  .squares{display:flex;gap:3px;justify-content:flex-end;margin-top:5px}
+  .sq{width:9px;height:9px;border-radius:2px;border:1px solid var(--rule-2)}
+  .sq.hit{background:var(--hit);border-color:var(--hit)}
+  .sq.miss{background:var(--miss);border-color:var(--miss)}
+  .sq.pending{background:transparent;border-style:dashed}
+  .rowfoot{
+    grid-column:1 / -1;display:flex;justify-content:space-between;gap:8px;align-items:center;
+    margin-top:8px;padding-top:7px;border-top:1px dashed var(--rule);
+    font-size:11px;color:var(--ink-soft);
+  }
+  .rowfoot .rate b{font-family:var(--font-mono);color:var(--ink)}
+  .rowfoot .chart{flex:1 1 60px;height:26px;max-width:190px;min-width:0}
+
+  /* ---------- timeline ---------- */
+  .chan-block{margin-top:18px}
+  .chan-head{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .chan-head .av{
+    width:26px;height:26px;border-radius:50%;flex:0 0 auto;
+    border:1.5px solid var(--rule-2);display:grid;place-items:center;
+    font-family:var(--font-title);font-size:11px;background:var(--paper-2);color:var(--ink);
+  }
+  .chan-head .t{font-size:13.5px;font-weight:700;min-width:0}
+  .chan-head .t span{display:block;font-size:10.5px;font-weight:500;color:var(--ink-faint);font-family:var(--font-mono)}
+
+  .card{
+    position:relative;border:1px solid var(--rule);border-radius:4px;background:var(--card);
+    padding:12px 12px 11px;margin-bottom:10px;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rule-2);
+  }
+  .card.v-hit::before{background:var(--hit)}
+  .card.v-miss::before{background:var(--miss)}
+  .card.v-pending::before{background:var(--pending)}
+  .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+  .date{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);letter-spacing:.02em}
+  .asset{font-family:var(--font-mono);font-size:9.5px;padding:2px 5px;border:1px solid var(--rule);border-radius:3px;color:var(--ink-soft)}
+  .stamp{
+    margin-left:auto;transform:rotate(-5deg);
+    font-family:var(--font-title);font-size:12px;letter-spacing:.06em;
+    padding:2px 8px;border:1.5px solid currentColor;border-radius:3px;
+  }
+  .stamp.hit{color:var(--hit)}
+  .stamp.miss{color:var(--miss)}
+  .stamp.pending{color:var(--pending);border-style:dashed}
+  .ttl{font-size:13.5px;font-weight:700;line-height:1.4;margin:0 0 5px}
+  blockquote{
+    margin:0 0 9px;padding:7px 10px;border-left:2px solid var(--red);
+    background:var(--paper-2);border-radius:0 3px 3px 0;
+    font-size:12.5px;line-height:1.55;color:var(--ink);
+  }
+  blockquote .ts{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-faint);margin-left:4px}
+  .chartbox{height:58px;margin:2px 0 8px}
+  .chartbox svg{display:block;width:100%;height:100%}
+  .figs{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+    border-top:1px dashed var(--rule);padding-top:8px;
+  }
+  .fig{min-width:0}
+  .fig .k{font-size:9.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fig .v{font-family:var(--font-num);font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fig .v.r{font-size:17px}
+  .src{margin-top:7px;font-size:10px;color:var(--ink-faint);font-family:var(--font-mono);word-break:break-all}
+  .src a{color:var(--blue);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--blue) 35%, transparent)}
+
+  /* ---------- method ---------- */
+  .method{
+    margin-top:22px;border:1px solid var(--rule-2);border-radius:4px;background:var(--paper-2);padding:14px;
+  }
+  .method h3{font-family:var(--font-title);font-weight:400;font-size:16px;margin:0 0 8px}
+  .method ol,.method ul{margin:0;padding-left:18px;font-size:12px;color:var(--ink-soft);line-height:1.65}
+  .method li{margin-bottom:4px}
+  .method li b{color:var(--ink)}
+  .srcs{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .srcs a{
+    font-family:var(--font-mono);font-size:10px;padding:3px 7px;border:1px solid var(--rule);
+    border-radius:3px;text-decoration:none;color:var(--ink-soft);background:var(--card);
+  }
+  .disc{
+    margin:12px 0 0;font-size:11px;color:var(--ink-soft);line-height:1.6;
+    border-top:1px solid var(--rule);padding-top:10px;
+  }
+  .disc b{color:var(--ink)}
+
+  /* ---------- bottom bar ---------- */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter:blur(10px);border-top:1px solid var(--rule-2);
+  }
+  .bar-in{max-width:900px;margin:0 auto;display:flex;gap:8px;align-items:center}
+  .btn{
+    flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;
+    text-decoration:none;font-size:12.5px;font-weight:700;padding:11px 6px;border-radius:6px;
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  }
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .bar .fine{
+    display:block;text-align:center;font-size:9.5px;color:var(--ink-faint);
+    margin-top:6px;line-height:1.35;
+  }
+  .empty{padding:26px 10px;text-align:center;color:var(--ink-faint);font-size:12.5px}
+  @media (min-width:720px){
+    .board .row{grid-template-columns:40px 1fr auto;padding:16px 16px}
+    .big{font-size:34px}
+    .who .name{font-size:16px}
+    h1{font-size:50px}
+    .sub{font-size:14px}
+    .card{padding:14px 16px 13px}
+    .ttl{font-size:14.5px}
+    blockquote{font-size:13px}
+    .chartbox{height:70px}
+    .method ol,.method ul{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">
+      <span class="dot"></span>
+      <span id="asof">2026.12.11(금) 종가 기준</span>
+      <span style="flex:0 0 auto">· 공개 무료 영상 · 투자 권유 아님</span>
+    </div>
+    <h1>유튜버<br><span class="mark">시장뷰 성적표</span></h1>
+    <p class="sub">"지금 사라"던 채널, 따라했으면 <b>얼마 남았을까?</b> 공개 영상 발언을 그날 종가에 기록하고, 실제 지수와 채점합니다.</p>
+
+    <div class="strip" id="market"></div>
+    <div class="headline" id="headline"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="자산 필터"></nav>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>한눈에 랭킹</h2>
+      <span class="note" id="boardnote">1,000만 원 추종 기준</span>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h">
+      <h2>발언 타임라인</h2>
+      <span class="note">언제 · 무슨 말 · 실제로는</span>
+    </div>
+    <div id="timeline"></div>
+  </section>
+
+  <section class="method">
+    <h3>이 성적표를 읽는 법</h3>
+    <ol>
+      <li><b>기준가</b>는 발언 시점의 직전 거래일 종가, <b>판정가</b>는 가장 최근 거래일 종가입니다. (코스피·코스닥 15:30, 나스닥은 미국장 종가, 비트코인은 UTC 일봉)</li>
+      <li><b>따라했으면 수익률</b> — 강세면 매수 후 보유, 약세면 현금 보유로 손실을 피한 몫, 관망은 0%로 계산합니다. 1,000만 원 기준 손익을 함께 표시합니다.</li>
+      <li><b>채점</b>은 방향만 봅니다. 강세인데 올랐으면 적중, 약세인데 내렸으면 적중. 발언이 아직 채점 전이면 '대기'로 남깁니다.</li>
+      <li>채널의 모든 발언이 아니라 <b>공개 영상에 남은 방향성 발언 중 확인 가능한 것</b>만 담았습니다. 표본이 적어 순위는 참고용입니다.</li>
+      <li>멤버십·유료 전용 영상은 수집하지 않습니다. 영상 제목·자막 인용은 원본 링크로 확인할 수 있습니다.</li>
+    </ol>
+    <div class="srcs">
+      <a href="https://www.yna.co.kr/view/AKR20261211125051008" target="_blank" rel="noopener">연합뉴스 12/11 마감</a>
+      <a href="https://esi-trade.vercel.app/reports/daily/2026-12-11" target="_blank" rel="noopener">esi 일별 마감 리포트</a>
+      <a href="https://ggulmuse.woongstar.com/" target="_blank" rel="noopener">껄무새 발언 기록</a>
+      <a href="https://influstance.co.kr/" target="_blank" rel="noopener">인플루스탠스 입장 기록</a>
+      <a href="https://www.bok.or.kr/" target="_blank" rel="noopener">한국은행 금융시장 지표</a>
+    </div>
+    <p class="disc">
+      <b>고지.</b> 본 성적표는 공개 무료 영상과 실제 시장 지표를 비교한 데이터 기록이며 투자 권유가 아닙니다. 인용된 발언은 해당 채널의 견해이고, 조건이 붙은 발언은 조건과 함께 읽어야 합니다. 과거의 적중이 미래를 보장하지 않습니다.
+    </p>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="btn ghost" href="https://www.threads.com/@heartney20" target="_blank" rel="noopener">스레드에서 보기</a>
+    <a class="btn" href="https://heartney20.tistory.com" target="_blank" rel="noopener">전체 기록 보기</a>
+  </div>
+  <span class="fine">매일 아침 8시 갱신 · 공개 영상 vs 실제 지수 · 투자 권유 아님</span>
+</div>
+
+<!-- ===== DATA BLOCK: 08:00 루틴이 이 JSON만 교체하면 화면이 갱신됩니다 ===== -->
+<script id="scorecard-data" type="application/json">
+{
+  "updated_at": "2026-12-13T17:10:00+09:00",
+  "as_of": "2026-12-11",
+  "as_of_label": "2026.12.11(금) 종가",
+  "capital": 10000000,
+  "market": [
+    {"name": "코스피", "value": "5,064.32", "chg": -5.36},
+    {"name": "코스닥", "value": "707.88", "chg": -3.53},
+    {"name": "나스닥", "value": "23,587.96", "chg": 1.09},
+    {"name": "비트코인", "value": "$46,963", "chg": 0.09},
+    {"name": "원/달러", "value": "1,327.70", "chg": 0.49}
+  ],
+  "series": {
+    "코스피": [
+      ["2026-12-02", 5348.86], ["2026-12-03", 5518.27], ["2026-12-04", 5241.55],
+      ["2026-12-07", 5223.94], ["2026-12-08", 5328.41], ["2026-12-09", 5260.88],
+      ["2026-12-10", 5351.09], ["2026-12-11", 5064.32]
+    ],
+    "나스닥": [
+      ["2026-12-08", 24026.11], ["2026-12-09", 24063.38],
+      ["2026-12-10", 23334.34], ["2026-12-11", 23587.96]
+    ],
+    "비트코인": [
+      ["2026-12-08", 47328], ["2026-12-09", 50433],
+      ["2026-12-10", 46920], ["2026-12-11", 46963]
+    ]
+  },
+  "channels": [
+    {
+      "id": "habono", "name": "하보노의 주식이야기", "who": "하보노", "subs": "구독 5.4만",
+      "assets": ["국내주식"], "stance": "약세", "stanceraw": "코스피 약세",
+      "initials": "하"
+    },
+    {
+      "id": "alsangmu", "name": "우리 주식은 안 물어요", "who": "알상무", "subs": "구독 6.3만",
+      "assets": ["국내주식", "미국주식"], "stance": "약세", "stanceraw": "코스피 약세 · 나스닥 약세",
+      "initials": "알"
+    },
+    {
+      "id": "park", "name": "삼프로TV · 마켓 인사이드", "who": "박병창", "subs": "구독 304만",
+      "assets": ["국내주식"], "stance": "강세", "stanceraw": "반도체 강세",
+      "initials": "박"
+    },
+    {
+      "id": "swipal", "name": "쉽알남", "who": "쉽알남", "subs": "비트코인 전문",
+      "assets": ["코인"], "stance": "강세", "stanceraw": "비트코인 강세",
+      "initials": "쉽"
+    }
+  ],
+  "calls": [
+    {
+      "channel": "habono", "date": "2026-12-03", "asset": "국내주식", "ticker": "코스피",
+      "stance": "강세",
+      "title": "[마감시황] 5500 돌파 다음은 어디냐~!",
+      "quote": "드디어 5,500선을 돌파… 돌파가 되면 위 박스권으로 열리니까 상방이 열릴 수 있는 구조",
+      "ts": "20:19",
+      "base": 5518.27, "base_date": "2026-12-03",
+      "now": 5064.32,
+      "source": "껄무새",
+      "url": "https://ggulmuse.woongstar.com/videos/Z92Z9668Cy4"
+    },
+    {
+      "channel": "habono", "date": "2026-12-04", "asset": "국내주식", "ticker": "코스피",
+      "stance": "약세",
+      "title": "12/4 마감 시황 — 하락 추세선 유지, 저점 확인이 관건",
+      "quote": "외국인이 집어 던지면 답이 안 나오죠… 이번에도 고점과 저점이 낮아지는 상황",
+      "ts": "8:17",
+      "base": 5241.55, "base_date": "2026-12-04",
+      "now": 5064.32,
+      "source": "인플루스탠스 (12/4 입장 기록)",
+      "url": "https://influstance.co.kr/people/habono/"
+    },
+    {
+      "channel": "habono", "date": "2026-12-10", "asset": "국내주식", "ticker": "코스피",
+      "stance": "강세",
+      "title": "[장중시황] 외국인은 오늘도 안 들어오나... 이제는 CPI...?",
+      "quote": "코스피 지수 매수… 단기 추세선을 뚫어 주면 5,300대 후반 한 번 도전해 볼 수도",
+      "ts": "43:37",
+      "base": 5260.88, "base_date": "2026-12-09",
+      "now": 5064.32,
+      "source": "껄무새",
+      "url": "https://ggulmuse.woongstar.com/videos/XlS7ELNMDRM"
+    },
+    {
+      "channel": "habono", "date": "2026-12-13", "asset": "국내주식", "ticker": "코스피",
+      "stance": "약세",
+      "title": "[주말시황] 반전의 시작인가?",
+      "quote": "추세가 하락이고 이평선도 하락… 디폴트로 하락할 확률이 매우 높다 / 올해 안 6,000 돌파 가능성은 높지 않다",
+      "ts": "50:28",
+      "base": 5064.32, "base_date": "2026-12-11",
+      "now": null,
+      "source": "껄무새",
+      "url": "https://ggulmuse.woongstar.com/videos/RzdE_k3XSnQ"
+    },
+
+    {
+      "channel": "alsangmu", "date": "2026-12-08", "asset": "국내주식", "ticker": "코스피",
+      "stance": "약세",
+      "title": "금리 인상 확실! 산타 랠리 없나요...? 😭",
+      "quote": "금리 인상 가능성이 96%… 장기 평을 만나려면 한 번 내지 두 번은 한 번 더 깨끗하게 조정이 필요",
+      "ts": "0:10",
+      "base": 5328.41, "base_date": "2026-12-08",
+      "now": 5064.32,
+      "source": "인플루스탠스 · 유튜브",
+      "url": "https://www.youtube.com/watch?v=MKZlucWrAXU"
+    },
+    {
+      "channel": "alsangmu", "date": "2026-12-10", "asset": "미국주식", "ticker": "나스닥",
+      "stance": "약세",
+      "title": "지표추적자 (12월 10일 목요일)",
+      "quote": "나스닥 차트를 보면 코스피보다 더 아래쪽… 그래서 나스닥은 꽤 많이 하락할 거라고 생각하는 쪽",
+      "ts": "23:28",
+      "base": 24063.38, "base_date": "2026-12-09",
+      "now": 23587.96,
+      "source": "껄무새",
+      "url": "https://ggulmuse.woongstar.com/videos/hHl8zXpwvyI"
+    },
+    {
+      "channel": "alsangmu", "date": "2026-12-11", "asset": "국내주식", "ticker": "코스피",
+      "stance": "관망",
+      "title": "당일전략 (1211 금)",
+      "quote": "코스피도 5천 아래는 살 만한 레벨… 오늘은 아무것도 안 할 생각",
+      "ts": "12:59",
+      "base": 5064.32, "base_date": "2026-12-11",
+      "now": null,
+      "source": "껄무새",
+      "url": "https://ggulmuse.woongstar.com/videos/DQzzjHU_bEw"
+    },
+
+    {
+      "channel": "park", "date": "2026-12-10", "asset": "국내주식", "ticker": "코스피",
+      "stance": "강세",
+      "title": "매파적 FOMC에도 시장은 반등했다… 반도체가 살린 증시, 코스피 5500 돌파할까?",
+      "quote": "반도체가 미국 시장을 살려냈습니다 / 이번 결과 끝나고 시장에 우호적으로 지표들은 바뀌었습니다",
+      "ts": "1:11",
+      "base": 5260.88, "base_date": "2026-12-09",
+      "now": 5064.32,
+      "source": "삼프로TV · 유튜브",
+      "url": "https://www.youtube.com/watch?v=5BUY8-ZEi_Q"
+    },
+    {
+      "channel": "park", "date": "2026-12-13", "asset": "국내주식", "ticker": "반도체",
+      "stance": "강세",
+      "title": "30년 해보고 알았다 이건 버티는 게 아닙니다, 2027년 딱 3개만 가져가세요",
+      "quote": "AI 기술 혁신 사이클은 이제 시작… 반도체는 다음 기회가 있을 것",
+      "ts": "59:03",
+      "base": null, "base_date": "2026-12-11",
+      "now": null,
+      "source": "인플루스탠스 (섹터 발언 · 지수 채점 대상 아님)",
+      "url": "https://influstance.co.kr/people/park-byeongchang/"
+    },
+
+    {
+      "channel": "swipal", "date": "2026-12-09", "asset": "코인", "ticker": "비트코인",
+      "stance": "강세",
+      "title": "마지막 함정은 FOMC? 비트코인 어차피 오를겁니다.",
+      "quote": "비트코인 어차피 오를겁니다. … 지금 구간은 매수하려는 사람들이 너무 많아요. … 한 차례 더 떨어지는 것도 절대 배제해서는 안 됩니다",
+      "ts": "0:00",
+      "base": 50433, "base_date": "2026-12-09",
+      "now": 46963,
+      "source": "유튜브",
+      "url": "https://www.youtube.com/watch?v=BZDCRpHTiho"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('scorecard-data').textContent);
+  var won = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  var pct = function(x, d){
+    var v = (x*100).toFixed(d === undefined ? 2 : d);
+    return (x > 0 ? '+' : '') + v + '%';
+  };
+  var sq = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+
+  // ---- per-call results ----
+  data.calls.forEach(function(c){
+    if (c.base == null || c.now == null || c.stance === '관망' || c.stance === '중립'){
+      c.result = null;
+      c.verdict = 'pending';
+      return;
+    }
+    var r = c.stance === '약세' ? (c.base - c.now) / c.base : (c.now - c.base) / c.base;
+    c.result = r;
+    c.verdict = r > 0 ? 'hit' : 'miss';
+  });
+
+  // ---- channel aggregates ----
+  data.channels.forEach(function(ch){
+    var mine = data.calls.filter(function(c){ return c.channel === ch.id; });
+    ch.calls = mine;
+    var scored = mine.filter(function(c){ return c.verdict !== 'pending'; });
+    ch.scored = scored.length;
+    ch.hits = scored.filter(function(c){ return c.verdict === 'hit'; }).length;
+    ch.pending = mine.filter(function(c){ return c.verdict === 'pending'; }).length;
+    ch.avg = scored.length ? scored.reduce(function(a,c){ return a + c.result; }, 0) / scored.length : 0;
+    ch.won = ch.avg * data.capital;
+    ch.rate = scored.length ? ch.hits / scored.length : 0;
+  });
+  data.channels.sort(function(a,b){
+    if (b.avg !== a.avg) return b.avg - a.avg;
+    return b.rate - a.rate;
+  });
+
+  // ---- header ----
+  document.getElementById('asof').textContent = data.as_of_label + ' 기준';
+
+  var mk = document.getElementById('market');
+  mk.innerHTML = data.market.map(function(m){
+    var cls = m.chg > 0 ? 'up' : 'down';
+    var arrow = m.chg > 0 ? '▲' : '▼';
+    return '<div class="m"><div class="n">' + m.name + '</div>' +
+           '<div class="v">' + m.value + '</div>' +
+           '<div class="c ' + cls + '">' + arrow + ' ' + Math.abs(m.chg).toFixed(2) + '%</div></div>';
+  }).join('');
+
+  // ---- headline ----
+  var bulls = data.calls.filter(function(c){ return c.stance === '강세' && c.verdict !== 'pending'; });
+  var bullHit = bulls.filter(function(c){ return c.verdict === 'hit'; }).length;
+  var best = data.channels[0];
+  var worst = data.channels[data.channels.length - 1];
+  document.getElementById('headline').innerHTML =
+    '<div class="k">이번 주 채점 결과</div>' +
+    '<p>강세 콜 ' + bulls.length + '건 중 적중 <em>' + bullHit + '건</em>. ' +
+    '12/11 코스피 −5.36% 급락에 강세론이 무너졌고, ' +
+    '가장 잘한 채널은 <em>' + best.who + ' ' + pct(best.avg, 1) + '</em>, ' +
+    '가장 아픈 곳은 <em>' + worst.who + ' ' + pct(worst.avg, 1) + '</em>.</p>';
+
+  // ---- tabs ----
+  var assets = ['전체'];
+  data.channels.forEach(function(ch){
+    ch.assets.forEach(function(a){ if (assets.indexOf(a) < 0) assets.push(a); });
+  });
+  var cur = '전체';
+  var tabs = document.getElementById('tabs');
+  tabs.innerHTML = assets.map(function(a){
+    return '<button class="tab' + (a === cur ? ' on' : '') + '" data-a="' + a + '">' + a + '</button>';
+  }).join('');
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('.tab');
+    if (!b) return;
+    cur = b.getAttribute('data-a');
+    [].forEach.call(tabs.children, function(x){ x.classList.toggle('on', x === b); });
+    render();
+  });
+
+  function seriesFor(ticker){ return data.series[ticker] || null; }
+
+  function spark(ticker, fromDate, w, h, color){
+    var s = seriesFor(ticker);
+    if (!s) return '';
+    var pts = s.filter(function(p){ return !fromDate || p[0] >= fromDate; });
+    if (pts.length < 2) return '';
+    var vals = pts.map(function(p){ return p[1]; });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var pad = 6, W = w, H = h;
+    var x = function(i){ return pad + i * (W - pad*2) / (pts.length - 1); };
+    var y = function(v){
+      if (mx === mn) return H/2;
+      return pad + (mx - v) * (H - pad*2) / (mx - mn);
+    };
+    var line = pts.map(function(p,i){ return (i? 'L':'M') + x(i).toFixed(1) + ' ' + y(p[1]).toFixed(1); }).join(' ');
+    var area = line + ' L' + x(pts.length-1).toFixed(1) + ' ' + (H-pad) + ' L' + x(0).toFixed(1) + ' ' + (H-pad) + ' Z';
+    var baseDot = '<circle cx="' + x(0).toFixed(1) + '" cy="' + y(vals[0]).toFixed(1) + '" r="2.6" fill="none" stroke="' + color + '" stroke-width="1.4"/>';
+    var lastDot = '<circle cx="' + x(pts.length-1).toFixed(1) + '" cy="' + y(vals[vals.length-1]).toFixed(1) + '" r="3" fill="' + color + '"/>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + area + '" fill="' + color + '" opacity="0.10"/>' +
+      '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+      baseDot + lastDot + '</svg>';
+  }
+
+  function render(){
+    // board
+    var rows = data.channels.filter(function(ch){
+      return cur === '전체' || ch.assets.indexOf(cur) >= 0;
+    });
+    var board = document.getElementById('board');
+    if (!rows.length){
+      board.innerHTML = '<div class="empty">이 자산군의 채점 기록이 아직 없습니다.</div>';
+    } else {
+      board.innerHTML = rows.map(function(ch, i){
+        var cls = ch.avg > 0 ? 'pos' : (ch.avg < 0 ? 'neg' : '');
+        var sign = ch.avg > 0 ? '+' : (ch.avg < 0 ? '−' : '');
+        var sqs = '';
+        ch.calls.forEach(function(c){
+          sqs += '<span class="sq ' + (c.verdict === 'pending' ? 'pending' : c.verdict) + '"></span>';
+        });
+        var chips = '<span class="chip s-' + ch.stance + '">현재 ' + ch.stanceraw + '</span>';
+        ch.assets.forEach(function(a){ chips += '<span class="chip">' + a + '</span>'; });
+        chips += '<span class="chip subs">' + ch.subs + '</span>';
+        var ticker = ch.calls.filter(function(c){ return c.base != null; })[0];
+        var tk = ticker ? ticker.ticker : (ch.assets[0] === '코인' ? '비트코인' : '코스피');
+        var fd = ticker ? ticker.base_date : null;
+        var chartColor = ch.avg >= 0 ? 'var(--hit)' : 'var(--miss)';
+        return '<div class="row' + (i === 0 && ch.avg > 0 ? ' is-top' : '') + '">' +
+          '<div class="rank">' + (i+1) + '</div>' +
+          '<div class="who">' +
+            '<div class="name">' + ch.who + '</div>' +
+            (ch.name && ch.name !== ch.who ? '<div class="chan">' + ch.name + '</div>' : '') +
+            '<div class="chips">' + chips + '</div>' +
+          '</div>' +
+          '<div class="num">' +
+            '<div class="big ' + cls + '">' + sign + Math.abs(ch.avg*100).toFixed(1) + '%</div>' +
+            '<div class="won">1,000만 원 → ' + (ch.won > 0 ? '+' : (ch.won < 0 ? '−' : '')) + (Math.abs(ch.won)/10000).toFixed(1) + '만 원</div>' +
+            '<div class="squares">' + sqs + '</div>' +
+          '</div>' +
+          '<div class="rowfoot">' +
+            '<div class="rate">적중 <b>' + ch.hits + '/' + ch.scored + '</b>' + (ch.pending ? ' · 대기 ' + ch.pending : '') +
+              ' · ' + Math.round(ch.rate*100) + '%</div>' +
+            '<div class="chart">' + spark(tk, fd, 190, 26, chartColor) + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // timeline
+    var tl = document.getElementById('timeline');
+    var html = '';
+    data.channels.forEach(function(ch){
+      var calls = ch.calls.filter(function(c){
+        return cur === '전체' || c.asset === cur || ch.assets.indexOf(cur) >= 0;
+      });
+      if (!calls.length) return;
+      html += '<div class="chan-block">' +
+        '<div class="chan-head"><div class="av">' + ch.initials + '</div>' +
+        '<div class="t">' + ch.who + ' <span>' + ch.name + '</span></div></div>';
+      calls.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+      calls.forEach(function(c){
+        var stampTxt = c.verdict === 'hit' ? '적중' : (c.verdict === 'miss' ? '빗나감' : '대기');
+        var figs;
+        if (c.base == null){
+          figs = '<div class="fig"><div class="k">기준</div><div class="v">—</div></div>' +
+                 '<div class="fig"><div class="k">현재</div><div class="v">—</div></div>' +
+                 '<div class="fig"><div class="k">변동</div><div class="v">—</div></div>' +
+                 '<div class="fig"><div class="k">따라했으면</div><div class="v r">—</div></div>';
+        } else if (c.now == null){
+          figs = '<div class="fig"><div class="k">기준 ' + c.base_date.slice(5) + '</div><div class="v">' + sq(c.base) + '</div></div>' +
+                 '<div class="fig"><div class="k">판정</div><div class="v">미채점</div></div>' +
+                 '<div class="fig"><div class="k">방향</div><div class="v">' + c.stance + '</div></div>' +
+                 '<div class="fig"><div class="k">따라했으면</div><div class="v r">—</div></div>';
+        } else {
+          var move = (c.now - c.base) / c.base;
+          figs = '<div class="fig"><div class="k">기준 ' + c.base_date.slice(5) + '</div><div class="v">' + sq(c.base) + '</div></div>' +
+                 '<div class="fig"><div class="k">' + data.as_of.slice(5) + '</div><div class="v">' + sq(c.now) + '</div></div>' +
+                 '<div class="fig"><div class="k">지수 변동</div><div class="v ' + (move >= 0 ? 'up' : 'down') + '">' + pct(move) + '</div></div>' +
+                 '<div class="fig"><div class="k">따라했으면</div><div class="v r ' + (c.result >= 0 ? 'up' : 'down') + '">' + pct(c.result) + '</div></div>';
+        }
+        var chartColor = c.verdict === 'hit' ? 'var(--hit)' : (c.verdict === 'miss' ? 'var(--miss)' : 'var(--ink-faint)');
+        html += '<article class="card v-' + c.verdict + '">' +
+          '<div class="card-top">' +
+            '<span class="date">' + c.date.slice(5).replace('-', '/') + '</span>' +
+            '<span class="asset">' + c.ticker + ' · ' + c.stance + '</span>' +
+            '<span class="stamp ' + c.verdict + '">' + stampTxt + '</span>' +
+          '</div>' +
+          '<h3 class="ttl">' + c.title + '</h3>' +
+          '<blockquote>“' + c.quote + '”<span class="ts">' + c.ts + '</span></blockquote>' +
+          (c.base != null && c.now != null ? '<div class="chartbox">' + spark(c.ticker, c.base_date, 320, 58, chartColor) + '</div>' : '') +
+          '<div class="figs">' + figs + '</div>' +
+          '<div class="src">출처 ' + c.source + ' · <a href="' + c.url + '" target="_blank" rel="noopener">원본 보기</a></div>' +
+        '</article>';
+      });
+      html += '</div>';
+    });
+    tl.innerHTML = html || '<div class="empty">이 자산군의 발언 기록이 아직 없습니다.</div>';
+
+    document.getElementById('boardnote').textContent = '1,000만 원 추종 기준 · 채점 ' +
+      data.calls.filter(function(c){ return c.verdict !== 'pending'; }).length + '건';
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

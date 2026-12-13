@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FFFCF5">
+<title>하트니 생활·재테크 도구 연구소 · 무료 계산기 7종</title>
+<meta name="description" content="세금 누수 계산기, 부동산 매수매도 판독기, 유튜버 시장뷰 성적표, 990원 사주, 연애 판독기, 교육 유튜버 지도, 칼퇴 게임. 로그인 없이 바로 쓰는 무료 생활·재테크 도구 7종.">
+<meta name="author" content="하트니">
+<link rel="canonical" href="https://inae84park-debug.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하트니 생활·재테크 도구 연구소">
+<meta property="og:title" content="하트니 생활·재테크 도구 연구소 · 무료 도구 7종">
+<meta property="og:description" content="세금·부동산·주식·사주·연애·교육·칼퇴까지. 로그인 없이 10초 만에 써보는 무료 도구 모음.">
+<meta property="og:url" content="https://inae84park-debug.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="하트니 생활·재테크 도구 연구소">
+<meta name="twitter:description" content="로그인 없이 바로 쓰는 무료 생활·재테크 도구 7종.">
+<style>
+  :root{
+    color-scheme: light only;
+    --paper:#FFFCF5;
+    --paper-2:#FBF5E9;
+    --card:#FFFFFF;
+    --ink:#1A1714;
+    --ink-2:#57504A;
+    --ink-3:#8E8780;
+    --line:rgba(26,23,20,.10);
+    --line-2:rgba(26,23,20,.20);
+    --accent:#D8532F;
+    --accent-soft:#FBEAE3;
+    --green:#1F7A5C;
+    --green-soft:#E4F3EC;
+    --gold:#B4791A;
+    --gold-soft:#FBF0D9;
+    --shadow:0 1px 0 rgba(26,23,20,.03), 0 12px 28px -18px rgba(26,23,20,.35);
+    --f-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    --f-serif:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 460px at 50% -180px, #FFF6E4 0%, rgba(255,246,228,0) 70%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--f-sans);
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px 56px}
+
+  /* ── header ─────────────────────────── */
+  header.top{padding:40px 0 22px;text-align:center}
+  .stamp{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 13px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);
+    font-size:12.5px;font-weight:700;letter-spacing:0.02em;
+    border:1px solid rgba(216,83,47,.16);
+  }
+  .stamp .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1.brand{
+    font-family:var(--f-serif);
+    font-size:clamp(27px,6.4vw,38px);
+    line-height:1.25;
+    margin:16px 0 10px;
+    letter-spacing:-0.03em;
+    font-weight:800;
+  }
+  h1.brand em{font-style:normal;color:var(--accent)}
+  .sub{
+    color:var(--ink-2);font-size:15px;line-height:1.65;
+    margin:0 auto;max-width:520px;word-break:keep-all;
+  }
+  .badges{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:18px 0 0}
+  .badge{
+    font-size:12.5px;font-weight:600;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;
+  }
+  .badge b{color:var(--ink);font-weight:700}
+
+  /* ── section ────────────────────────── */
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:34px 0 13px;padding:0 2px}
+  .sec-head h2{
+    font-size:15px;font-weight:800;margin:0;letter-spacing:0.02em;
+    text-transform:none;
+  }
+  .sec-head .num{
+    font-size:11.5px;font-weight:800;color:var(--accent);
+    border:1px solid rgba(216,83,47,.25);background:var(--accent-soft);
+    border-radius:6px;padding:2px 7px;letter-spacing:0.04em;
+  }
+  .sec-head .note{margin-left:auto;font-size:12.5px;color:var(--ink-3)}
+
+  /* ── tool cards ─────────────────────── */
+  .tools{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:620px){.tools{grid-template-columns:1fr 1fr}}
+
+  a.tool{
+    display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:13px;
+    padding:15px 15px 15px 14px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;text-decoration:none;color:inherit;
+    box-shadow:var(--shadow);
+    transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+  }
+  a.tool:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 3px 0 rgba(26,23,20,.03),0 18px 34px -20px rgba(26,23,20,.45)}
+  a.tool:active{transform:translateY(0) scale(.995)}
+  .ico{
+    width:44px;height:44px;border-radius:13px;
+    display:grid;place-items:center;font-size:21px;
+    background:var(--paper-2);border:1px solid var(--line);
+  }
+  .t-body{min-width:0}
+  .t-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .t-title strong{font-size:16px;font-weight:800;letter-spacing:-0.02em}
+  .t-desc{
+    font-size:13px;color:var(--ink-3);margin:3px 0 0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .arrow{
+    font-size:15px;color:var(--ink-3);font-weight:700;
+    padding-left:2px;
+  }
+  .tag{
+    font-size:10.5px;font-weight:800;letter-spacing:0.03em;
+    padding:2.5px 7px;border-radius:6px;
+  }
+  .tag.free{background:var(--green-soft);color:var(--green)}
+  .tag.paid{background:var(--gold-soft);color:var(--gold)}
+  .tag.new{background:var(--accent-soft);color:var(--accent)}
+
+  .ico.love{background:#FFEDF1;border-color:#FBD3DE}
+  .ico.saju{background:#FBF0DC;border-color:#F2DFBE}
+  .ico.tax{background:#E8F1ED;border-color:#CFE3DA}
+  .ico.real{background:#EEF2FA;border-color:#D6DFF2}
+  .ico.stock{background:#FBEDEA;border-color:#F6D6CE}
+  .ico.edu{background:#F0F0FB;border-color:#DEDEF5}
+  .ico.game{background:#1B2430;border-color:#1B2430}
+
+  /* ── paid block ─────────────────────── */
+  .paid-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:620px){.paid-grid{grid-template-columns:1fr 1fr}}
+  a.paid{
+    display:flex;gap:13px;align-items:flex-start;
+    padding:16px;border-radius:16px;text-decoration:none;color:inherit;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFDF8 100%);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  a.paid .p-ico{
+    width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+    display:grid;place-items:center;font-size:18px;
+    background:var(--gold-soft);border:1px solid #F1E0BC;
+  }
+  a.paid strong{display:block;font-size:14.5px;font-weight:800;letter-spacing:-0.02em}
+  a.paid span.p-desc{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+  a.paid .price{
+    display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--gold);
+    background:var(--gold-soft);border:1px solid #F1E0BC;border-radius:6px;padding:2px 8px;
+  }
+
+  /* ── footer ─────────────────────────── */
+  .foot{
+    margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.75;text-align:center;
+  }
+  .foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .foot .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+  .disclaimer{
+    margin-top:14px;padding:12px 14px;border-radius:12px;
+    background:var(--paper-2);border:1px solid var(--line);
+    font-size:11.5px;color:var(--ink-3);line-height:1.7;text-align:left;
+  }
+  .top-link{
+    display:inline-block;margin-top:16px;font-size:12.5px;color:var(--ink-3);
+    text-decoration:none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="stamp"><span class="dot"></span>로그인 없이 바로 쓰는 무료 도구</div>
+    <h1 class="brand">하트니 <em>생활·재테크</em><br>도구 연구소</h1>
+    <p class="sub">
+      세금·부동산·주식·사주·연애·교육까지,<br>
+      직접 만들어 쓰고 있는 계산기와 판독기를 모았습니다.<br>
+      회원가입 없이, 광고 팝업 없이, 그냥 열어서 쓰세요.
+    </p>
+    <div class="badges">
+      <span class="badge"><b>7</b>개 도구</span>
+      <span class="badge">전부 <b>무료</b></span>
+      <span class="badge">모바일 최적화</span>
+      <span class="badge">설치 <b>0</b>초</span>
+    </div>
+  </header>
+
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>돈 되는 계산기</h2>
+    <span class="note">10초면 끝</span>
+  </div>
+
+  <div class="tools">
+    <a class="tool" href="/tax/">
+      <div class="ico tax">🧾</div>
+      <div class="t-body">
+        <div class="t-title"><strong>세금 누수 10초 계산기</strong><span class="tag free">무료</span></div>
+        <p class="t-desc">새고 있는 돈, 10초 만에 영수증으로 확인</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="tool" href="/realestate/">
+      <div class="ico real">🏢</div>
+      <div class="t-body">
+        <div class="t-title"><strong>부동산 매수매도 판독기</strong><span class="tag free">무료</span></div>
+        <p class="t-desc">유튜버 콜과 84㎡ 실거래를 대조해 채점</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="tool" href="/stock/">
+      <div class="ico stock">📉</div>
+      <div class="t-body">
+        <div class="t-title"><strong>유튜버 시장뷰 성적표</strong><span class="tag free">무료</span></div>
+        <p class="t-desc">"지금 사라"던 채널, 따라했으면 얼마 남았을까</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>사람·일상 도구</h2>
+    <span class="note">가볍게 한 번</span>
+  </div>
+
+  <div class="tools">
+    <a class="tool" href="/love/">
+      <div class="ico love">💌</div>
+      <div class="t-body">
+        <div class="t-title"><strong>연애 판독기</strong><span class="tag new">15초</span></div>
+        <p class="t-desc">5번만 고르면 지금 내 상황 유형이 나와요</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="tool" href="/saju/">
+      <div class="ico saju">🔮</div>
+      <div class="t-body">
+        <div class="t-title"><strong>990원 감성 AI 사주</strong><span class="tag paid">990원~</span></div>
+        <p class="t-desc">만세력 60갑자 · 2027 세운 · 궁합까지</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="tool" href="/edu/">
+      <div class="ico edu">📚</div>
+      <div class="t-body">
+        <div class="t-title"><strong>교육 유튜버 지도</strong><span class="tag free">무료</span></div>
+        <p class="t-desc">유아부터 고등까지, 믿을 만한 채널만 정리</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="tool" href="/game/">
+      <div class="ico game">⌨️</div>
+      <div class="t-body">
+        <div class="t-title"><strong>칼퇴 서바이벌 3초 게임</strong><span class="tag free">무료</span></div>
+        <p class="t-desc">반복 업무는 탭, 회식 함정은 피하기</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="sec-head">
+    <span class="num">03</span>
+    <h2>더 깊이 파고 싶을 때</h2>
+    <span class="note">유료 자료</span>
+  </div>
+
+  <div class="paid-grid">
+    <a class="paid" href="https://www.postype.com/@heartney20/post/23860855" target="_blank" rel="noopener">
+      <div class="p-ico">💬</div>
+      <div>
+        <strong>답장 유도 카톡 멘트 25선</strong>
+        <span class="p-desc">연애 판독기 결과별로 바로 쓰는 답장 문장 모음</span>
+        <span class="price">포스타입 1,000P</span>
+      </div>
+    </a>
+
+    <a class="paid" href="https://www.postype.com/@heartney20/post/23858408" target="_blank" rel="noopener">
+      <div class="p-ico">📑</div>
+      <div>
+        <strong>세금 누수 리포트 키트</strong>
+        <span class="p-desc">계산기로 찾은 누수를 실제로 줄이는 절차 정리본</span>
+        <span class="price">포스타입 14,900원</span>
+      </div>
+    </a>
+
+    <a class="paid" href="https://www.postype.com/@heartney20/post/23860814" target="_blank" rel="noopener">
+      <div class="p-ico">🌙</div>
+      <div>
+        <strong>2027 신년운세 리포트</strong>
+        <span class="p-desc">일주·세운으로 보는 내년 돈과 관계 흐름</span>
+        <span class="price">포스타입 유료</span>
+      </div>
+    </a>
+
+    <a class="paid" href="https://kmong.com/@%ED%95%98%ED%8A%B8%EB%8B%88%EC%9E%90%EB%8F%99%ED%99%94%EC%97%B0%EA%B5%AC%EC%86%8C" target="_blank" rel="noopener">
+      <div class="p-ico">🛠️</div>
+      <div>
+        <strong>크몽 · 하트니자동화연구소</strong>
+        <span class="p-desc">엑셀·자동화·리포트 제작 의뢰</span>
+        <span class="price">크몽에서 보기</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="foot">
+    <div class="links">
+      <a href="https://www.threads.com/@heartney20" target="_blank" rel="noopener">Threads @heartney20</a>
+      <a href="https://heartney20.tistory.com" target="_blank" rel="noopener">티스토리 블로그</a>
+      <a href="https://www.postype.com/@heartney20" target="_blank" rel="noopener">포스타입</a>
+    </div>
+    <div>하트니 생활·재테크 도구 연구소</div>
+
+    <div class="disclaimer">
+      세금·부동산·주식 관련 내용은 공개 자료를 정리한 참고용 정보이며, 투자 권유나 세무 자문이 아닙니다.
+      최종 판단과 책임은 이용자에게 있습니다. 사주·연애 판독기는 재미를 위한 콘텐츠입니다.
+    </div>
+
+    <a class="top-link" href="/">© 2026 heartney tools</a>
+  </div>
+
+</div>
+</body>
+</html>

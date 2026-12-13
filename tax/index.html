@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14241E">
+<title>세금 누수 10초 계산기</title>
+<meta name="description" content="내 소득·지출 조건만 넣으면 새고 있는 돈을 10초 만에 영수증처럼 정리해 줍니다. 무료로 바로 계산하고, 줄이는 절차는 리포트로.">
+<meta name="author" content="하트니">
+<link rel="canonical" href="https://inae84park-debug.github.io/tax/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하트니 생활·재테크 도구 연구소">
+<meta property="og:title" content="세금 누수 10초 계산기">
+<meta property="og:description" content="내 소득·지출 조건만 넣으면 새고 있는 돈을 10초 만에 영수증처럼 정리해 줍니다. 무료로 바로 계산하고, 줄이는 절차는 리포트로.">
+<meta property="og:url" content="https://inae84park-debug.github.io/tax/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="세금 누수 10초 계산기">
+<meta name="twitter:description" content="내 소득·지출 조건만 넣으면 새고 있는 돈을 10초 만에 영수증처럼 정리해 줍니다. 무료로 바로 계산하고, 줄이는 절차는 리포트로.">
+<style>
+  :root{
+    --desk:#14241E;
+    --desk-2:#1B2E26;
+    --paper:#F9F7F2;
+    --paper-2:#F1ECE0;
+    --paper-3:#E8E1D1;
+    --line:#DCD4C3;
+    --line-strong:#C9BFA9;
+    --ink:#16241F;
+    --ink-soft:#55655C;
+    --ink-faint:#8B998F;
+    --on-desk:#F0ECE1;
+    --on-desk-soft:#9CB0A4;
+    --coral:#D9482B;
+    --coral-deep:#B5381F;
+    --coral-soft:#F6E2DB;
+    --emerald:#107A57;
+    --emerald-deep:#0B5C42;
+    --emerald-soft:#DCEDE4;
+    --gold:#A8791F;
+    --seg-a:#D9482B;
+    --seg-b:#C4793C;
+    --seg-c:#8A6E5C;
+    --radius:20px;
+    --shadow:0 24px 60px rgba(0,0,0,.28);
+    --font-body:Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif;
+    --font-display:Hahmlet, "Noto Serif KR", "Nanum Myeongjo", serif;
+    --font-mono:"JetBrains Mono", "Noto Sans Mono", ui-monospace, monospace;
+    --font-stamp:"Black Han Sans", Pretendard, sans-serif;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --desk:#D9D0BC;
+      --desk-2:#E5DCC8;
+      --paper:#FFFDF7;
+      --paper-2:#F7F3E8;
+      --paper-3:#EFE9DA;
+      --on-desk:#1B2A24;
+      --on-desk-soft:#4E5D55;
+      --shadow:0 18px 44px rgba(60,50,30,.18);
+    }
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--desk);
+    color:var(--on-desk);
+    font-family:var(--font-body);
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.07), transparent 62%),
+      radial-gradient(80% 50% at 100% 100%, rgba(16,122,87,.18), transparent 70%);
+    z-index:0;
+  }
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  .page{
+    position:relative;
+    z-index:1;
+    max-width:1180px;
+    margin:0 auto;
+    padding:14px 14px calc(26px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-bottom:10px;margin-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  @media (prefers-color-scheme: light){ .masthead{border-bottom-color:rgba(20,36,30,.14)} }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .seal{width:30px;height:30px;flex:none;color:var(--coral)}
+  .brand b{display:block;font-size:14px;font-weight:700;letter-spacing:.02em}
+  .brand span{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--on-desk-soft);text-transform:uppercase}
+  .badge{
+    flex:none;
+    font-size:11px;font-weight:600;
+    padding:6px 10px;border-radius:99px;
+    border:1px solid rgba(255,255,255,.16);
+    color:var(--on-desk);background:rgba(255,255,255,.04);
+    white-space:nowrap;
+  }
+  @media (prefers-color-scheme: light){ .badge{border-color:rgba(20,36,30,.18);background:rgba(255,255,255,.5)} }
+
+  /* ---------- hero ---------- */
+  .hero{margin:0 0 13px}
+  .eyebrow{
+    margin:0 0 6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    color:var(--on-desk-soft);
+  }
+  .eyebrow i{font-style:normal;color:var(--coral)}
+  h1{
+    margin:0 0 11px;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(24px,6.9vw,46px);
+    line-height:1.24;
+    letter-spacing:-0.03em;
+    color:var(--on-desk);
+  }
+  .hl{position:relative;color:var(--coral);white-space:nowrap}
+  .hl .scribble{
+    position:absolute;left:-4%;bottom:-7px;width:108%;height:8px;
+    color:var(--coral);opacity:.5;overflow:visible;
+  }
+  .lede{margin:0;max-width:32em;font-size:12px;color:var(--on-desk-soft);line-height:1.6}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}
+  .col-input,.col-result{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+  /* ---------- paper cards ---------- */
+  .card{
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:var(--radius);
+    padding:15px 14px;
+    box-shadow:var(--shadow);
+  }
+  .card::after{
+    content:"";position:absolute;inset:6px;border-radius:14px;
+    border:1px solid rgba(22,36,31,.07);pointer-events:none;
+  }
+  .sec-head{display:flex;align-items:baseline;gap:8px;margin:0 0 2px}
+  .sec-no{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--coral);
+    letter-spacing:.06em;
+  }
+  .sec-head h2{margin:0;font-size:13px;font-weight:700;letter-spacing:-0.01em}
+  .sec-head .hint{margin-left:auto;font-size:10.5px;color:var(--ink-faint);letter-spacing:.02em}
+
+  /* ---------- inputs ---------- */
+  .q{padding:10px 0 2px;border-top:1px dashed var(--line);margin-top:9px}
+  .q:first-of-type{border-top:0;margin-top:5px;padding-top:2px}
+  .q-head{display:flex;gap:7px;align-items:center;margin-bottom:5px}
+  .q-no{
+    flex:none;width:17px;height:17px;border-radius:50%;
+    display:grid;place-items:center;
+    font-family:var(--font-mono);font-size:9px;font-weight:700;
+    background:var(--ink);color:var(--paper);
+  }
+  .q-head h3{margin:0;font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap}
+  .q-head .qh{margin-left:auto;font-size:9.5px;color:var(--ink-faint);line-height:1.3;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .rev-read{display:flex;align-items:baseline;gap:5px;margin:0}
+  .rev-read .num{font-size:25px;font-weight:700;letter-spacing:-0.03em;line-height:1.1}
+  .rev-read .unit{font-size:12px;font-weight:600;color:var(--ink-soft)}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:28px;margin:1px 0 0;background:transparent;display:block;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--emerald) 0 var(--fill,27%), var(--paper-3) var(--fill,27%) 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--emerald);
+    margin-top:-10px;box-shadow:0 2px 8px rgba(22,36,31,.22);
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--paper-3)}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--emerald)}
+  input[type=range]::-moz-range-thumb{
+    width:22px;height:22px;border-radius:50%;background:var(--paper);
+    border:3px solid var(--emerald);box-shadow:0 2px 8px rgba(22,36,31,.22);
+  }
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    flex:1 1 auto;min-width:0;
+    font-family:var(--font-mono);font-size:11.5px;font-weight:600;
+    padding:5px 4px;border-radius:9px;
+    border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);
+    cursor:pointer;transition:background .15s,border-color .15s,color .15s;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .chip:active{transform:translateY(1px)}
+
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .seg button{
+    min-width:0;
+    padding:7px 3px 6px;border-radius:11px;
+    border:1px solid var(--line);background:var(--paper-2);
+    color:var(--ink);font-family:inherit;font-size:11.5px;font-weight:700;
+    line-height:1.25;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+  }
+  .seg button small{
+    font-family:var(--font-mono);font-size:9px;font-weight:500;
+    color:var(--ink-faint);letter-spacing:-0.02em;white-space:nowrap;
+  }
+  .seg button[aria-pressed="true"]{
+    background:var(--ink);border-color:var(--ink);color:var(--paper);
+    box-shadow:0 6px 16px rgba(22,36,31,.18);
+  }
+  .seg button[aria-pressed="true"] small{color:rgba(249,247,242,.6)}
+
+  .opts{display:flex;flex-direction:column;gap:5px}
+  .opt{
+    display:flex;gap:9px;align-items:flex-start;text-align:left;
+    padding:7px 11px;border-radius:11px;
+    border:1px solid var(--line);background:var(--paper-2);
+    color:var(--ink);font-family:inherit;cursor:pointer;
+    transition:background .15s,border-color .15s,box-shadow .15s;
+  }
+  .opt .dot{
+    flex:none;width:16px;height:16px;border-radius:50%;
+    border:1.5px solid var(--line-strong);margin-top:2px;position:relative;
+    transition:border-color .15s,background .15s;
+  }
+  .opt .dot::after{
+    content:"";position:absolute;inset:3px;border-radius:50%;
+    background:var(--paper);transform:scale(0);transition:transform .18s ease;
+  }
+  .opt b{display:block;font-size:12.5px;font-weight:700;line-height:1.3}
+  .opt em{display:block;font-style:normal;font-size:10.5px;color:var(--ink-faint);margin-top:0;line-height:1.3}
+  .opt[aria-pressed="true"]{background:#fff;border-color:var(--ink);box-shadow:0 4px 14px rgba(22,36,31,.1)}
+  .opt[aria-pressed="true"] .dot{background:var(--emerald);border-color:var(--emerald)}
+  .opt[aria-pressed="true"] .dot::after{transform:scale(1)}
+
+  /* ---------- result ---------- */
+  .result{padding-top:13px;overflow:hidden}
+  .r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .r-kicker{
+    display:block;font-size:9px;font-weight:700;letter-spacing:.16em;
+    color:var(--ink-faint);text-transform:uppercase;
+  }
+  .r-title{margin:3px 0 0;font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:0}
+  .stamp{
+    width:46px;height:46px;flex:none;transform:rotate(-11deg);
+    opacity:.92;mix-blend-mode:multiply;
+  }
+  @media (prefers-color-scheme: dark){ .stamp{mix-blend-mode:normal;opacity:.95} }
+
+  .amount{
+    display:flex;align-items:baseline;gap:3px;
+    margin:5px 0 0;flex-wrap:wrap;
+  }
+  .amount .num{
+    font-size:clamp(30px,10.6vw,46px);
+    font-weight:700;line-height:1.02;letter-spacing:-0.045em;
+    color:var(--coral-deep);
+  }
+  .amount .cur{font-size:17px;font-weight:700;color:var(--coral-deep);letter-spacing:0;margin-left:4px}
+  .range{
+    margin:3px 0 0;font-size:10.5px;color:var(--ink-faint);line-height:1.45;
+  }
+  .range b{color:var(--ink-soft);font-family:var(--font-mono);font-weight:600}
+
+  .donut-row{
+    display:flex;align-items:center;gap:14px;
+    margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  }
+  .donut{width:74px;height:74px;flex:none;overflow:visible}
+  .donut circle.seg{transition:stroke-dasharray .55s cubic-bezier(.22,.8,.28,1),stroke-dashoffset .55s cubic-bezier(.22,.8,.28,1)}
+  .donut .c-label{font-family:var(--font-mono);font-size:15px;font-weight:700;fill:var(--ink)}
+  .donut .c-sub{font-family:var(--font-body);font-size:7.5px;font-weight:600;fill:var(--ink-faint);letter-spacing:.08em}
+
+  .legend{list-style:none;margin:0;padding:0;flex:1;max-width:360px;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .legend li{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;line-height:1.25}
+  .legend .sw{width:8px;height:8px;border-radius:2px;flex:none;margin-top:2px}
+  .legend .nm{flex:1;min-width:0;color:var(--ink-soft);line-height:1.32;word-break:keep-all}
+  .legend .val{flex:none;display:flex;align-items:baseline;gap:6px}
+  .legend .vl{font-family:var(--font-mono);font-weight:600;font-size:10.5px;color:var(--ink);white-space:nowrap}
+  .legend .pc{font-family:var(--font-mono);font-size:9px;color:var(--ink-faint);white-space:nowrap;text-align:right}
+
+  /* ---------- alert line ---------- */
+  .alert{
+    position:relative;
+    display:flex;gap:11px;align-items:flex-start;
+    padding:10px 12px;border-radius:13px;
+    background:linear-gradient(160deg,#3A1A12,#2A150F);
+    border:1px solid rgba(217,72,43,.35);
+    color:#FBEFE9;
+  }
+  .alert .ic{flex:none;width:17px;height:17px;color:#FF8A6B;margin-top:1px}
+  .alert p{margin:0;font-size:11px;line-height:1.5;color:#F3DED5}
+  .alert b{color:#fff;font-weight:700}
+  .alert .num{color:#FFB39C;font-weight:700}
+
+  /* ---------- receipt ---------- */
+  .receipt{
+    --zig:7px;
+    position:relative;
+    background:var(--paper);
+    color:var(--ink);
+    padding:16px 15px 12px;
+    font-family:var(--font-mono);
+    -webkit-mask:
+      radial-gradient(circle var(--zig) at var(--zig) 0, #0000 calc(var(--zig) - .6px), #000 var(--zig)) top/calc(var(--zig)*2) var(--zig) repeat-x,
+      radial-gradient(circle var(--zig) at var(--zig) var(--zig), #0000 calc(var(--zig) - .6px), #000 var(--zig)) bottom/calc(var(--zig)*2) var(--zig) repeat-x,
+      linear-gradient(#000 0 0) center/100% calc(100% - var(--zig)*2 + 1px) no-repeat;
+    mask:
+      radial-gradient(circle var(--zig) at var(--zig) 0, #0000 calc(var(--zig) - .6px), #000 var(--zig)) top/calc(var(--zig)*2) var(--zig) repeat-x,
+      radial-gradient(circle var(--zig) at var(--zig) var(--zig), #0000 calc(var(--zig) - .6px), #000 var(--zig)) bottom/calc(var(--zig)*2) var(--zig) repeat-x,
+      linear-gradient(#000 0 0) center/100% calc(100% - var(--zig)*2 + 1px) no-repeat;
+  }
+  .rc-head{text-align:center}
+  .rc-title{
+    font-family:var(--font-body);font-size:13.5px;font-weight:800;
+    letter-spacing:.24em;margin:0 0 2px;color:var(--ink);text-indent:.24em;
+  }
+  .rc-sub{font-size:8px;letter-spacing:.2em;color:var(--ink-faint);margin:0 0 8px}
+  .dash{height:1px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 3px,transparent 3px 7px);margin:7px 0}
+  .rc-meta{display:flex;justify-content:space-between;gap:10px;font-size:9.5px;color:var(--ink-faint);line-height:1.6;letter-spacing:.02em}
+  .rc-meta b{color:var(--ink-soft);font-weight:600}
+  .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .items li{display:flex;align-items:baseline;gap:6px;font-size:11.5px}
+  .items .nm{color:var(--ink-soft);font-family:var(--font-body);font-size:11.5px;line-height:1.35;flex:none;max-width:64%}
+  .items .lead{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-3px)}
+  .items .vl{font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+  .tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:2px}
+  .tot span:first-child{font-family:var(--font-body);font-size:12px;font-weight:700;color:var(--ink)}
+  .tot .vl{font-size:14.5px;font-weight:700;letter-spacing:-0.03em}
+  .tot.big .vl{font-size:17px;color:var(--coral-deep)}
+  .rc-note{margin:6px 0 0;font-size:8px;line-height:1.5;color:var(--ink-faint);letter-spacing:0}
+  .barcode{
+    height:20px;margin:7px 0 3px;
+    background:repeating-linear-gradient(90deg,
+      var(--ink) 0 1.5px, transparent 1.5px 3.5px,
+      var(--ink) 3.5px 5px, transparent 5px 9px,
+      var(--ink) 9px 11.5px, transparent 11.5px 13px,
+      var(--ink) 13px 14px, transparent 14px 18px);
+    opacity:.86;
+  }
+  .bc-num{text-align:center;font-size:8px;letter-spacing:.32em;color:var(--ink-faint)}
+
+  /* ---------- fixes / CTA ---------- */
+  .fixes{display:flex;flex-direction:column;gap:7px}
+  .fix-head{display:flex;align-items:baseline;gap:8px;margin:2px 2px 0}
+  .fix-head h2{margin:0;font-size:13px;font-weight:700;color:var(--on-desk)}
+  .fix-head .sec-no{color:var(--coral)}
+  .fix{
+    display:block;text-decoration:none;border-radius:15px;padding:11px 13px 10px;
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .fix:active{transform:translateY(1px)}
+  .fix.primary{
+    background:linear-gradient(155deg,#128965,#0B5E45);
+    border:1px solid rgba(255,255,255,.14);
+    color:#F4FBF7;box-shadow:0 18px 40px rgba(0,0,0,.3);
+  }
+  .fix.ghost{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.18);
+    color:var(--on-desk);
+  }
+  @media (prefers-color-scheme: light){
+    .fix.ghost{background:rgba(255,255,255,.55);border-color:rgba(20,36,30,.16)}
+  }
+  .fix-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .fix .tag{
+    font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 8px;border-radius:99px;
+  }
+  .fix.primary .tag{background:rgba(255,255,255,.16);color:#EAF7F0}
+  .fix.ghost .tag{background:rgba(255,255,255,.1);color:var(--on-desk-soft);border:1px solid rgba(255,255,255,.14)}
+  @media (prefers-color-scheme: light){ .fix.ghost .tag{background:rgba(20,36,30,.06);border-color:rgba(20,36,30,.12)} }
+  .fix .price{font-size:15px;font-weight:700;letter-spacing:-0.02em}
+  .fix .price span{font-family:var(--font-body);font-size:11px;font-weight:600;margin-left:1px}
+  .fix h3{margin:0 0 3px;font-size:14px;font-weight:800;letter-spacing:-0.02em;line-height:1.3}
+  .fix p{margin:0 0 8px;font-size:10.5px;line-height:1.5;color:rgba(244,251,247,.78)}
+  .fix.ghost p{color:var(--on-desk-soft)}
+  .fix .go{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:11.5px;font-weight:700;padding-top:7px;
+    border-top:1px dashed rgba(255,255,255,.2);
+  }
+  .fix.ghost .go{border-top-color:rgba(255,255,255,.16)}
+  @media (prefers-color-scheme: light){ .fix.ghost .go{border-top-color:rgba(20,36,30,.16)} }
+  .fix .go svg{width:15px;height:15px;flex:none;transition:transform .16s ease}
+  .fix:hover .go svg{transform:translateX(3px)}
+  .fix-note{margin:1px 2px 0;font-size:9px;line-height:1.4;color:var(--on-desk-soft);text-align:center}
+
+  /* ---------- basis ---------- */
+  details.basis{
+    border-radius:14px;border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.03);
+    padding:0 14px;
+  }
+  @media (prefers-color-scheme: light){ details.basis{border-color:rgba(20,36,30,.14);background:rgba(255,255,255,.4)} }
+  details.basis summary{
+    cursor:pointer;list-style:none;padding:10px 0;
+    font-size:11.5px;font-weight:600;color:var(--on-desk-soft);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  details.basis summary::-webkit-details-marker{display:none}
+  details.basis summary .plus{font-family:var(--font-mono);font-size:14px;transition:transform .2s}
+  details.basis[open] summary .plus{transform:rotate(45deg)}
+  details.basis ol{
+    margin:0;padding:0 0 14px 0;list-style:none;
+    display:flex;flex-direction:column;gap:9px;
+    font-size:10.5px;line-height:1.65;color:var(--on-desk-soft);
+  }
+  details.basis li{display:flex;gap:7px}
+  details.basis li span:first-child{
+    font-family:var(--font-mono);font-size:9.5px;color:var(--coral);flex:none;padding-top:1px;
+  }
+  details.basis .warn{color:var(--on-desk);font-weight:600}
+
+  footer{
+    margin:12px 2px 0;display:flex;justify-content:space-between;gap:10px;
+    font-size:9px;color:var(--on-desk-soft);line-height:1.5;
+  }
+  footer b{color:var(--on-desk);font-weight:600}
+
+  /* ---------- narrow phones ---------- */
+  @media (max-width:365px){
+    .donut{width:96px;height:96px}
+    .donut-row{gap:11px}
+    .legend li{font-size:10.5px;gap:5px}
+    .legend .vl{font-size:10.5px}
+    .legend .pc{display:none}
+    .receipt{padding-left:15px;padding-right:15px}
+    .items .nm{font-size:10.5px;max-width:60%}
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width:880px){
+    .page{padding:26px 26px calc(48px + env(safe-area-inset-bottom))}
+    .layout{grid-template-columns:minmax(0,338px) minmax(0,1fr);gap:22px;align-items:start}
+    .col-input{position:sticky;top:22px}
+    .col-result .fixes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .col-result .fix-head,.col-result .fix-note{grid-column:1/-1}
+    .col-result .fix h3{font-size:15px}
+    .receipt{max-width:none}
+    h1{font-size:52px}
+  }
+  @media (min-width:620px) and (max-width:879px){
+    .layout{max-width:600px;margin:0 auto}
+  }
+  @media (min-width:1180px){
+    .col-result{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 344px;
+      grid-template-areas:"result receipt" "alert receipt" "fixes fixes" "basis basis";
+      gap:16px 18px;align-items:start;
+    }
+    .col-result .result{grid-area:result}
+    .col-result .alert{grid-area:alert}
+    .col-result .receipt{grid-area:receipt;max-width:none}
+    .col-result .fixes{grid-area:fixes}
+    .col-result details.basis{grid-area:basis}
+  }
+  @media (min-width:880px) and (max-width:1120px){
+    .layout{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="13.5" fill="none" stroke="currentColor" stroke-width=".9" stroke-dasharray="1.6 2.6"/>
+        <path d="M13 25.5 27 14.5M13 19.5 27 8.5" stroke="currentColor" stroke-width="0" />
+        <text x="20" y="24.5" text-anchor="middle" font-size="10.5" font-family="Black Han Sans, sans-serif" fill="currentColor">세무</text>
+      </svg>
+      <div>
+        <b>세무 진단소</b>
+        <span>2027 tax leak report</span>
+      </div>
+    </div>
+    <div class="badge">무료 · 로그인 없음</div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">1인 사업자 <i>·</i> 프리랜서 세무 진단</p>
+    <h1>새고 있는 돈,<br><span class="hl">10초<svg class="scribble" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5C28 3 52 10.5 78 6.5 95 4 108 5 117 4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></span> 만에 찾습니다</h1>
+    <p class="lede">3가지만 고르면 신고 때 새는 돈이 나옵니다.</p>
+  </section>
+
+  <div class="layout">
+
+    <!-- ============ INPUT ============ -->
+    <div class="col-input">
+      <section class="card form" aria-label="진단 입력">
+        <div class="sec-head">
+          <span class="sec-no">01</span>
+          <h2>진단 항목</h2>
+          <span class="hint">고르면 바로 계산</span>
+        </div>
+
+        <div class="q">
+          <div class="q-head">
+            <span class="q-no">1</span>
+            <h3>월 평균 매출</h3>
+            <span class="qh">부가세·소득세 기준</span>
+          </div>
+          <div class="rev-read"><span class="num" id="revNum">500</span><span class="unit">만 원</span></div>
+          <input type="range" id="revRange" min="100" max="2000" step="50" value="500" aria-label="월 평균 매출(만 원)">
+          <div class="chips" id="revChips">
+            <button class="chip" type="button" data-rev="100">100</button>
+            <button class="chip" type="button" data-rev="300">300</button>
+            <button class="chip" type="button" data-rev="500">500</button>
+            <button class="chip" type="button" data-rev="1000">1,000</button>
+            <button class="chip" type="button" data-rev="2000">2,000</button>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-head">
+            <span class="q-no">2</span>
+            <h3>사업 유형</h3>
+            <span class="qh">신고 방식이 달라집니다</span>
+          </div>
+          <div class="seg" id="bizSeg" role="group" aria-label="사업 유형">
+            <button type="button" data-biz="free" aria-pressed="true">프리랜서<small>3.3%</small></button>
+            <button type="button" data-biz="simple" aria-pressed="false">간이과세<small>연 1회</small></button>
+            <button type="button" data-biz="general" aria-pressed="false">일반과세<small>매입공제</small></button>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-head">
+            <span class="q-no">3</span>
+            <h3>지금 장부·증빙 관리</h3>
+            <span class="qh">가장 가까운 하나</span>
+          </div>
+          <div class="opts" id="bookOpts" role="group" aria-label="장부 관리 방식">
+            <button class="opt" type="button" data-book="0" aria-pressed="true">
+              <span class="dot"></span>
+              <span><b>주먹구구 · 통장만 봄</b><em>카드·현금영수증은 모아두지 않는다</em></span>
+            </button>
+            <button class="opt" type="button" data-book="1" aria-pressed="false">
+              <span class="dot"></span>
+              <span><b>카드내역만 가끔 정리</b><em>연말에 몰아서 엑셀로 옮긴다</em></span>
+            </button>
+            <button class="opt" type="button" data-book="2" aria-pressed="false">
+              <span class="dot"></span>
+              <span><b>매월 자동 장부·세금 관리</b><em>경비와 세금을 매달 정리한다</em></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ RESULT ============ -->
+    <div class="col-result">
+
+      <section class="card result" aria-live="polite" id="resultCard">
+        <div class="r-head">
+          <div>
+            <span class="r-kicker">Diagnosis · 2026 세법 기준</span>
+            <p class="r-title">연간 불필요 손실 (추정)</p>
+          </div>
+          <svg class="stamp" id="stamp" viewBox="0 0 88 88" aria-hidden="true">
+            <circle cx="44" cy="44" r="41" fill="none" stroke="#C63E22" stroke-width="2.6"/>
+            <circle cx="44" cy="44" r="34.5" fill="none" stroke="#C63E22" stroke-width=".9" stroke-dasharray="2 3"/>
+            <text x="44" y="41" text-anchor="middle" font-size="24" font-family="Black Han Sans, sans-serif" fill="#C63E22" letter-spacing="1">누수</text>
+            <text x="44" y="61" text-anchor="middle" font-size="11.5" font-family="Pretendard, sans-serif" font-weight="700" fill="#C63E22" letter-spacing="3">확인</text>
+          </svg>
+        </div>
+
+        <div class="amount">
+          <span class="num" id="lossNum">0</span>
+          <span class="cur">원</span>
+        </div>
+        <p class="range">추정 범위 <b id="rangeTxt">—</b></p>
+
+        <div class="donut-row">
+          <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#E8E1D1" stroke-width="13"/>
+            <g transform="rotate(-90 60 60)">
+              <circle class="seg" id="segA" cx="60" cy="60" r="52" fill="none" stroke="#D9482B" stroke-width="13" stroke-linecap="butt" stroke-dasharray="0 327"/>
+              <circle class="seg" id="segB" cx="60" cy="60" r="52" fill="none" stroke="#C4793C" stroke-width="13" stroke-linecap="butt" stroke-dasharray="0 327"/>
+              <circle class="seg" id="segC" cx="60" cy="60" r="52" fill="none" stroke="#8A6E5C" stroke-width="13" stroke-linecap="butt" stroke-dasharray="0 327"/>
+            </g>
+            <text class="c-label" id="donutCenter" x="60" y="60" text-anchor="middle">0</text>
+            <text class="c-sub" x="60" y="73" text-anchor="middle">월 누수</text>
+          </svg>
+          <ul class="legend">
+            <li><span class="sw" style="background:#D9482B"></span><span class="nm">경비·증빙 누락</span><span class="val"><span class="vl" id="lgA">0만</span><span class="pc" id="pcA">0%</span></span></li>
+            <li><span class="sw" style="background:#C4793C"></span><span class="nm" id="lgBnm">기장세액공제 미적용</span><span class="val"><span class="vl" id="lgB">0만</span><span class="pc" id="pcB">0%</span></span></li>
+            <li><span class="sw" style="background:#8A6E5C"></span><span class="nm" id="lgCnm">부가세 매입세액 누락</span><span class="val"><span class="vl" id="lgC">0만</span><span class="pc" id="pcC">0%</span></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="alert">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.2 2.9 20h18.2L12 3.2Z"/><path d="M12 9.4v4.6"/><path d="M12 17.2h.01"/>
+        </svg>
+        <p id="alertTxt">지금 안 챙기면 2027년 신고 때 그대로 날아갑니다.</p>
+      </div>
+
+      <section class="receipt" id="receipt" aria-label="월 누수 영수증">
+        <div class="rc-head">
+          <p class="rc-title">세금누수영수증</p>
+          <p class="rc-sub">MONTHLY TAX LEAK RECEIPT</p>
+        </div>
+        <div class="rc-meta">
+          <div>NO. <b id="rcNo">2027-0000</b></div>
+          <div>발행 <b>2026.12.13</b></div>
+        </div>
+        <div class="dash"></div>
+        <ul class="items">
+          <li><span class="nm">경비·증빙 누락 (소득세)</span><span class="lead"></span><span class="vl" id="rcA">0</span></li>
+          <li><span class="nm" id="rcBnm">기장세액공제 미적용</span><span class="lead"></span><span class="vl" id="rcB">0</span></li>
+          <li><span class="nm" id="rcCnm">부가세 매입세액 누락</span><span class="lead"></span><span class="vl" id="rcC">0</span></li>
+        </ul>
+        <div class="dash"></div>
+        <div class="tot"><span>월 합계</span><span class="vl num" id="rcMonth">0</span></div>
+        <div class="tot big"><span>12개월 누적</span><span class="vl num" id="rcYear">0</span></div>
+        <div class="dash"></div>
+        <p class="rc-note">* 2026년 세법 상수와 입력값으로 낸 참고용 추정치입니다.</p>
+        <div class="barcode"></div>
+        <div class="bc-num" id="bcNum">2027 0000 0313</div>
+      </section>
+
+      <section class="fixes">
+        <div class="fix-head"><span class="sec-no">02</span><h2>이 누수를 막는 방법</h2></div>
+
+        <a class="fix primary" href="https://www.postype.com/@heartney20/post/23858408" target="_blank" rel="noopener">
+          <div class="fix-top">
+            <span class="tag">바로 적용</span>
+            <span class="price num">14,900<span>원</span></span>
+          </div>
+          <h3>2027 현금흐름 · 세금 관리 키트</h3>
+          <p>엑셀 5시트 + 가이드. 부가세·종소세 적립액까지 자동 계산.</p>
+          <span class="go">키트 받으러 가기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+          </span>
+        </a>
+
+        <a class="fix ghost" href="https://kmong.com/@%ED%95%98%ED%8A%B8%EB%8B%88%EC%9E%90%EB%8F%99%ED%99%94%EC%97%B0%EA%B5%AC%EC%86%8C" target="_blank" rel="noopener">
+          <div class="fix-top">
+            <span class="tag">맞춤 제작</span>
+          </div>
+          <h3>내 업종에 맞춰 자동화 구축</h3>
+          <p>주문·정산·리포트 요약까지, 쓰는 시트 그대로 자동화.</p>
+          <span class="go">크몽에서 상담하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+          </span>
+        </a>
+      </section>
+
+      <details class="basis">
+        <summary><span>계산 기준 보기</span><span class="plus">+</span></summary>
+        <ol>
+          <li><span>01</span><span><b>실경비율</b> — 매출의 35%를 가정했습니다(손실 범위 계산 시 25~45%). 업종 평균과 다를 수 있습니다.</span></li>
+          <li><span>02</span><span><b>경비 포착률</b> — 주먹구구 35% / 카드내역만 정리 60% / 매월 자동 장부 90%. 실제 증빙 보관 상태에 따라 달라집니다.</span></li>
+          <li><span>03</span><span><b>소득세</b> — 2026년 종합소득세율(6~42%)과 지방소득세 10%, 소득공제 300만 원을 가정했습니다.</span></li>
+          <li><span>04</span><span><b>기장</b> — 연 매출 7,500만 원 미만은 <b>기장세액공제(산출세액의 20%)</b> 미적용분, 이상은 <b>무기장 가산세(산출세액의 20%)</b> 리스크로 계산했습니다.</span></li>
+          <li><span>05</span><span><b>부가세</b> — 일반과세자는 누락 경비의 매입세액 10%, 간이과세자는 업종 부가율 15% 가정 후 과소신고 가산세 10%, 프리랜서는 3.3% 원천징수 후 과소납부 가산세 10%로 계산했습니다.</span></li>
+          <li><span>06</span><span class="warn">이 계산기는 참고용이며 세무 자문이 아닙니다. 실제 신고 세액은 업종·공제·신고 방식에 따라 달라지므로 세무사 상담을 권합니다.</span></li>
+        </ol>
+      </details>
+
+    </div>
+  </div>
+
+  <footer>
+    <div>세무 진단소 · 만든 사람 하트니</div>
+    <div style="text-align:right">입력값은 이 기기에만 저장 · 로그인 없음</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var BIZ = {
+    free:    {label:'프리랜서 3.3%'},
+    simple:  {label:'간이과세자'},
+    general: {label:'일반과세자'}
+  };
+  var BOOKS = [
+    {capture:0.35, risk:1.0, name:'주먹구구 · 통장만 봄'},
+    {capture:0.60, risk:0.6, name:'카드내역만 가끔 정리'},
+    {capture:0.90, risk:0.0, name:'매월 자동 장부·세금 관리'}
+  ];
+  var EXP = 0.35, EXP_LOW = 0.25, EXP_HIGH = 0.45, BASE_CAP = 0.90;
+  var DEDUCT = 3000000, SIMPLE_VAT_RATIO = 0.15, WITHHOLD = 0.033;
+  var R = 52, CIRC = 2 * Math.PI * R;
+
+  var state = { rev: 500, biz: 'free', book: 0 };
+  var shown = 0;
+
+  function won(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function man(n){ return Math.round(n / 10000).toLocaleString('ko-KR'); }
+
+  function incomeTax(t){
+    if (t <= 0) return 0;
+    var B = [[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],
+             [150000000,.35,15440000],[300000000,.38,19940000],[500000000,.40,25940000],
+             [Infinity,.42,35940000]];
+    for (var i=0;i<B.length;i++){ if (t <= B[i][0]) return t * B[i][1] - B[i][2]; }
+    return 0;
+  }
+  function taxAt(annual, expRatio, capture){
+    var expense = annual * expRatio * capture;
+    var taxable = Math.max(0, annual - expense - DEDUCT);
+    var tax = Math.max(0, Math.round(incomeTax(taxable)));
+    return { tax: tax, total: Math.round(tax * 1.1) };
+  }
+
+  function calc(revMan, biz, bookIdx, expRatio){
+    var annual = revMan * 10000 * 12;
+    var book = BOOKS[bookIdx];
+    var cur = taxAt(annual, expRatio, book.capture);
+    var base = taxAt(annual, expRatio, BASE_CAP);
+    var missing = annual * expRatio * (BASE_CAP - book.capture);
+
+    var A = Math.max(0, cur.total - base.total);
+    var B = Math.round(cur.tax * 0.20 * book.risk);
+    var bLabel = annual >= 75000000 ? '무기장 가산세 리스크' : '기장세액공제 미적용';
+
+    var C = 0, cLabel = '';
+    if (biz === 'general'){
+      C = Math.round(missing * 0.10);
+      cLabel = '부가세 매입세액 누락';
+    } else if (biz === 'simple'){
+      var vat = annual * SIMPLE_VAT_RATIO * 0.10;
+      C = Math.round(vat * 0.10 * book.risk);
+      cLabel = '부가세 과소신고 가산세';
+    } else {
+      var unpaid = Math.max(0, cur.total - annual * WITHHOLD);
+      C = Math.round(unpaid * 0.10 * book.risk);
+      cLabel = '소득세 과소납부 가산세';
+    }
+    return { annual: annual, A: A, B: B, C: C, total: A + B + C,
+             bLabel: bLabel, cLabel: cLabel, curTax: cur.total, baseTax: base.total };
+  }
+
+  /* ---- elements ---- */
+  var $ = function(id){ return document.getElementById(id); };
+  var revNum = $('revNum'), revRange = $('revRange'), revChips = $('revChips');
+  var bizSeg = $('bizSeg'), bookOpts = $('bookOpts');
+  var lossNum = $('lossNum'), rangeTxt = $('rangeTxt');
+  var segA = $('segA'), segB = $('segB'), segC = $('segC');
+  var lgA = $('lgA'), lgB = $('lgB'), lgC = $('lgC');
+  var pcA = $('pcA'), pcB = $('pcB'), pcC = $('pcC');
+  var lgBnm = $('lgBnm'), lgCnm = $('lgCnm'), rcBnm = $('rcBnm'), rcCnm = $('rcCnm');
+  var rcA = $('rcA'), rcB = $('rcB'), rcC = $('rcC'), rcMonth = $('rcMonth'), rcYear = $('rcYear');
+  var alertTxt = $('alertTxt'), donutCenter = $('donutCenter');
+  var stamp = $('stamp'), rcNo = $('rcNo'), bcNum = $('bcNum');
+
+  /* ---- animate the headline number ---- */
+  var raf = null;
+  function animateTo(target){
+    var from = shown, delta = target - from;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ shown = target; lossNum.textContent = won(target); return; }
+    if (!delta){ lossNum.textContent = won(target); return; }
+    if (raf) cancelAnimationFrame(raf);
+    var t0 = null, dur = 520;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      var v = from + delta * e;
+      lossNum.textContent = won(v);
+      if (p < 1){ raf = requestAnimationFrame(step); }
+      else { shown = target; lossNum.textContent = won(target); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  function setSegment(el, len, offset){
+    var dash = Math.max(0, len - 2.5);
+    el.setAttribute('stroke-dasharray', dash + ' ' + CIRC);
+    el.setAttribute('stroke-dashoffset', -offset);
+  }
+
+  function render(animate){
+    var base = calc(state.rev, state.biz, state.book, EXP);
+    var low  = calc(state.rev, state.biz, state.book, EXP_LOW);
+    var high = calc(state.rev, state.biz, state.book, EXP_HIGH);
+
+    /* monthly figures, rounded so the receipt adds up exactly */
+    var unit = (base.total / 12) >= 100000 ? 10000 : 1000;
+    var parts = [base.A, base.B, base.C].map(function(v){ return Math.round(v / 12 / unit) * unit; });
+    var target = Math.round(base.total / 12 / unit) * unit;
+    if (base.total > 0 && target === 0) target = unit;
+    var diff = target - (parts[0] + parts[1] + parts[2]);
+    parts[2] += diff;
+    var monthly = parts[0] + parts[1] + parts[2];
+    var annual = monthly * 12;
+
+    if (animate !== false) animateTo(annual);
+    else { shown = annual; lossNum.textContent = won(annual); }
+
+    var lo = Math.round(low.total / 12 / 10000) * 12;   /* 만 원 */
+    var hi = Math.round(high.total / 12 / 10000) * 12;
+    if (base.total <= 0){
+      rangeTxt.textContent = '지금 관리 상태가 가장 좋습니다';
+    } else {
+      rangeTxt.textContent = Math.min(lo, hi).toLocaleString('ko-KR') + '만 ~ ' + Math.max(lo, hi).toLocaleString('ko-KR') + '만 원';
+    }
+
+    /* donut */
+    var tot = base.A + base.B + base.C;
+    if (tot > 0){
+      var lA = CIRC * base.A / tot, lB = CIRC * base.B / tot, lC = CIRC * base.C / tot;
+      setSegment(segA, lA, 0);
+      setSegment(segB, lB, lA);
+      setSegment(segC, lC, lA + lB);
+      pcA.textContent = Math.round(base.A / tot * 100) + '%';
+      pcB.textContent = Math.round(base.B / tot * 100) + '%';
+      pcC.textContent = Math.max(0, 100 - Math.round(base.A / tot * 100) - Math.round(base.B / tot * 100)) + '%';
+    } else {
+      setSegment(segA, 0, 0); setSegment(segB, 0, 0); setSegment(segC, 0, 0);
+      pcA.textContent = pcB.textContent = pcC.textContent = '0%';
+    }
+    lgA.textContent = man(base.A) + '만';
+    lgB.textContent = man(base.B) + '만';
+    lgC.textContent = man(base.C) + '만';
+    donutCenter.textContent = (monthly / 10000).toFixed(1) + '만';
+
+    lgBnm.textContent = base.bLabel;
+    rcBnm.textContent = base.bLabel;
+    lgCnm.textContent = base.cLabel;
+    rcCnm.textContent = base.cLabel;
+
+    /* receipt */
+    rcA.textContent = won(parts[0]);
+    rcB.textContent = won(parts[1]);
+    rcC.textContent = won(parts[2]);
+    rcMonth.textContent = won(monthly);
+    rcYear.textContent = won(annual);
+
+    /* stamps + ids */
+    var code = String((state.rev * 7 + state.book * 13 + (state.biz === 'general' ? 3 : state.biz === 'simple' ? 5 : 7)) % 10000);
+    while (code.length < 4) code = '0' + code;
+    rcNo.textContent = '2027-' + code;
+    bcNum.textContent = '2027 ' + code + ' 0' + (state.book + 1) + '31';
+
+    var due = state.biz === 'free'
+      ? '2027년 5월 31일 종합소득세 신고'
+      : '2027년 1월 25일 부가세 확정신고와 5월 종합소득세 신고';
+    if (annual <= 0){
+      alertTxt.innerHTML = '지금 장부 관리는 <b>누수 없이</b> 돌아가고 있습니다. 2027년에도 이 상태를 유지하세요.';
+      stamp.style.opacity = '.45';
+      stamp.style.transform = 'rotate(-11deg) scale(.92)';
+    } else {
+      alertTxt.innerHTML = '지금 안 챙기면 ' + due + ' 때 <span class="num">' + won(annual) + '원</span>이 그대로 날아갑니다.';
+      stamp.style.opacity = '.92';
+      stamp.style.transform = 'rotate(-11deg) scale(1)';
+    }
+
+    /* inputs */
+    revNum.textContent = state.rev.toLocaleString('ko-KR');
+    var fill = (state.rev - 100) / (2000 - 100) * 100;
+    revRange.style.setProperty('--fill', fill + '%');
+    revRange.value = state.rev;
+
+    Array.prototype.forEach.call(revChips.children, function(b){
+      b.setAttribute('aria-pressed', String(Number(b.dataset.rev) === state.rev));
+    });
+    Array.prototype.forEach.call(bizSeg.children, function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.biz === state.biz));
+    });
+    Array.prototype.forEach.call(bookOpts.children, function(b){
+      b.setAttribute('aria-pressed', String(Number(b.dataset.book) === state.book));
+    });
+  }
+
+  /* ---- persist (own key per value) ---- */
+  function save(key, value){ try { localStorage.setItem('tl.' + key, String(value)); } catch(e){} }
+  function load(){
+    try {
+      var r = Number(localStorage.getItem('tl.rev'));
+      if (r >= 100 && r <= 2000) state.rev = r;
+      var b = localStorage.getItem('tl.biz');
+      if (b && BIZ[b]) state.biz = b;
+      var k = Number(localStorage.getItem('tl.books'));
+      if (k === 0 || k === 1 || k === 2) state.book = k;
+    } catch(e){}
+  }
+
+  /* ---- events ---- */
+  revRange.addEventListener('input', function(){
+    state.rev = Number(revRange.value);
+    render();
+  });
+  revRange.addEventListener('change', function(){ save('rev', state.rev); });
+
+  revChips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    state.rev = Number(b.dataset.rev);
+    save('rev', state.rev);
+    render();
+  });
+
+  bizSeg.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-biz]');
+    if (!b) return;
+    state.biz = b.dataset.biz;
+    save('biz', state.biz);
+    render();
+  });
+
+  bookOpts.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-book]');
+    if (!b) return;
+    state.book = Number(b.dataset.book);
+    save('books', state.book);
+    render();
+  });
+
+  /* ---- boot ---- */
+  load();
+  render(false);
+})();
+</script>
+</body>
+</html>

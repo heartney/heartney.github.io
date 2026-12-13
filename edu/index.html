@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<title>유아·초·중·고 교육 유튜버 지도</title>
+<meta name="description" content="유딩·초딩·중딩·고딩 시기별로 실제 도움이 되는 교육 채널과 학습 자료를 한 장에 정리했습니다. 광고성 채널은 걸러냈습니다.">
+<meta name="author" content="하트니">
+<link rel="canonical" href="https://inae84park-debug.github.io/edu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하트니 생활·재테크 도구 연구소">
+<meta property="og:title" content="유아·초·중·고 교육 유튜버 지도">
+<meta property="og:description" content="유딩·초딩·중딩·고딩 시기별로 실제 도움이 되는 교육 채널과 학습 자료를 한 장에 정리했습니다. 광고성 채널은 걸러냈습니다.">
+<meta property="og:url" content="https://inae84park-debug.github.io/edu/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="유아·초·중·고 교육 유튜버 지도">
+<meta name="twitter:description" content="유딩·초딩·중딩·고딩 시기별로 실제 도움이 되는 교육 채널과 학습 자료를 한 장에 정리했습니다. 광고성 채널은 걸러냈습니다.">
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#FAF9F6;
+    --white:#FFFFFF;
+    --ink:#1B1B1B;
+    --ink2:#54534C;
+    --ink3:#8A887F;
+    --my:#FEF08A;
+    --mb:#BAE6FD;
+    --mr:#FECACA;
+    --acc:#E4572E;
+    --title:'Do Hyeon','Jua',system-ui,sans-serif;
+    --hand:'Gaegu','Nanum Pen','Pretendard',sans-serif;
+    --body:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --num:'Barlow Condensed','Pretendard',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;color:var(--ink);font-family:var(--body);
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(27,27,27,.05) 1px, transparent 1px);
+    background-size:24px 24px;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+
+  .wrap{max-width:1260px;margin:0 auto;padding:0 18px}
+  header{padding:22px 0 4px;position:relative}
+  .kicker{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--num);font-size:12.5px;letter-spacing:.16em;
+    color:var(--ink3);text-transform:uppercase
+  }
+  .kicker i{display:inline-block;width:9px;height:9px;background:var(--acc);
+    clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 93%,50% 71%,21% 93%,32% 57%,2% 35%,39% 35%);
+    font-style:normal}
+  h1{
+    font-family:var(--title);font-weight:400;
+    font-size:clamp(26px,4.4vw,46px);
+    line-height:1.14;letter-spacing:-.01em;margin:6px 0 8px;
+  }
+  h1 .hl{
+    background:linear-gradient(transparent 56%, var(--my) 56%, var(--my) 94%, transparent 94%);
+    padding:0 3px;border-radius:2px;
+  }
+  .lede{font-size:13.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:44em}
+  .lede b{font-weight:700;color:var(--ink)}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:2px solid var(--ink);background:var(--white);
+    border-radius:999px;padding:6px 14px;font-family:var(--hand);font-size:15.5px;
+    color:var(--ink);cursor:pointer;line-height:1.2;
+  }
+  .chip[aria-pressed="true"]{background:var(--my);box-shadow:2px 2px 0 var(--ink)}
+  .gcap{
+    margin:8px 0 2px;border:2px dashed rgba(27,27,27,.34);border-radius:12px;
+    padding:9px 12px;background:rgba(255,255,255,.74);
+    font-size:13.4px;line-height:1.55;color:var(--ink2)
+  }
+  .gcap b{font-family:var(--hand);font-size:15.5px;color:var(--ink);font-weight:400}
+  .gcap[hidden]{display:none}
+
+  .map{
+    position:relative;max-width:1224px;margin:6px auto 0;padding:10px 0 4px;
+    display:grid;grid-template-columns:minmax(0,352px) minmax(0,1.02fr) minmax(0,352px);
+    grid-template-rows:auto auto auto;gap:24px 30px;align-items:center;justify-content:center;
+  }
+  #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .cards{display:contents}
+
+  .center{
+    grid-area:2/2/3/3;position:relative;z-index:2;
+    background:var(--white);border:3px solid var(--ink);
+    border-radius:20px 14px 22px 16px / 16px 22px 14px 20px;
+    padding:16px 14px 14px;text-align:center;
+    box-shadow:5px 6px 0 rgba(27,27,27,.07);transform:rotate(-.5deg);
+  }
+  .center .star{position:absolute;left:-15px;top:-17px;width:52px;height:52px;z-index:3}
+  .center .mapico{width:29px;height:29px;display:block;margin:0 auto 2px}
+  .center .c-eyebrow{font-family:var(--num);letter-spacing:.2em;font-size:10.5px;color:var(--ink3)}
+  .center .c-title{font-family:var(--title);font-size:clamp(18px,2vw,24px);line-height:1.15;margin:2px 0 3px}
+  .center .c-title small{display:block;font-family:var(--hand);font-size:14px;color:var(--ink2);letter-spacing:0}
+  .center .c-arc{
+    display:inline-flex;align-items:center;gap:5px;margin-top:7px;
+    font-family:var(--hand);font-size:13.5px;color:var(--ink);
+    background:var(--mb);padding:2px 9px;border-radius:99px
+  }
+
+  .card{
+    position:relative;z-index:1;display:block;text-align:left;width:100%;min-width:0;max-width:372px;
+    background:var(--white);color:var(--ink);cursor:pointer;
+    border:2.2px solid var(--ink);
+    border-radius:15px 11px 16px 10px / 11px 16px 10px 15px;
+    padding:18px 12px 10px;
+    box-shadow:3px 3px 0 rgba(27,27,27,.06);
+    transition:transform .16s ease, box-shadow .16s ease, opacity .2s ease;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-3px) rotate(-.35deg);box-shadow:5px 7px 0 rgba(27,27,27,.09);outline:none}
+  .card:nth-of-type(1){grid-area:1/1/2/2;transform:rotate(-.6deg);justify-self:end}
+  .card:nth-of-type(2){grid-area:1/2/2/3;transform:rotate(.25deg);justify-self:center}
+  .card:nth-of-type(3){grid-area:1/3/2/4;transform:rotate(-.3deg);justify-self:start}
+  .card:nth-of-type(4){grid-area:3/1/4/2;transform:rotate(.35deg);justify-self:end}
+  .card:nth-of-type(5){grid-area:3/2/4/3;transform:rotate(-.4deg);justify-self:center}
+  .card:nth-of-type(6){grid-area:3/3/4/4;transform:rotate(.5deg);justify-self:start}
+  .card .num{
+    position:absolute;left:-10px;top:-11px;width:29px;height:29px;border-radius:50%;
+    background:var(--white);border:2.2px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--num);font-size:18px;line-height:1;padding-top:2px;
+    box-shadow:1px 2px 0 rgba(27,27,27,.08)
+  }
+  .card .c-ico{width:25px;height:25px;display:block;margin:0 0 3px}
+  .card .c-ico text{font-family:var(--num)}
+  .gword{
+    display:inline-block;font-family:var(--title);font-size:26px;line-height:1.05;
+    letter-spacing:-.02em;
+    background:linear-gradient(transparent 60%, var(--c,var(--my)) 60%, var(--c,var(--my)) 95%, transparent 95%);
+    padding:0 3px
+  }
+  .gage{display:block;font-family:var(--hand);font-size:13px;color:var(--ink2);margin:4px 0 7px}
+  .who-tag{
+    display:block;font-family:var(--hand);font-size:12.5px;line-height:1.3;color:var(--ink2);
+    border-top:1.5px dotted rgba(27,27,27,.3);padding-top:5px;margin:0 0 6px
+  }
+  .who-tag b{font-family:var(--title);font-weight:400;font-size:12.5px;color:var(--ink)}
+  .card h2{font-family:var(--title);font-size:15.5px;line-height:1.22;margin:0 0 5px;font-weight:400}
+  .card .c-sum{
+    font-family:var(--hand);font-size:13.5px;line-height:1.35;color:var(--ink2);
+    margin:0 0 7px;display:inline-block;
+    background:linear-gradient(transparent 62%, var(--c,var(--my)) 62%, var(--c,var(--my)) 96%, transparent 96%);
+    padding:0 1px
+  }
+  .card ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:3px}
+  .card li{display:flex;gap:6px;font-size:12.2px;line-height:1.38;color:var(--ink2);min-width:0}
+  .card li .bx{flex:0 0 11px;height:11px;margin-top:3px;border:1.6px solid var(--ink3);
+    border-radius:2px 3px 2px 3px;display:inline-block}
+  .card .c-foot{display:flex;align-items:center;gap:8px;margin-top:2px}
+  .prog{flex:1 1 auto;height:6px;background:#EFECE4;border-radius:99px;overflow:hidden;min-width:0}
+  .prog i{display:block;height:100%;width:0;background:var(--c,var(--my));transition:width .25s ease}
+  .card .cnt{font-family:var(--num);font-size:13px;color:var(--ink3);letter-spacing:.03em}
+  .card .go{font-family:var(--hand);font-size:13px;color:var(--ink)}
+  .card .now{
+    position:absolute;right:9px;top:-10px;background:var(--ink);color:var(--paper);
+    font-family:var(--hand);font-size:12px;padding:1px 7px;border-radius:99px;display:none
+  }
+  body.has-grade .card.is-now .now{display:block}
+  body.has-grade .card.is-now{box-shadow:4px 5px 0 var(--my)}
+  body.has-grade .card:not(.is-now){opacity:.6}
+  body.has-grade .card:not(.is-now):hover{opacity:.92}
+
+  @media (max-width:999px){
+    .map{display:flex;flex-direction:column;gap:0;padding:8px 0 0}
+    .center{order:0;align-self:center;width:100%;max-width:430px;margin-bottom:34px}
+    .cards{order:1;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;width:100%}
+    .card{padding:16px 10px 9px;box-shadow:2px 2px 0 rgba(27,27,27,.06);max-width:none}
+    .card:nth-of-type(n){grid-area:auto;transform:none;justify-self:stretch}
+    .card:nth-of-type(2n){transform:rotate(.4deg)}
+    .card:nth-of-type(2n+1){transform:rotate(-.4deg)}
+    .card .c-ico{width:22px;height:22px;margin-bottom:2px}
+    .gword{font-size:23px}
+    .card h2{font-size:14px}
+    .card .c-sum{font-size:12.5px}
+    .card li{font-size:11.6px}
+  }
+
+  .tip{
+    max-width:1224px;margin:18px auto 0;padding:11px 14px;
+    border:2px dashed rgba(27,27,27,.3);border-radius:14px;background:rgba(255,255,255,.68);
+    font-size:13px;line-height:1.55;color:var(--ink2)
+  }
+  .tip b{font-family:var(--hand);font-size:15px;font-weight:400;color:var(--ink)}
+
+  /* sheet */
+  .scrim{position:fixed;inset:0;background:rgba(24,22,18,.34);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:40}
+  body.sheet-open .scrim{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:var(--paper);border-top:3px solid var(--ink);
+    border-radius:22px 22px 0 0;
+    padding:8px 16px calc(30px + env(safe-area-inset-bottom));
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.3,.8,.3,1);
+    box-shadow:0 -8px 30px rgba(24,22,18,.16)
+  }
+  body.sheet-open .sheet{transform:translateY(0)}
+  @media (min-width:1000px){
+    .sheet{left:auto;right:26px;bottom:26px;width:660px;max-height:calc(100vh - 52px);
+      border:3px solid var(--ink);border-radius:20px;transform:translateY(120%);padding-bottom:26px}
+  }
+  .grab{width:44px;height:5px;border-radius:99px;background:rgba(27,27,27,.2);margin:4px auto 10px}
+  .sheet-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sheet-bar .lab{font-family:var(--num);font-size:11.5px;letter-spacing:.16em;color:var(--ink3)}
+  .close{width:34px;height:34px;border:2px solid var(--ink);background:var(--white);border-radius:50%;
+    font-size:17px;line-height:1;cursor:pointer;color:var(--ink)}
+  .panel{display:none}
+  .panel.on{display:block}
+  .p-head{display:flex;gap:11px;align-items:flex-start;margin:2px 0 10px}
+  .p-num{flex:0 0 36px;height:36px;border:2.4px solid var(--ink);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:var(--num);
+    font-size:22px;background:var(--white);padding-top:2px}
+  .p-head h2{font-family:var(--title);font-weight:400;font-size:21px;line-height:1.2;margin:2px 0 4px}
+  .p-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0}
+  .p-tags span{font-family:var(--hand);font-size:12.5px;border:1.6px solid var(--ink);
+    border-radius:99px;padding:1px 8px;background:var(--white)}
+
+  .path{
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+    border:2px dashed rgba(27,27,27,.32);border-radius:12px;background:rgba(255,255,255,.72);
+    padding:8px 11px;margin:0 0 4px;font-family:var(--hand);font-size:14.5px;color:var(--ink)
+  }
+  .path span{white-space:nowrap}
+  .path i{color:var(--acc);font-style:normal;font-weight:700}
+
+  .sec{display:flex;align-items:center;gap:7px;font-family:var(--hand);font-weight:400;font-size:16px;
+    margin:18px 0 8px;padding-bottom:5px;border-bottom:2px dashed rgba(27,27,27,.22)}
+  .sec .sec-ico{font-size:14px}
+  .sec-count{margin-left:auto;font-family:var(--num);font-size:13px;color:var(--ink3)}
+
+  .who{background:var(--white);border:2px solid var(--ink);
+    border-radius:13px 10px 14px 10px / 10px 14px 10px 13px;padding:11px 12px;margin-bottom:9px}
+  .who-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+  .who-name{font-family:var(--title);font-size:15.5px}
+  .who-name .real{font-family:var(--hand);font-size:12.5px;color:var(--ink2)}
+  .who-meta{font-size:11.5px;color:var(--ink3);line-height:1.4}
+  .who-line{font-size:13.4px;line-height:1.58;margin:6px 0 0;color:var(--ink)}
+  .who-line b{background:linear-gradient(transparent 60%, var(--mb) 60%, var(--mb) 95%, transparent 95%)}
+  .who-link{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--ink2);
+    text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+
+  .chks{margin:0}
+  .chk{display:flex;gap:10px;width:100%;background:none;border:0;
+    border-bottom:1px dashed rgba(27,27,27,.14);padding:11px 2px;text-align:left;
+    font-size:14px;line-height:1.5;color:var(--ink);cursor:pointer;align-items:flex-start}
+  .chk:last-child{border-bottom:0}
+  .chk .box{flex:0 0 19px;height:19px;margin-top:1px;border:2px solid var(--ink);
+    border-radius:4px 5px 4px 6px;background:var(--white);position:relative}
+  .chk[aria-pressed="true"] .box{background:var(--ink)}
+  .chk[aria-pressed="true"] .box::after{content:"";position:absolute;left:4px;top:0;width:7px;height:11px;
+    border-right:2.4px solid var(--paper);border-bottom:2.4px solid var(--paper);transform:rotate(38deg)}
+  .chk[aria-pressed="true"] .txt{color:var(--ink3)}
+  .chk .txt{flex:1 1 auto;min-width:0}
+  sup.ref{color:var(--acc);font-family:var(--num);font-size:10.5px;padding:0 1px;white-space:nowrap}
+  sup{line-height:0}
+
+  .sites{display:grid;gap:8px}
+  .site{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+    gap:3px 10px;align-items:center;
+    background:var(--white);border:2px solid var(--ink);border-radius:12px;
+    padding:9px 11px;text-decoration:none;color:var(--ink)}
+  .site .sname{grid-column:1;grid-row:1;font-family:var(--title);font-size:14.5px;line-height:1.2}
+  .site .sdesc{grid-column:1;grid-row:2;font-size:12px;line-height:1.45;color:var(--ink2)}
+  .site .sgo{grid-column:2;grid-row:1/3;justify-self:end;font-family:var(--hand);font-size:12.5px;color:var(--ink2);white-space:nowrap}
+  .site .sdesc b{color:var(--ink);font-weight:700}
+  .site:hover{background:#FFFDF3}
+  .free{display:inline-block;font-family:var(--hand);font-size:11.5px;border:1.4px solid var(--ink);
+    border-radius:99px;padding:0 6px;margin-right:3px;background:var(--my)}
+  .paid{display:inline-block;font-family:var(--hand);font-size:11.5px;border:1.4px solid var(--ink);
+    border-radius:99px;padding:0 6px;margin-right:3px;background:var(--mr)}
+
+  table.cost{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.6px;margin-top:4px}
+  table.cost th,table.cost td{border:1.6px solid rgba(27,27,27,.5);padding:7px 8px;vertical-align:top;text-align:left;line-height:1.45}
+  table.cost th{background:var(--my);font-family:var(--hand);font-weight:400;font-size:13.5px}
+  table.cost td.n{font-family:var(--num);font-size:14px}
+  table.cost col.a{width:26%} table.cost col.b{width:44%} table.cost col.c{width:30%}
+
+  .pub{margin-top:10px;border:2px solid var(--ink);border-radius:12px;background:#FFFEF6;
+    padding:10px 12px;font-size:13px;line-height:1.55}
+  .pub h4{margin:0 0 5px;font-family:var(--hand);font-size:15px;font-weight:400}
+  .pub ul{margin:0;padding-left:17px}
+  .pub li{margin-bottom:3px}
+  .p-fine{font-size:11.8px;line-height:1.55;color:var(--ink3);margin:10px 0 0}
+
+  .srcbox{max-width:1224px;margin:18px auto 0;border:2px solid var(--ink);border-radius:14px;
+    background:var(--white);padding:0 14px}
+  .srcbox summary{cursor:pointer;padding:12px 0;font-family:var(--hand);font-size:15.5px;list-style:none}
+  .srcbox summary::-webkit-details-marker{display:none}
+  .srcbox ol{margin:0 0 12px;padding-left:20px;font-size:12.4px;line-height:1.7;color:var(--ink2)}
+  .srcbox li{margin-bottom:2px;scroll-margin-top:14px}
+  .srcbox a{color:var(--ink);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;overflow-wrap:anywhere}
+  .srcbox li:target{background:var(--my)}
+  .fine{font-size:11.6px;color:var(--ink3);line-height:1.6;margin:0 0 12px}
+  footer{max-width:1224px;margin:20px auto 0;padding:0 0 8px;text-align:center}
+  footer p{font-family:var(--hand);font-size:13px;color:var(--ink3);margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker"><i></i> Sketchnote · 2026.12.13 확인</div>
+    <h1><span class="hl">유딩·초딩·중딩·고딩</span><br>교육 유튜버 지도</h1>
+    <p class="lede">정보의 바다에서 <b>고를 것만 남겼어요.</b> 학년 가지 4개 + 공통 2개. 누르면 <b>할 일 3가지 · 무료 사이트 · 예상 비용</b>만 나옵니다.</p>
+
+    <div class="chips" role="group" aria-label="학년 필터">
+      <button class="chip" data-g="all" aria-pressed="true">전체</button>
+      <button class="chip" data-g="baby" aria-pressed="false">유딩</button>
+      <button class="chip" data-g="g12" aria-pressed="false">초딩</button>
+      <button class="chip" data-g="mid" aria-pressed="false">중딩</button>
+      <button class="chip" data-g="high" aria-pressed="false">고딩</button>
+    </div>
+
+    <p class="gcap" data-gcap="all">우리 아이 학년을 고르면 해당 가지가 진하게 남아요. 5번은 무료 사이트, 6번은 돈 계산이에요.</p>
+    <p class="gcap" data-gcap="baby" hidden><b>유딩</b> — 이때는 듣기만. 문자 교육은 6~8세쯤 시작해도 늦지 않아요.<sup class="ref">3</sup></p>
+    <p class="gcap" data-gcap="g12" hidden><b>초딩</b> — 초1·2는 학교 영어 교과가 없고, 초3부터 정규 영어(주 2시간)가 시작돼요.<sup class="ref">15</sup></p>
+    <p class="gcap" data-gcap="mid" hidden><b>중딩</b> — 내신 구간. EBS 중학프리미엄이 전 과목 무료(정가 연 71만 원 상당)예요.<sup class="ref">30</sup></p>
+    <p class="gcap" data-gcap="high" hidden><b>고딩</b> — 수능·입시 구간. EBSi 수능 연계 강의와 ‘어디가’가 둘 다 무료예요.<sup class="ref">31</sup></p>
+  </header>
+
+  <section class="map" id="map" aria-label="학년별 교육 유튜버 지도">
+    <svg id="wires" aria-hidden="true"></svg>
+
+    <div class="center" id="center">
+      <svg class="star" viewBox="0 0 80 80" aria-hidden="true">
+        <g stroke="#E4572E" stroke-width="6" stroke-linecap="round">
+          <line x1="40" y1="8" x2="40" y2="72"/>
+          <line x1="40" y1="8" x2="40" y2="72" transform="rotate(30 40 40)"/>
+          <line x1="40" y1="8" x2="40" y2="72" transform="rotate(60 40 40)"/>
+          <line x1="40" y1="8" x2="40" y2="72" transform="rotate(90 40 40)"/>
+          <line x1="40" y1="8" x2="40" y2="72" transform="rotate(120 40 40)"/>
+          <line x1="40" y1="8" x2="40" y2="72" transform="rotate(150 40 40)"/>
+        </g>
+        <circle cx="40" cy="40" r="5" fill="#E4572E"/>
+      </svg>
+      <svg class="mapico" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z"/>
+        <path d="M8.5 4v13.5M15.5 6.5V20"/>
+        <circle cx="12" cy="11" r="1.6" fill="#1B1B1B" stroke="none"/>
+      </svg>
+      <div class="c-eyebrow">START HERE</div>
+      <div class="c-title">교육 유튜버<small>학년 4 + 공통 2</small></div>
+      <div class="c-arc">🧭 누르면 세분화</div>
+    </div>
+
+    <div class="cards">
+      <button class="card" data-b="b1" data-strong="baby" style="--c:var(--my)">
+        <span class="num">1</span><span class="now">지금</span>
+        <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 10v4h3l4 3V7L7 10H4z"/><path d="M14.5 9.5c1.1 1.4 1.1 3.6 0 5"/><path d="M17 6.8c2.6 2.9 2.6 7.5 0 10.4"/>
+        </svg>
+        <span class="gword">유딩</span>
+        <span class="gage">유아 5~7세 · 영어 첫 시작</span>
+        <span class="who-tag"><b>효린파파</b> · 콩나물쌤</span>
+        <ul>
+          <li><span class="bx"></span>노래·음원 30분~1시간</li>
+          <li><span class="bx"></span>문자는 6~8세쯤</li>
+        </ul>
+        <div class="c-foot"><span class="prog"><i data-bar="b1"></i></span><span class="cnt" data-count="b1">0/3</span><span class="go">→</span></div>
+      </button>
+
+      <button class="card" data-b="b2" data-strong="g12" style="--c:var(--mb)">
+        <span class="num">2</span><span class="now">지금</span>
+        <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5.2h5.6c1.2 0 2 .8 2 2V19c0-1.5-.9-2.4-2.2-2.4H4z"/>
+          <path d="M20 5.2h-5.6c-1.2 0-2 .8-2 2V19c0-1.5.9-2.4 2.2-2.4H20z"/>
+        </svg>
+        <span class="gword">초딩</span>
+        <span class="gage">초1~6 · 읽기 독립</span>
+        <span class="who-tag"><b>이은경</b> · 콩나물쌤</span>
+        <ul>
+          <li><span class="bx"></span>매일 10분 영어책</li>
+          <li><span class="bx"></span>65~90%면 다음 권</li>
+        </ul>
+        <div class="c-foot"><span class="prog"><i data-bar="b2"></i></span><span class="cnt" data-count="b2">0/3</span><span class="go">→</span></div>
+      </button>
+
+      <button class="card" data-b="b3" data-strong="mid" style="--c:var(--mr)">
+        <span class="num">3</span><span class="now">지금</span>
+        <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 4v16"/><path d="M11.2 10.4l1.5 1.5 3-3.2"/><path d="M11.2 15h4.4"/>
+        </svg>
+        <span class="gword">중딩</span>
+        <span class="gage">중1~3 · 내신 구간</span>
+        <span class="who-tag"><b>조작가</b> · 대치동캐슬</span>
+        <ul>
+          <li><span class="bx"></span>EBS 중학 전 과목 무료</li>
+          <li><span class="bx"></span>수학 한 학기 3권</li>
+        </ul>
+        <div class="c-foot"><span class="prog"><i data-bar="b3"></i></span><span class="cnt" data-count="b3">0/3</span><span class="go">→</span></div>
+      </button>
+
+      <button class="card" data-b="b4" data-strong="high" style="--c:var(--my)">
+        <span class="num">4</span><span class="now">지금</span>
+        <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5z"/><path d="M7 11.8V16c0 1.3 2.2 2.4 5 2.4s5-1.1 5-2.4v-4.2"/><path d="M21 9.5v4.6"/>
+        </svg>
+        <span class="gword">고딩</span>
+        <span class="gage">고1~3 · 수능·입시</span>
+        <span class="who-tag"><b>교육대기자TV</b> · 미미미누</span>
+        <ul>
+          <li><span class="bx"></span>EBSi 연계강의 무료</li>
+          <li><span class="bx"></span>‘어디가’로 성적분석</li>
+        </ul>
+        <div class="c-foot"><span class="prog"><i data-bar="b4"></i></span><span class="cnt" data-count="b4">0/3</span><span class="go">→</span></div>
+      </button>
+
+      <button class="card" data-b="b5" data-strong="baby,g12,mid,high" style="--c:var(--mb)">
+        <span class="num">5</span><span class="now">지금</span>
+        <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.5 2.4 3.9 5.4 3.9 8.6s-1.4 6.2-3.9 8.6c-2.5-2.4-3.9-5.4-3.9-8.6S9.5 5.8 12 3.4z"/>
+        </svg>
+        <h2>공통 · 무료 사이트 TOP</h2>
+        <p class="c-sum">학년마다 딱 1~2곳</p>
+        <span class="who-tag"><b>리틀팍스</b> · Starfall · EBS</span>
+        <ul>
+          <li><span class="bx"></span>리틀팍스 488편 무료</li>
+          <li><span class="bx"></span>EBS는 중·고 모두 무료</li>
+        </ul>
+        <div class="c-foot"><span class="prog"><i data-bar="b5"></i></span><span class="cnt" data-count="b5">0/3</span><span class="go">→</span></div>
+      </button>
+
+      <button class="card" data-b="b6" data-strong="baby,g12,mid,high" style="--c:var(--mr)">
+        <span class="num">6</span><span class="now">지금</span>
+        <svg class="c-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.6"/><path d="M8.2 9.2 9.8 15l2.2-4 2.2 4 1.6-5.8"/>
+        </svg>
+        <h2>공통 · 월 비용 가이드</h2>
+        <p class="c-sum">0원 / 3만 / 그 이상</p>
+        <span class="who-tag"><b>0원</b>부터 · 12개월 단가</span>
+        <ul>
+          <li><span class="bx"></span>리틀팍스 1개월 3만 원</li>
+          <li><span class="bx"></span>초3 방과후 연 50만 원</li>
+        </ul>
+        <div class="c-foot"><span class="prog"><i data-bar="b6"></i></span><span class="cnt" data-count="b6">0/3</span><span class="go">→</span></div>
+      </button>
+    </div>
+  </section>
+
+  <p class="tip"><b>선택장애 줄이는 규칙</b> — 한 학년에 <b>유튜버 2명 · 무료 사이트 2곳 · 할 일 3개</b>만 담았어요. 나머지는 안 봐도 됩니다. 체크한 건 이 기기에 저장돼요.</p>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="false" aria-label="세분화 카드">
+  <div class="grab"></div>
+  <div class="sheet-bar">
+    <span class="lab">DETAIL</span>
+    <button class="close" id="close" aria-label="닫기">✕</button>
+  </div>
+
+  <!-- 1 유딩 -->
+  <article class="panel" id="panel-b1">
+    <div class="p-head">
+      <span class="p-num">1</span>
+      <div>
+        <h2>유딩 · 유아 5~7세</h2>
+        <p class="p-tags"><span>영어</span><span>듣기 시작</span><span>하루 30분~1시간</span></p>
+      </div>
+    </div>
+    <div class="path"><span>듣기</span><i>→</i><span>좋아하는 영상 반복</span><i>→</i><span>문자(6~8세)</span></div>
+
+    <h3 class="sec"><span class="sec-ico">🎬</span>대표 유튜버 (확인됨)</h3>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">효린파파 <span class="real">(성기홍)</span></span>
+        <span class="who-meta">EBS English 강사 · 前 고등학교 영어교사 12년 · 두 아이 아빠</span>
+      </div>
+      <p class="who-line"><b>“첫 영어는 24개월부터, 시작은 ‘영상’과 ‘음원’”</b> — 문자는 6~8세쯤 시작해도 늦지 않다고 해요.<sup class="ref">2,3</sup></p>
+      <a class="who-link" href="https://www.youtube.com/@hyorinpapa" target="_blank" rel="noopener">유튜브 ‘효린파파’ 열기 ↗</a>
+    </div>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">콩나물쌤 <span class="real">(전병규)</span></span>
+        <span class="who-meta">초등영어교육 전공 · 20년+ 초등교사 · 구독 13만</span>
+      </div>
+      <p class="who-line">“3~4세는 <b>화면 없이 노래만</b>, 5세부터 영어 영상 <b>30분~1시간</b>. 한글 영상은 일절 보여주지 마세요.”<sup class="ref">7</sup></p>
+      <a class="who-link" href="https://www.youtube.com/@congssem" target="_blank" rel="noopener">유튜브 ‘콩나물쌤’ 열기 ↗</a>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">☑</span>오늘 할 일 딱 3가지 <span class="sec-count" data-pcount="b1">0/3</span></h3>
+    <div class="chks">
+      <button class="chk" data-b="b1" data-key="b1-1" aria-pressed="false"><span class="box"></span><span class="txt">매일 같은 시간에 영어 노래·영상을 30분~1시간 튼다<sup class="ref">7</sup></span></button>
+      <button class="chk" data-b="b1" data-key="b1-2" aria-pressed="false"><span class="box"></span><span class="txt">3~4세는 화면 없이 노래만, 5세부터 영상 — 한글 영상은 끈다<sup class="ref">7</sup></span></button>
+      <button class="chk" data-b="b1" data-key="b1-3" aria-pressed="false"><span class="box"></span><span class="txt">아이가 좋아한 영상 1개만 골라 반복 재생 목록으로 만든다<sup class="ref">2</sup></span></button>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">🔗</span>무료 사이트 TOP 2 · 예상 비용</h3>
+    <div class="sites">
+      <a class="site" href="https://www.youtube.com/@SuperSimpleSongs" target="_blank" rel="noopener">
+        <span class="sname">Super Simple Songs</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">무료</span>영어 동요·율동. 첫 노출용으로 가장 무난해요.</span>
+      </a>
+      <a class="site" href="https://ezwel.littlefox.co.kr/ko/free" target="_blank" rel="noopener">
+        <span class="sname">리틀팍스 무료 공개분</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">무료</span>시리즈 5,236편 중 488편 + 동요 61곡<sup class="ref">10</sup></span>
+      </a>
+    </div>
+    <p class="p-fine"><b>예상 비용: 0원.</b> 유튜브와 무료 공개분만으로 충분해요.</p>
+  </article>
+
+  <!-- 2 초딩 -->
+  <article class="panel" id="panel-b2">
+    <div class="p-head">
+      <span class="p-num">2</span>
+      <div>
+        <h2>초딩 · 초1~6</h2>
+        <p class="p-tags"><span>영어·독서</span><span>읽기 독립</span><span>초3부터 정규 영어</span></p>
+      </div>
+    </div>
+    <div class="path"><span>집중듣기</span><i>→</i><span>파닉스·사이트워드</span><i>→</i><span>리더스 → 챕터북</span></div>
+
+    <h3 class="sec"><span class="sec-ico">🎬</span>대표 유튜버 (확인됨)</h3>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">이은경 · 슬기로운초등생활</span>
+        <span class="who-meta">前 초등교사 15년 · 구독 14.1만·영상 1,391개(2026-12-13)</span>
+      </div>
+      <p class="who-line">초등 공부·학교생활을 매일 아침 올려요. 저서 <b>《초등 완성 매일 영어책 읽기 습관》</b> — 영어도 결국 ‘매일 책 읽기’예요.<sup class="ref">17</sup></p>
+      <a class="who-link" href="https://www.youtube.com/@schoolbbb787" target="_blank" rel="noopener">유튜브 ‘슬기로운초등생활’ 열기 ↗</a>
+    </div>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">콩나물쌤 <span class="real">(전병규)</span></span>
+        <span class="who-meta">《초등 6년 공부, 하브루타로 완성하라》 저자</span>
+      </div>
+      <p class="who-line">“파닉스·사이트워드는 <b>집중듣기 시기</b>에, 읽다가 만난 단어로 익히는 게 근본이에요.”<sup class="ref">8</sup></p>
+      <a class="who-link" href="https://www.youtube.com/@congssem" target="_blank" rel="noopener">유튜브 ‘콩나물쌤’ 열기 ↗</a>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">☑</span>오늘 할 일 딱 3가지 <span class="sec-count" data-pcount="b2">0/3</span></h3>
+    <div class="chks">
+      <button class="chk" data-b="b2" data-key="b2-1" aria-pressed="false"><span class="box"></span><span class="txt">매일 같은 시간 10분, 영어책 읽기<sup class="ref">17</sup></span></button>
+      <button class="chk" data-b="b2" data-key="b2-2" aria-pressed="false"><span class="box"></span><span class="txt">집중듣기 5~10분: 음원 들으며 손가락으로 글자 짚기<sup class="ref">8</sup></span></button>
+      <button class="chk" data-b="b2" data-key="b2-3" aria-pressed="false"><span class="box"></span><span class="txt">한 권 65~90% 이해면 다음 권 + 주 2회 짧은 쓰기<sup class="ref">4</sup></span></button>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">🔗</span>무료 사이트 TOP 3 · 예상 비용</h3>
+    <div class="sites">
+      <a class="site" href="https://ezwel.littlefox.co.kr/ko/free" target="_blank" rel="noopener">
+        <span class="sname">리틀팍스 무료 공개분</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">488편</span>1~9단계 중 무료 편으로 듣기·읽기 시작<sup class="ref">10</sup></span>
+      </a>
+      <a class="site" href="https://www.starfall.com/" target="_blank" rel="noopener">
+        <span class="sname">Starfall</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">4단계 무료</span>Learn to Read(ABCs~I’m Reading) 광고 없이 무료<sup class="ref">12</sup></span>
+      </a>
+      <a class="site" href="https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/" target="_blank" rel="noopener">
+        <span class="sname">Oxford Owl eBook</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">무료</span>3~11세 eBook·ORT 샘플을 음원과 함께<sup class="ref">13</sup></span>
+      </a>
+    </div>
+    <p class="p-fine"><b>예상 비용: 0원 ~ 월 30,000원.</b> 리틀팍스 1개월 30,000원, 12개월 220,000원(월 18,333원).<sup class="ref">10</sup> 초3이면 방과후 프로그램 이용권 연 50만 원도 확인하세요.<sup class="ref">16</sup></p>
+  </article>
+
+  <!-- 3 중딩 -->
+  <article class="panel" id="panel-b3">
+    <div class="p-head">
+      <span class="p-num">3</span>
+      <div>
+        <h2>중딩 · 중1~3</h2>
+        <p class="p-tags"><span>내신</span><span>시험 대비</span><span>EBS 무료</span></p>
+      </div>
+    </div>
+    <div class="path"><span>내신 대비</span><i>→</i><span>취약 2과목</span><i>→</i><span>수학 3권</span></div>
+
+    <h3 class="sec"><span class="sec-ico">🎬</span>대표 유튜버 (확인됨)</h3>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">조작가의 스몰빅클래스</span>
+        <span class="who-meta">조승우 작가 · 구독 약 24.5만 · 초·중 학부모 대상</span>
+      </div>
+      <p class="who-line">자기주도 학습 시스템, <b>복습 방법, 중간·기말 대비법</b>을 학부모 특강으로 풀어 줘요.<sup class="ref">25</sup></p>
+      <a class="who-link" href="https://www.youtube.com/@smallbigclass" target="_blank" rel="noopener">유튜브 ‘스몰빅클래스’ 열기 ↗</a>
+    </div>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">대치동캐슬</span>
+        <span class="who-meta">KAIST 학부 · 서울대 교육학 석사 · 중고등 수학·학습습관</span>
+      </div>
+      <p class="who-line">《대치동 수학 공부의 비밀》 저자. <b>‘작은 습관’으로 공부 실력</b>을 만드는 법을 이야기해요.<sup class="ref">26</sup></p>
+      <a class="who-link" href="https://www.youtube.com/channel/UC4id9L5MoglrKmY3_Eetv0A" target="_blank" rel="noopener">유튜브 ‘대치동캐슬’ 열기 ↗</a>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">☑</span>오늘 할 일 딱 3가지 <span class="sec-count" data-pcount="b3">0/3</span></h3>
+    <div class="chks">
+      <button class="chk" data-b="b3" data-key="b3-1" aria-pressed="false"><span class="box"></span><span class="txt">EBS 중학프리미엄 무료 프리패스 신청 (전 과목, 정가 연 71만 원 상당)<sup class="ref">29,30</sup></span></button>
+      <button class="chk" data-b="b3" data-key="b3-2" aria-pressed="false"><span class="box"></span><span class="txt">강좌는 2개만 — 내신 대비 1 + 취약 과목 1</span></button>
+      <button class="chk" data-b="b3" data-key="b3-3" aria-pressed="false"><span class="box"></span><span class="txt">수학 문제집은 한 학기 3권 이내로 묶는다<sup class="ref">18</sup></span></button>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">🔗</span>무료 사이트 TOP 2 · 예상 비용</h3>
+    <div class="sites">
+      <a class="site" href="https://mid.ebs.co.kr" target="_blank" rel="noopener">
+        <span class="sname">EBS 중학프리미엄</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">전면 무료</span>2023년 7월부터 무료, 2026년에도 프리패스 무료 제공<sup class="ref">30</sup></span>
+      </a>
+      <a class="site" href="https://www.ebsi.co.kr" target="_blank" rel="noopener">
+        <span class="sname">EBSi 고교강의</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">무료</span>중3 겨울부터 고1 개념 강좌를 미리 들어 둘 수 있어요<sup class="ref">31</sup></span>
+      </a>
+    </div>
+    <p class="p-fine"><b>예상 비용: 0원.</b> EBS 중학프리미엄이 전 과목 무료예요. 학원·사설 인강은 별도예요.</p>
+  </article>
+
+  <!-- 4 고딩 -->
+  <article class="panel" id="panel-b4">
+    <div class="p-head">
+      <span class="p-num">4</span>
+      <div>
+        <h2>고딩 · 고1~3</h2>
+        <p class="p-tags"><span>수능·입시</span><span>기출</span><span>EBSi 무료</span></p>
+      </div>
+    </div>
+    <div class="path"><span>기출</span><i>→</i><span>EBS 연계</span><i>→</i><span>성적 분석</span></div>
+
+    <h3 class="sec"><span class="sec-ico">🎬</span>대표 유튜버 (확인됨)</h3>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">교육대기자TV</span>
+        <span class="who-meta">방종임 교육전문기자 · 구독 52.1만·영상 977개(2026-12-13)</span>
+      </div>
+      <p class="who-line">입시 전문가·입학처 관계자를 직접 만나 <b>대입 변화와 전형</b>을 물어봐요. 초·중·고 전체를 다뤄요.<sup class="ref">27</sup></p>
+      <a class="who-link" href="https://www.youtube.com/channel/UCy1x3GhPFHtno57QTFmZPhQ" target="_blank" rel="noopener">유튜브 ‘교육대기자TV’ 열기 ↗</a>
+    </div>
+    <div class="who">
+      <div class="who-head">
+        <span class="who-name">미미미누</span>
+        <span class="who-meta">구독 약 213만 · 수능·입시 콘텐츠</span>
+      </div>
+      <p class="who-line"><b>N수의 신·헬스터디</b>처럼 수험생의 실제 공부 과정을 밀착 추적해요. 아이 동기부여용으로 좋아요.<sup class="ref">28</sup></p>
+      <a class="who-link" href="https://www.youtube.com/channel/UCyNHdF4hMxHUFSsPbY24p6A" target="_blank" rel="noopener">유튜브 ‘미미미누’ 열기 ↗</a>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">☑</span>오늘 할 일 딱 3가지 <span class="sec-count" data-pcount="b4">0/3</span></h3>
+    <div class="chks">
+      <button class="chk" data-b="b4" data-key="b4-1" aria-pressed="false"><span class="box"></span><span class="txt">EBSi에서 수능 연계교재(수능특강·수능완성) 전 과목 무료 강의 듣기<sup class="ref">31</sup></span></button>
+      <button class="chk" data-b="b4" data-key="b4-2" aria-pressed="false"><span class="box"></span><span class="txt">대입정보포털 ‘어디가’에서 성적분석 1회 (회원가입 필요)<sup class="ref">32</sup></span></button>
+      <button class="chk" data-b="b4" data-key="b4-3" aria-pressed="false"><span class="box"></span><span class="txt">최근 모의고사 1회분을 시간 재고 풀고, 오답 3개만 다시 풀기</span></button>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">🔗</span>무료 사이트 TOP 2 · 예상 비용</h3>
+    <div class="sites">
+      <a class="site" href="https://www.ebsi.co.kr" target="_blank" rel="noopener">
+        <span class="sname">EBSi</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">무료</span>수능 연계교재 전 과목 강의 무료<sup class="ref">31</sup></span>
+      </a>
+      <a class="site" href="https://www.adiga.kr/" target="_blank" rel="noopener">
+        <span class="sname">대입정보포털 ‘어디가’</span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><span class="free">무료</span>195개 일반대학·132개 전문대학 입시정보, 성적분석·상담<sup class="ref">32</sup></span>
+      </a>
+    </div>
+    <p class="p-fine"><b>예상 비용: 0원.</b> EBSi와 ‘어디가’는 무료예요. 사설 인강·학원은 강좌별로 별도예요.</p>
+  </article>
+
+  <!-- 5 공통 무료 사이트 -->
+  <article class="panel" id="panel-b5">
+    <div class="p-head">
+      <span class="p-num">5</span>
+      <div>
+        <h2>공통 · 무료 사이트 TOP</h2>
+        <p class="p-tags"><span>전 학년</span><span>2026-12-13 확인</span><span>딱 1~2곳만</span></p>
+      </div>
+    </div>
+    <div class="path"><span>한 학년에 한 곳</span><i>→</i><span>2주 써보기</span><i>→</i><span>남기기</span></div>
+
+    <h3 class="sec"><span class="sec-ico">🔗</span>학년별로 남길 곳</h3>
+    <div class="sites">
+      <a class="site" href="https://ezwel.littlefox.co.kr/ko/free" target="_blank" rel="noopener">
+        <span class="sname">리틀팍스 <span class="free">유딩·초딩</span></span><span class="sgo">열기 ↗</span>
+        <span class="sdesc">시리즈 5,236편 중 <b>488편 무료</b>+동요 61곡. 유료 1개월 30,000원<sup class="ref">10</sup></span>
+      </a>
+      <a class="site" href="https://www.starfall.com/" target="_blank" rel="noopener">
+        <span class="sname">Starfall <span class="free">유딩·초딩</span></span><span class="sgo">열기 ↗</span>
+        <span class="sdesc">Learn to Read <b>4단계 무료</b>·광고 없음. Home $35/년<sup class="ref">12</sup></span>
+      </a>
+      <a class="site" href="https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/" target="_blank" rel="noopener">
+        <span class="sname">Oxford Owl <span class="free">유딩·초딩</span></span><span class="sgo">열기 ↗</span>
+        <span class="sdesc">3~11세 eBook <b>전체 무료</b>(무료 가입)<sup class="ref">13</sup></span>
+      </a>
+      <a class="site" href="https://mid.ebs.co.kr" target="_blank" rel="noopener">
+        <span class="sname">EBS 중학프리미엄 <span class="free">중딩</span></span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><b>전 과목 무료</b> 프리패스 (정가 연 71만 원 상당)<sup class="ref">30</sup></span>
+      </a>
+      <a class="site" href="https://www.ebsi.co.kr" target="_blank" rel="noopener">
+        <span class="sname">EBSi <span class="free">고딩</span></span><span class="sgo">열기 ↗</span>
+        <span class="sdesc">수능 연계교재 <b>전 과목 강의 무료</b><sup class="ref">31</sup></span>
+      </a>
+      <a class="site" href="https://www.adiga.kr/" target="_blank" rel="noopener">
+        <span class="sname">대입정보포털 ‘어디가’ <span class="free">고딩</span></span><span class="sgo">열기 ↗</span>
+        <span class="sdesc"><b>무료</b> 대학·학과·전형 검색, 성적분석, 대입상담<sup class="ref">32</sup></span>
+      </a>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">☑</span>오늘 할 일 딱 3가지 <span class="sec-count" data-pcount="b5">0/3</span></h3>
+    <div class="chks">
+      <button class="chk" data-b="b5" data-key="b5-1" aria-pressed="false"><span class="box"></span><span class="txt">우리 학년 사이트 1곳만 골라 2주 써 본다</span></button>
+      <button class="chk" data-b="b5" data-key="b5-2" aria-pressed="false"><span class="box"></span><span class="txt">계정은 아이 이름 1개로 통일한다 (기기를 바꿔도 이어짐)</span></button>
+      <button class="chk" data-b="b5" data-key="b5-3" aria-pressed="false"><span class="box"></span><span class="txt">결제 전에 무료 범위를 확인한다 (리틀팍스 488편·Starfall 4단계·EBS 무료)</span></button>
+    </div>
+    <p class="p-fine">무료 범위와 가격은 2026-12-13 각 사이트 안내 기준이에요. 정책은 바뀔 수 있어요.</p>
+  </article>
+
+  <!-- 6 공통 비용 -->
+  <article class="panel" id="panel-b6">
+    <div class="p-head">
+      <span class="p-num">6</span>
+      <div>
+        <h2>공통 · 월 비용 가이드</h2>
+        <p class="p-tags"><span>가계</span><span>0원부터</span><span>2026-12 기준</span></p>
+      </div>
+    </div>
+    <div class="path"><span>상한 정하기</span><i>→</i><span>12개월 단가</span><i>→</i><span>공교육 지원</span></div>
+
+    <h3 class="sec"><span class="sec-ico">💰</span>학년별 예상 비용</h3>
+    <table class="cost">
+      <colgroup><col class="a"><col class="b"><col class="c"></colgroup>
+      <thead><tr><th>학년</th><th>이렇게 쓰면</th><th>월 비용</th></tr></thead>
+      <tbody>
+        <tr><td>유딩</td><td>유튜브(슈퍼심플송) + 리틀팍스 무료 488편</td><td class="n">0원</td></tr>
+        <tr><td>초딩</td><td>위 + 리틀팍스 1개월 30,000원<sup class="ref">10</sup></td><td class="n">0~30,000원</td></tr>
+        <tr><td>중딩</td><td>EBS 중학프리미엄 무료 프리패스<sup class="ref">30</sup></td><td class="n">0원</td></tr>
+        <tr><td>고딩</td><td>EBSi + ‘어디가’<sup class="ref">31</sup></td><td class="n">0원</td></tr>
+        <tr><td>12개월 결제</td><td>리틀팍스 12개월 220,000원 = 월 18,333원<sup class="ref">10</sup></td><td class="n">18,333원</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pub">
+      <h4>🏫 2026년 공교육 지원 (먼저 챙기세요)</h4>
+      <ul>
+        <li>초1·2는 돌봄·늘봄 무상 지원이 계속돼요(매일 2시간 중심).<sup class="ref">16</sup></li>
+        <li>2026년 <b>초3</b>은 희망자에게 <b>방과후 프로그램 이용권 연 50만 원</b> — 우선 학교 안 방과후 수강료에 써요.<sup class="ref">16</sup></li>
+        <li>2026년부터 ‘늘봄학교’가 <b>‘온동네 초등돌봄·교육’</b>으로 개편됐어요.<sup class="ref">16</sup></li>
+      </ul>
+    </div>
+
+    <h3 class="sec"><span class="sec-ico">☑</span>오늘 할 일 딱 3가지 <span class="sec-count" data-pcount="b6">0/3</span></h3>
+    <div class="chks">
+      <button class="chk" data-b="b6" data-key="b6-1" aria-pressed="false"><span class="box"></span><span class="txt">이번 달 영어·수학 예산 상한을 정한다 (0원 / 3만 원 / 그 이상)</span></button>
+      <button class="chk" data-b="b6" data-key="b6-2" aria-pressed="false"><span class="box"></span><span class="txt">12개월 요금으로 월 단가를 계산해 본다 (리틀팍스 18,333원)</span></button>
+      <button class="chk" data-b="b6" data-key="b6-3" aria-pressed="false"><span class="box"></span><span class="txt">초3이면 방과후 이용권(연 50만 원)을 먼저 확인한다<sup class="ref">16</sup></span></button>
+    </div>
+    <p class="p-fine">금액은 2026-12-13에 확인한 값이에요. 달러 결제는 환율·부가세에 따라 달라져요.</p>
+  </article>
+</aside>
+
+<div class="wrap">
+  <details class="srcbox">
+    <summary>📎 출처 · 확인일 (2026-12-13)</summary>
+    <ol>
+      <li id="src-1">효린파파 유튜브 채널 소개(EBS 강사·前 중고등 영어교사) — <a href="https://www.youtube.com/@hyorinpapa" target="_blank" rel="noopener">youtube.com/@hyorinpapa</a></li>
+      <li id="src-2">맘똑티비 × 효린파파(성기홍) 인터뷰 통합본, 「우리 아이 영어는 24개월부터, 첫 시작은 ‘영상’과 ‘음원’입니다」(2026-11-12) — <a href="https://allsnsrank.com/youtube/video/IrhLgGLM69g" target="_blank" rel="noopener">영상 정보·챕터</a></li>
+      <li id="src-3">KNN 보물지도 「영어 공부의 목표」 효린파파(성기홍) 편(2024-05-02) — 미취학 듣기, 6·7·8세 문자 교육 — <a href="https://www.knn.co.kr/tv/treasure/vods/268/260041" target="_blank" rel="noopener">knn.co.kr</a></li>
+      <li id="src-4">효린파파 「초1에 벌써 AR5점대, 영어책 어떻게 읽기길래?」(2026-11-16) — 65~90% 이해·주 2회 쓰기 — <a href="https://www.youtube.com/watch?v=hrn6CbxXO8w" target="_blank" rel="noopener">youtube.com/watch?v=hrn6CbxXO8w</a></li>
+      <li id="src-5">효린파파 소개(경북대 영어교육 석사·이력) — <a href="https://hyorinpapa.com/introduction" target="_blank" rel="noopener">hyorinpapa.com/introduction</a></li>
+      <li id="src-6">교보문고 《효린파파와 함께하는 참 쉬운, 엄마표 영어》 정가 13,500원 — <a href="https://product.kyobobook.co.kr/detail/S000001974355" target="_blank" rel="noopener">product.kyobobook.co.kr</a></li>
+      <li id="src-7">콩나물쌤 「흘려듣기, 리더스북, 챕터북은 뭐고 어떻게 해요? 유아부터 초등까지 엄마표 영어 로드맵」(2024-11-01) — <a href="https://www.ganjingworld.com/video/1h6011349m823aAAgdB0C2W8D1np1c" target="_blank" rel="noopener">영상</a></li>
+      <li id="src-8">콩나물쌤 「파닉스와 사이트워드는 언제 어떻게 해야 하나요」(2024-11-01) — <a href="https://www.ganjingworld.com/video/1h6013kudef48lPnsEV6d2nga1r11c" target="_blank" rel="noopener">영상</a></li>
+      <li id="src-9">《초등 6년 공부, 하브루타로 완성하라》(전병규) — 1·2 적응, 3·4 연습, 5·6 독립 — <a href="https://www.lecturernews.com/news/articleView.html?idxno=120865" target="_blank" rel="noopener">한국강사신문(2023-03-10)</a></li>
+      <li id="src-10">리틀팍스 무료체험·회비 안내(시리즈 5,236편 중 488편 무료, 동요 401곡 중 61곡, 1개월 30,000원·12개월 220,000원) — <a href="https://ezwel.littlefox.co.kr/ko/free" target="_blank" rel="noopener">ezwel.littlefox.co.kr/ko/free</a></li>
+      <li id="src-11">리틀팍스 학습가이드(듣기 300시간 후 파닉스) — <a href="https://www.littlefox.co.kr/ko/study_guide" target="_blank" rel="noopener">littlefox.co.kr/ko/study_guide</a></li>
+      <li id="src-12">Starfall 멤버십 안내(Learn to Read 무료, Home $35/년, 앱 $5.99/월) — <a href="https://help.starfall.com/help/help-me-choose-a-membership" target="_blank" rel="noopener">help.starfall.com</a></li>
+      <li id="src-13">Oxford Owl Free eBook Library(3~11세 무료) — <a href="https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/" target="_blank" rel="noopener">oxfordowl.co.uk</a></li>
+      <li id="src-14">Epic — App Store(KR) 인앱 가격 표기(월 ₩17,000 등, 2026-11 확인), 7일 무료체험 — <a href="https://apps.apple.com/kr/app/epic-kids-books-reading/id719219382" target="_blank" rel="noopener">apps.apple.com/kr</a></li>
+      <li id="src-15">교육부 고시 제2022-33호 초·중등학교 교육과정(초1·2 교과에 영어 없음, 초3~4 영어 136시간·초5~6 204시간/2년) — <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404" target="_blank" rel="noopener">moe.go.kr</a></li>
+      <li id="src-16">교육부 「2026년 온동네 초등돌봄·교육 추진 방안」(2026-02-03) — 초3 방과후 이용권 연 50만 원, 초1·2 무상 지원 — <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105261&lev=0&m=020" target="_blank" rel="noopener">moe.go.kr</a></li>
+      <li id="src-17">슬기로운초등생활(이은경) 유튜브 — 구독 14.1만·영상 1,391개(2026-12-13), 《초등 완성 매일 영어책 읽기 습관》 — <a href="https://www.youtube.com/@schoolbbb787" target="_blank" rel="noopener">youtube.com/@schoolbbb787</a></li>
+      <li id="src-18">류승재 「초3 수학 공부법과 로드맵」(꾸그, 2024-01-20) — 한 학기 3권, 초3 개념 기초 — <a href="https://www.gguge.com/ko/blog/10year-math-roadmap" target="_blank" rel="noopener">gguge.com</a></li>
+      <li id="src-19">공부머리수학법(류승재) 유튜브 — 구독 6.09만·영상 1,025개(2026-12-13) — <a href="https://www.youtube.com/@%EA%B3%B5%EB%B6%80%EB%A8%B8%EB%A6%AC%EC%88%98%ED%95%99%EB%B2%95" target="_blank" rel="noopener">youtube.com/@공부머리수학법</a></li>
+      <li id="src-20">PBS Kids(무료 게임·영상) — <a href="https://pbskids.org/" target="_blank" rel="noopener">pbskids.org</a></li>
+      <li id="src-21">Super Simple Songs 유튜브 — <a href="https://www.youtube.com/@SuperSimpleSongs" target="_blank" rel="noopener">youtube.com/@SuperSimpleSongs</a></li>
+      <li id="src-22">Storyline Online(SAG-AFTRA 재단 무료 낭독) — <a href="https://storylineonline.net/" target="_blank" rel="noopener">storylineonline.net</a></li>
+      <li id="src-23">Alphablocks 유튜브 — <a href="https://www.youtube.com/@Alphablocks" target="_blank" rel="noopener">youtube.com/@Alphablocks</a></li>
+      <li id="src-24">늘봄허브 초등돌봄·교육 정책 안내 — <a href="https://neulbomhub.kosac.re.kr/" target="_blank" rel="noopener">neulbomhub.kosac.re.kr</a></li>
+      <li id="src-25">조작가의 스몰빅클래스 — 조승우 작가, 구독 약 24.5만·영상 634개, 초·중 학부모 공부 습관·시험 대비 — <a href="https://channeldb.com/c/@smallbigclass" target="_blank" rel="noopener">채널 정보</a></li>
+      <li id="src-26">대치동캐슬 — KAIST 학부·서울대 교육학 석사, 중고등 수학·학습습관, 《대치동 수학 공부의 비밀》 저자 — <a href="https://www.youtube.com/channel/UC4id9L5MoglrKmY3_Eetv0A" target="_blank" rel="noopener">youtube.com/channel/UC4id9…</a></li>
+      <li id="src-27">교육대기자TV — 방종임 교육전문기자, 구독 52.1만·영상 977개(2026-12-13) — <a href="https://ranktube.co.kr/channel/UCy1x3GhPFHtno57QTFmZPhQ" target="_blank" rel="noopener">채널 통계</a></li>
+      <li id="src-28">미미미누(김민우) — 구독 약 213만, 수능·입시 콘텐츠(N수의 신·헬스터디) — <a href="https://www.forbeskorea.co.kr/news/articleView.html?idxno=402211" target="_blank" rel="noopener">포브스코리아(2026-06-29)</a></li>
+      <li id="src-29">교육부 「‘EBS 중학 프리미엄’ 전면 무료 전환」(2023-07-17) — 연 71만 원 상당 프리패스 무료 — <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=95711&lev=0&m=020402&opType=N" target="_blank" rel="noopener">moe.go.kr</a></li>
+      <li id="src-30">「EBS 중학프리미엄, 2026년에도 프리패스 무료 제공」(뉴스와이어 2026-01-19) — 약 61만 명 이용 — <a href="https://www.newswire.co.kr/newsRead.php?no=1027117" target="_blank" rel="noopener">newswire.co.kr</a></li>
+      <li id="src-31">EBS 「수능완성 전 과목 EBSi 무료 강의 제공」(2026-06-04) — <a href="https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&postId=30005167328" target="_blank" rel="noopener">about.ebs.co.kr</a></li>
+      <li id="src-32">대입정보포털 ‘어디가’(한국대학교육협의회) — 195개 일반대학·132개 전문대학 정보, 성적분석(회원가입), 상담 1600-1615 — <a href="https://www.adiga.kr/" target="_blank" rel="noopener">adiga.kr</a></li>
+    </ol>
+    <p class="fine">가격·무료 범위는 확인일 기준이고 각 사이트가 바꿀 수 있어요. 달러 금액은 환율에 따라 원화가 달라집니다. 이 지도는 특정 상품의 구매를 권하는 자료가 아니라 비교용이에요.</p>
+  </details>
+  <footer><p>손으로 그린 지도 · 2026.12.13 하트니님을 위해</p></footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LS = (function(){
+    try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return localStorage; }
+    catch(e){ var m={}; return {getItem:function(k){return m[k]||null},setItem:function(k,v){m[k]=v},removeItem:function(k){delete m[k]}}; }
+  })();
+  var SS = (function(){
+    try{ sessionStorage.setItem("__t","1"); sessionStorage.removeItem("__t"); return sessionStorage; }
+    catch(e){ return {getItem:function(){return null},setItem:function(){}}; }
+  })();
+
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* 체크리스트 */
+  var chks = $$(".chk");
+  var total = {};
+  chks.forEach(function(btn){
+    var b = btn.getAttribute("data-b");
+    total[b] = (total[b]||0) + 1;
+    if (LS.getItem("chk."+btn.getAttribute("data-key")) === "1") btn.setAttribute("aria-pressed","true");
+    btn.addEventListener("click", function(){
+      var on = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", on ? "false" : "true");
+      var key = "chk."+btn.getAttribute("data-key");
+      if (on) LS.removeItem(key); else LS.setItem(key,"1");
+      refresh(b);
+    });
+  });
+
+  function refresh(b){
+    var list = $$('.chk[data-b="'+b+'"]');
+    var done = list.filter(function(x){return x.getAttribute("aria-pressed")==="true";}).length;
+    var n = total[b] || list.length;
+    var txt = done + "/" + n;
+    $$('[data-count="'+b+'"]').forEach(function(el){ el.textContent = txt; });
+    $$('[data-pcount="'+b+'"]').forEach(function(el){ el.textContent = txt; });
+    $$('[data-bar="'+b+'"]').forEach(function(el){ el.style.width = (n? (done/n*100) : 0) + "%"; });
+  }
+  Object.keys(total).forEach(refresh);
+
+  /* 학년 필터 */
+  var chips = $$(".chip");
+  function setGrade(g){
+    chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-g")===g ? "true":"false"); });
+    document.body.classList.toggle("has-grade", g !== "all");
+    $$("[data-gcap]").forEach(function(el){ el.hidden = el.getAttribute("data-gcap") !== g; });
+    $$(".card").forEach(function(card){
+      var list = (card.getAttribute("data-strong")||"").split(",");
+      card.classList.toggle("is-now", g !== "all" && list.indexOf(g) !== -1);
+    });
+    try{ SS.setItem("edu.grade2", g); }catch(e){}
+    requestAnimationFrame(drawWires);
+  }
+  chips.forEach(function(c){ c.addEventListener("click", function(){ setGrade(c.getAttribute("data-g")); }); });
+  setGrade(SS.getItem("edu.grade2") || "all");
+
+  /* 세분화 시트 */
+  var sheet = $("#sheet"), scrim = $("#scrim"), closeBtn = $("#close"), lastFocus = null;
+  function openPanel(b){
+    $$(".panel").forEach(function(p){ p.classList.toggle("on", p.id === "panel-"+b); });
+    lastFocus = document.activeElement;
+    document.body.classList.add("sheet-open");
+    sheet.scrollTop = 0;
+    closeBtn.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    document.body.classList.remove("sheet-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  $$(".card").forEach(function(card){
+    card.addEventListener("click", function(){ openPanel(card.getAttribute("data-b")); });
+  });
+  closeBtn.addEventListener("click", closeSheet);
+  scrim.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && document.body.classList.contains("sheet-open")) closeSheet();
+  });
+
+  /* 연결선 */
+  var map = $("#map"), wires = $("#wires"), center = $("#center");
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function rectIn(el, base){
+    var r = el.getBoundingClientRect(), b = base.getBoundingClientRect();
+    return { x:r.left-b.left, y:r.top-b.top, w:r.width, h:r.height,
+             cx:r.left-b.left+r.width/2, cy:r.top-b.top+r.height/2 };
+  }
+  function edge(rect, target, pad){
+    pad = pad || 5;
+    var dx = target.cx - rect.cx, dy = target.cy - rect.cy;
+    if (!dx && !dy) return {x:rect.cx, y:rect.cy};
+    var sx = dx ? (rect.w/2 + pad)/Math.abs(dx) : Infinity;
+    var sy = dy ? (rect.h/2 + pad)/Math.abs(dy) : Infinity;
+    var s = Math.min(sx, sy);
+    return { x: rect.cx + dx*s, y: rect.cy + dy*s };
+  }
+  function curve(x1,y1,x2,y2,bow){
+    var mx = (x1+x2)/2, my = (y1+y2)/2;
+    var dx = x2-x1, dy = y2-y1, len = Math.sqrt(dx*dx+dy*dy) || 1;
+    var b = Math.min(26, len*0.14) * (bow||1);
+    var cx = mx - dy/len*b, cy = my + dx/len*b;
+    return "M"+x1.toFixed(1)+" "+y1.toFixed(1)+" Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+x2.toFixed(1)+" "+y2.toFixed(1);
+  }
+
+  function drawWires(){
+    var W = map.clientWidth, H = map.clientHeight;
+    if (!W || !H) return;
+    wires.setAttribute("viewBox", "0 0 "+W+" "+H);
+    wires.setAttribute("width", W);
+    wires.setAttribute("height", H);
+    while (wires.firstChild) wires.removeChild(wires.firstChild);
+
+    var wide = window.matchMedia("(min-width:1000px)").matches;
+    var c = rectIn(center, map);
+    var cards = $$(".card", map).map(function(el){ return { el: el, r: rectIn(el, map) }; });
+    if (!cards.length) return;
+
+    var g = document.createElementNS(SVGNS,"g");
+    g.setAttribute("fill","none");
+    g.setAttribute("stroke","#2A2A26");
+    g.setAttribute("stroke-width","1.9");
+    g.setAttribute("stroke-linecap","round");
+    g.setAttribute("stroke-dasharray","7 6");
+    g.setAttribute("opacity",".5");
+    wires.appendChild(g);
+
+    if (wide){
+      cards.forEach(function(o,i){
+        var p1 = edge(c, o.r, 6), p2 = edge(o.r, c, 7);
+        var path = document.createElementNS(SVGNS,"path");
+        path.setAttribute("d", curve(p1.x,p1.y,p2.x,p2.y,(i%2? -1:1)));
+        g.appendChild(path);
+        var ang = Math.atan2(p2.y-p1.y, p2.x-p1.x);
+        var ah = document.createElementNS(SVGNS,"path");
+        ah.setAttribute("d",
+          "M"+(p2.x - 6*Math.cos(ang-0.5)).toFixed(1)+" "+(p2.y - 6*Math.sin(ang-0.5)).toFixed(1)+
+          " L"+p2.x.toFixed(1)+" "+p2.y.toFixed(1)+
+          " L"+(p2.x - 6*Math.cos(ang+0.5)).toFixed(1)+" "+(p2.y - 6*Math.sin(ang+0.5)).toFixed(1));
+        ah.setAttribute("stroke-dasharray","0");
+        g.appendChild(ah);
+      });
+      return;
+    }
+
+    var rows = [];
+    cards.forEach(function(o){
+      var top = Math.round(o.r.y);
+      var row = rows.filter(function(r){ return Math.abs(r.top - top) < 24; })[0];
+      if (!row){ row = { top: top, items: [] }; rows.push(row); }
+      row.items.push(o);
+    });
+    rows.sort(function(a,b){ return a.top - b.top; });
+    var firstTop = rows.length ? Math.min.apply(null, rows.map(function(r){return r.top;})) : c.y + c.h;
+    var last = rows.length ? rows[rows.length-1] : null;
+    var lastBottom = last ? Math.max.apply(null, last.items.map(function(o){return o.r.y + o.r.h;})) : c.y;
+    var spineX = (Math.max.apply(null, cards.map(function(o){return o.r.x + o.r.w;})) +
+                  Math.min.apply(null, cards.map(function(o){return o.r.x;}))) / 2;
+
+    var top = c.y + c.h;
+    var spine = document.createElementNS(SVGNS,"path");
+    spine.setAttribute("d","M"+c.cx.toFixed(1)+" "+(top-2).toFixed(1)+
+      " C"+c.cx.toFixed(1)+" "+(top+16).toFixed(1)+" "+spineX.toFixed(1)+" "+(firstTop-34).toFixed(1)+
+      " "+spineX.toFixed(1)+" "+(firstTop-12).toFixed(1)+
+      " L"+spineX.toFixed(1)+" "+(lastBottom-6).toFixed(1));
+    g.appendChild(spine);
+
+    rows.forEach(function(row){
+      row.items.forEach(function(o){
+        var y = Math.min(row.top + Math.min(o.r.h*0.5, 32), lastBottom-6);
+        var x2 = (o.r.cx > spineX) ? o.r.x - 4 : o.r.x + o.r.w + 4;
+        var p = document.createElementNS(SVGNS,"path");
+        p.setAttribute("d","M"+spineX.toFixed(1)+" "+y.toFixed(1)+
+          " C"+((spineX+x2)/2).toFixed(1)+" "+y.toFixed(1)+" "+
+          ((spineX+x2)/2).toFixed(1)+" "+y.toFixed(1)+" "+x2.toFixed(1)+" "+y.toFixed(1));
+        g.appendChild(p);
+      });
+    });
+  }
+
+  var raf = null;
+  function schedule(){
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function(){ raf = null; drawWires(); });
+  }
+  window.addEventListener("resize", schedule);
+  window.addEventListener("orientationchange", schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  setTimeout(schedule, 60);
+  setTimeout(schedule, 400);
+  drawWires();
+})();
+</script>
+</body>
+</html>
