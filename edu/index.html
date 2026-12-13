@@ -663,6 +663,10 @@
   .art .thin{stroke-width:1.5}
   .art .thick{stroke-width:3.6}
   .art .f-paper{fill:#FFFDF7;stroke:none}
+  .art .rb1{fill:none;stroke:#E4815F;stroke-width:7}
+  .art .rb2{fill:none;stroke:#F2C25A;stroke-width:7}
+  .art .rb3{fill:none;stroke:#8FC06A;stroke-width:7}
+  .art .rb4{fill:none;stroke:#8FB8D8;stroke-width:7}
   .art text{font-family:'Jua','Pretendard',sans-serif;fill:#3A3227;stroke:none;font-weight:400}
   .art [fill="#3A3227"]{fill:#3A3227;stroke:none}
   .art [stroke="none"]{stroke:none}
@@ -2707,30 +2711,30 @@ var PASSAGES = {
  q1:{g:"지문",q:"강아지는 산에서 누구를 만났나요? (   )"},
  q2:{g:"지문 속 낱말",q:"이야기에 나오는 낱말 중 받침이 있는 낱말을 두 개 쓰세요."}},
 
-"g1-kor-04":{kind:"이야기", title:"우리 집 앞 공원", art:"town",
+"g1-kor-04":{kind:"동시", title:"낱말을 모아요", art:"wordcards",
+ lines:["나는 공책에 낱말을 모아요","학교, 나무, 구름, 우산","하나씩 소리 내어 읽으면","머릿속에 그림이 그려져요","오늘은 '무지개'를 모았어요"],
+ q1:{g:"지문 2연",q:"지문에서 모은 낱말 중 두 개를 그대로 쓰세요."},
+ q2:{g:"내 생각",q:"내가 좋아하는 낱말 하나와 그 까닭을 쓰세요."}},
+
+"g1-kor-05":{kind:"이야기", title:"우리 집 앞 공원", art:"town",
  lines:["우리 집 앞에는 작은 공원이 있어요.","아침마다 할머니가 산책을 하세요.","옆집 아저씨는 강아지와 나와요.","학교 가는 길에 모두 \"안녕\" 하고 인사해요."],
  q1:{g:"지문",q:"'나'의 이웃은 누구인가요? 지문에서 두 명 찾아 쓰세요."},
  q2:{g:"지문",q:"학교에 가는 길에 만난 사람에게 한 인사를 그대로 쓰세요."}},
 
-"g1-kor-05":{kind:"이야기", title:"처음 만난 날", art:"friends",
+"g1-kor-06":{kind:"이야기", title:"처음 만난 날", art:"friends",
  lines:["지우는 오늘 전학을 갔어요.","교실 문 앞에서 발이 멈췄어요.","\"안녕, 나는 지우야.\"","한 친구가 손을 내밀었어요.","지우도 웃으며 손을 잡았어요.","\"만나서 반가워!\""],
  q1:{g:"지문",q:"지우가 처음 한 인사를 그대로 쓰세요."},
  q2:{g:"지문",q:"친구가 손을 내밀었을 때 지우의 마음은 어땠을까요? 한 줄로 쓰세요."}},
 
-"g1-kor-06":{kind:"동시", title:"쉼표와 마침표", art:"punct",
+"g1-kor-07":{kind:"동시", title:"쉼표와 마침표", art:"punct",
  lines:["쉼표는 잠깐, 숨을 쉬고","마침표는 뚝, 멈춰요","물음표는 목소리 올려","'너도 왔니?' 하고 물어요","느낌표는 깜짝 놀라서","'와, 예쁘다!' 하고 외쳐요"],
  q1:{g:"지문 4연",q:"'너도 왔니?'에 쓰인 부호의 이름을 쓰세요. (   )"},
  q2:{g:"지문 6연",q:"느낌표가 쓰인 문장을 지문에서 찾아 그대로 쓰세요."}},
 
-"g1-kor-07":{kind:"이야기", title:"비 오는 날", art:"rainy",
+"g1-kor-08":{kind:"이야기", title:"비 오는 날", art:"rainy",
  lines:["비가 오는 날이었어요.","나는 우산을 쓰고 학교에 갔어요.","길에 물웅덩이가 많아 발밑을 조심했어요.","교실에 도착하니 친구들이 반가웠어요."],
  q1:{g:"지문",q:"비를 피하려고 쓴 물건은 무엇인가요? (   )"},
  q2:{g:"지문",q:"길에 물이 고여 있는 곳을 지문에서는 무엇이라고 했나요? (   )"}},
-
-"g1-kor-08":{kind:"이야기", title:"가게에서 배운 낱말", art:"shopstreet",
- lines:["나는 문구점에 갔어요.","\"연필 하나 주세요.\" 하고 말했어요.","주인 이모가 웃으며 연필을 주셨어요.","\"고맙습니다.\" 하고 인사했어요.","가게에는 낱말이 가득했어요."],
- q1:{g:"지문",q:"'나'가 가게에서 산 물건은 무엇인가요? (   )"},
- q2:{g:"지문",q:"빈칸에 알맞은 낱말을 지문에서 찾아 쓰세요. ① 연필을 (  ) 해요. ② 가게 (  )에게 인사해요."}},
 
 "g1-kor-09":{kind:"동시", title:"내 마음 날씨", art:"moodweather",
  lines:["내 마음은 날씨 같아요","기쁠 땐 맑은 하늘","속상할 땐 비가 와요","무서울 땐 안개가 자욱","엄마가 안아 주면","다시 햇살이 쨍쨍"],
@@ -3067,6 +3071,25 @@ ART.jamo=function(){
   s+='<path d="M300 60c-12 6-16 20-8 30" class="thin"/><path d="M292 90l-8 4 2-9" class="thin"/>';
   s+=_label(288,110,'모두 모여',11);s+=_label(288,126,'글자!',13);
   return _svg(s,'동그라미·네모·ㄱ자 모양의 자음 ㅇ ㅁ ㄴ');
+};
+ART.wordcards=function(){
+  var s='';
+  /* 무지개 */
+  var rb=[[0,'rb1'],[8,'rb2'],[16,'rb3'],[24,'rb4']];
+  for(var i=0;i<rb.length;i++){
+    var d=rb[i][0];
+    s+='<path class="'+rb[i][1]+'" d="M'+(112-d)+' 60a'+(58+d)+' '+(58+d)+' 0 0 1 '+(116+d*2)+' 0"/>';
+  }
+  function card(x,label,icon){
+    return '<rect class="f-white" x="'+x+'" y="74" width="92" height="96" rx="11"/>'+icon+_label(x+46,156,label,15);
+  }
+  var school='<rect class="f-cream" x="26" y="96" width="46" height="34" rx="2"/><path class="f-coral" d="M22 98l27-16 27 16z"/><rect class="f-blue" x="42" y="112" width="14" height="18" rx="2"/>';
+  var tree='<path class="f-wood" d="M162 130v-18h8v18z"/><path class="f-leaf" d="M166 84c-14 0-24-9-22-20 2-10 12-16 22-14 4-9 14-13 23-10 8 2 13 9 13 17 8 2 13 9 11 17-2 9-11 14-21 13-9-1-18 0-26-3z"/>';
+  var cloud='<path class="f-sky" d="M266 108c-8 0-14-6-14-14 0-9 8-15 16-13 3-9 12-14 21-11 6 1 10 6 11 11 9-1 16 4 16 12 0 9-8 15-17 15z"/>';
+  s+=card(18,'학교',school)+card(124,'나무',tree)+card(230,'구름',cloud);
+  s+='<path class="f-sun" d="M56 176l2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1z"/>';
+  s+='<path class="thin" d="M120 188h134"/>';
+  return _svg(s,'학교·나무·구름 낱말 카드와 무지개');
 };
 ART.syll=function(){
   var s='';
