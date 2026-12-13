@@ -92,6 +92,7 @@
   html[data-tier="kids"] .stat{border-radius:15px 10px 16px 11px}
   html[data-tier="kids"] .sh-lab .n{background:var(--my)}
   html[data-tier="kids"] .pbox{border-radius:16px 10px 18px 12px}
+  html[data-tier="kids"] .pbox .pv{font-weight:700}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
@@ -704,7 +705,6 @@
     .pq .lbl{font-size:7.2pt;border:1px solid #000;padding:0 1.4mm;margin-right:1.6mm;letter-spacing:.04em}
     .plines{margin-top:1mm}
     .plines i{display:block;border-bottom:.6px dotted #777;height:9.4mm}
-    .pbox{border:1.2px solid #000;height:21mm;margin-top:1.4mm;border-radius:1mm}
     .pfoot{display:flex;justify-content:space-between;align-items:center;gap:4mm;margin-top:5mm;border-top:1.2px dashed #000;padding-top:2.6mm}
     .pstampb{width:24mm;height:24mm;border:1.4px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7.6pt;text-align:center;line-height:1.25;flex:0 0 auto}
     .pfoot .pfine{font-size:7.4pt;line-height:1.5;color:#333}
@@ -746,7 +746,8 @@
     html.printing .readwrap{display:grid;grid-template-columns:76mm minmax(0,1fr);gap:4mm;align-items:start}
     html.printing .readart{margin:0}
     html.printing .art{width:100%;height:auto}
-    html.printing .pbox{border:1.2px solid #000;border-radius:2mm;padding:2mm 2.6mm 2.4mm;background:#fff}
+    html.printing .pbox{border:1.2px solid #000;border-radius:2mm;padding:2mm 2.6mm 2.4mm;background:#fff;height:auto;min-height:0;overflow:visible}
+    html.printing .psheet .plines i{height:7.6mm}
     html.printing .pbox.poem{background-image:none}
     html.printing .pbox-top{border-bottom:.8px dashed #000;padding-bottom:1mm;margin-bottom:1.2mm;gap:1.6mm}
     html.printing .pkind{font-size:7pt;border:.8px solid #000;border-radius:1mm;padding:0 1.2mm;background:#fff}
@@ -4506,6 +4507,7 @@ function visualStep(u){
     '<div class="vis-txt"><b>'+esc(u.t)+'</b><p>'+esc(u.w)+'</p></div>'+
     '<span class="vis-badge">'+esc(lab)+'</span></div></div>';
 }
+function giveLabel(g){ return /^(지문|그림)/.test(String(g||""))?"근거":"보기"; }
 function noPrefix(v){ return String(v==null?"":v).replace(/^\s*보기\s*·\s*/,"").replace(/\)\s*([②③④⑤])/g,")  $1"); }
 function bandLabel(t){
   function nm(n){ if(n<0) return "유아"; if(n<=6) return "초"+n; if(n<=9) return "중"+(n-6); return "고"+(n-9); }
@@ -4557,7 +4559,7 @@ function teacherSection(u){
 }
 function pItem(n,p){
   return '<div class="pitem"><div class="pno">문제 '+n+'</div><div class="pbody">'+
-    (p.g?'<div class="pgive"><b>보기</b> '+esc(noPrefix(p.g))+'</div>':'')+
+    (p.g?'<div class="pgive"><b>'+giveLabel(p.g)+'</b> '+esc(noPrefix(p.g))+'</div>':'')+
     '<div class="pq">'+esc(p.q)+'</div>'+
     '<textarea class="pans" data-ans="'+n+'" rows="2" placeholder="답을 여기에 써 보세요">'+esc(LS.get("ans."+curUid()+"."+n)||"")+'</textarea>'+
     '</div></div>';
@@ -4780,8 +4782,8 @@ function kidSheet(u){
   var labels=[["사고력",qq.a],["비판적 사고",qq.b],["하브루타",qq.h],["IB 탐구",qq.i]];
   function prob(n,p){
     return '<div class="pq"><div class="q"><span class="lbl">문제 '+n+'</span>'+
-      (p.g?'<span class="pgive-inline">보기 · '+esc(noPrefix(p.g))+'</span>':'')+esc(p.q)+'</div>'+
-      '<div class="plines"><i></i><i></i><i></i><i></i><i></i></div></div>';
+      (p.g?'<span class="pgive-inline">'+giveLabel(p.g)+' · '+esc(noPrefix(p.g))+'</span>':'')+esc(p.q)+'</div>'+
+      '<div class="plines"><i></i><i></i><i></i></div></div>';
   }
   return '<div class="psheet">'+
     '<div class="phead"><div><div class="pk">큰 배움의 나무 · step-by-step worksheet no.'+no+'</div>'+
@@ -4797,21 +4799,20 @@ function kidSheet(u){
     '<div class="fstep"><div class="fhead"><span class="fno">Step 3</span><b>연필로 직접 해보는 실전 연습</b></div>'+
     prob(1,P.p1)+prob(2,P.p2)+'</div>'+
 
-    '<div class="fstep"><div class="fhead"><span class="fno">한 줄</span><b>오늘의 생각</b></div><div class="plines"><i></i><i></i><i></i></div></div>'+
+    '<div class="fstep pbreak"><div class="fhead"><span class="fno">Step 4</span><b>사고 키우기 질문 — 내 생각을 써 보세요</b></div>'+
+    labels.map(function(x){
+      return '<div class="pq"><div class="q"><span class="lbl">'+x[0]+'</span>'+esc(x[1])+'</div>'+
+        '<div class="plines"><i></i><i></i><i></i></div></div>';
+    }).join("")+'</div>'+
+
+    '<div class="fstep"><div class="fhead"><span class="fno">한 줄</span><b>오늘의 생각 &amp; 더 알고 싶은 것</b></div>'+
+    '<div class="plines"><i></i><i></i></div></div>'+
 
     '<div class="ptip"><b>부모님께</b> 지문을 먼저 소리 내어 읽고, 정답 대신 “어떻게 알았어?” “지문 어디에 나와 있었어?”만 물어 주세요. 1분이면 충분해요.</div>'+
 
     '<div class="pcheck3"><span><i></i>지문을 세 번 읽었어요</span><span><i></i>그림을 보고 답했어요</span><span><i></i>연습문제 2개를 풀었어요</span></div>'+
 
     '<div class="psign"><span>부모 확인 <u></u></span><span>아이 서명 <u></u></span></div>'+
-
-    '<div class="fstep pbreak"><div class="fhead"><span class="fno">Step 4</span><b>사고 키우기 질문 — 내 생각을 써 보세요</b></div>'+
-    labels.map(function(x){
-      return '<div class="pq"><div class="q"><span class="lbl">'+x[0]+'</span>'+esc(x[1])+'</div>'+
-        '<div class="plines"><i></i><i></i><i></i><i></i></div></div>';
-    }).join("")+'</div>'+
-
-    '<div class="fstep"><div class="fhead"><span class="fno">다음</span><b>더 알고 싶은 것 — 다음 시간에 이어서</b></div><div class="plines"><i></i><i></i></div></div>'+
 
     '<div class="pfoot"><div class="pfine">무료 복습: '+esc(sitesFor(u).map(function(k){return siteByKey(k).n;}).join(" · "))+'<br>'+
     '지문·그림 자체 제작 · 2026.12.13 · heartney.github.io/edu</div><div class="pstampb">완료<br>도장</div></div></div>';
