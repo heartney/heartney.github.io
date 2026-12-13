@@ -3923,10 +3923,10 @@ function treeArtSVG(){
 
   /* 위쪽 두 갈래 */
   s+='<g class="tr-limb">';
-  s+='<path class="tr-ink" d="M350 648C342 588 330 500 318 404"/>';
-  s+='<path class="tr-ink2" d="M350 648C342 588 330 500 318 404"/>';
-  s+='<path class="tr-ink" d="M370 648C378 588 390 500 402 404"/>';
-  s+='<path class="tr-ink2" d="M370 648C378 588 390 500 402 404"/>';
+  s+='<path class="tr-ink" d="M350 648C342 588 330 500 316 356"/>';
+  s+='<path class="tr-ink2" d="M350 648C342 588 330 500 316 356"/>';
+  s+='<path class="tr-ink" d="M370 648C378 588 390 500 404 356"/>';
+  s+='<path class="tr-ink2" d="M370 648C378 588 390 500 404 356"/>';
   s+='</g>';
 
   /* 가지: 학년 자리마다 (태그 뒤로 이어짐) */
@@ -3982,7 +3982,7 @@ function treeArtSVG(){
   s+='<g id="crownFruit" class="tr-fruit">';
   var fruit=[[300,224],[352,206],[404,228],[322,266],[376,260],[428,272],[272,294],[334,304],[396,308],[456,300],[500,268],[236,258],[468,214],[282,186]];
   for(i=0;i<fruit.length;i++){
-    s+='<circle cx="'+fruit[i][0]+'" cy="'+fruit[i][1]+'" r="9.5"/>';
+    s+='<circle cx="'+fruit[i][0]+'" cy="'+fruit[i][1]+'" r="8"/>';
   }
   s+='</g>';
   s+='<g class="tr-fruitstem">';
