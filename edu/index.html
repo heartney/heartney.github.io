@@ -920,7 +920,7 @@
       <p class="lede">뿌리(유아)에서 초1~6, 중등·고등까지 <b>나무를 타고 내려가면</b> 단원 하나가 나옵니다.
         단원마다 딱 한 페이지 — 지문·그림·연습·질문까지, 끝낸 만큼 나무에 <b>열매</b>가 달려요.</p>
       <div class="stats" id="treeStats"></div>
-      <a class="hero-pack" href="https://www.postype.com/@heartney20/post/23865081" target="_blank" rel="noopener">
+      <a class="hero-pack" data-cta="edu_pack_hero" href="https://www.postype.com/@heartney20/post/23865081?utm_source=heartney_web&utm_medium=cta&utm_campaign=edu_tree&utm_content=hero_pack" target="_blank" rel="noopener">
         <span class="hp-ico" aria-hidden="true">📚</span>
         <span class="hp-tx"><b>초1 전 과목 58단원 + 부모 지도책 한 권</b><span>PDF 묶음으로 받기 · 단원당 약 170원</span></span>
         <span class="hp-price">9,900원</span>
@@ -999,7 +999,7 @@
   <footer>
     <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.14<br>
     무료 사이트 링크는 2026-12-13 직접 접속 확인 · <a href="https://heartney.github.io/edu/" target="_blank" rel="noopener">heartney.github.io/edu</a><br>
-    <a href="https://www.postype.com/@heartney20/post/23865081" target="_blank" rel="noopener">📚 전 단원 PDF 묶음 · 부모 지도책 (9,900원)</a></p>
+    <a data-cta="edu_pack_footer" href="https://www.postype.com/@heartney20/post/23865081?utm_source=heartney_web&utm_medium=cta&utm_campaign=edu_tree&utm_content=footer_pack" target="_blank" rel="noopener">📚 전 단원 PDF 묶음 · 부모 지도책 (9,900원)</a></p>
   </footer>
 </main>
 
@@ -4733,7 +4733,7 @@ function chainOf(u){
   return [[labels[0],u.w],[labels[1],third],[labels[2],mid],[labels[3],LIFE_LINK[fam]]];
 }
 /* ---------- 패키지 안내 (전 단원 PDF 묶음) ---------- */
-var PACK_URL="https://www.postype.com/@heartney20/post/23865081";
+var PACK_URL="https://www.postype.com/@heartney20/post/23865081?utm_source=heartney_web&utm_medium=cta&utm_campaign=edu_tree&utm_content=unit_pack";
 function packRibbon(){
   return '<a class="pack-ribbon" href="'+PACK_URL+'" target="_blank" rel="noopener">'+
     '<span aria-hidden="true">📚</span><span>전 단원 PDF · <b>초1 58단원 + 부모 지도책</b></span>'+
@@ -5094,5 +5094,27 @@ window.__EDU={UNITS:UNITS,SITES:SITES,SRC:SRC,GMAP:GMAP,UMAP:UMAP,isDone:isDone,
 })();
 
 </script>
+<!-- CTA 클릭 계측: 링크의 UTM은 고정값, 클릭 수만 무료 카운터로 기록(실패해도 이동에 영향 없음) -->
+<script>
+(function(){
+  function key(a){
+    if(a.dataset && a.dataset.cta) return a.dataset.cta;
+    try{
+      var u=new URL(a.href, location.href);
+      if(!/^heartney\.github\.io$/.test(u.hostname)) return '';
+      var c=u.searchParams.get('utm_campaign'), t=u.searchParams.get('utm_content');
+      if(!c) return '';
+      return 'utm_'+c+(t?'_'+t:'');
+    }catch(e){ return ''; }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var k=key(a); if(!k) return;
+    try{ fetch('https://abacus.jasoncameron.dev/hit/heartney_cta/'+encodeURIComponent(k),{keepalive:true,mode:'cors'}).catch(function(){}); }catch(_){}
+  },true);
+})();
+</script>
 </body>
+
 </html>

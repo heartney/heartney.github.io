@@ -287,7 +287,7 @@
   </div>
 
   <div class="paid-grid">
-    <a class="paid" href="https://www.postype.com/@heartney20/post/23860855" target="_blank" rel="noopener">
+    <a class="paid" data-cta="hub_love_card" href="https://www.postype.com/@heartney20/post/23860855?utm_source=heartney_web&utm_medium=cta&utm_campaign=love_reply25&utm_content=hub_paid_card" target="_blank" rel="noopener">
       <div class="p-ico">💬</div>
       <div>
         <strong>답장 유도 카톡 멘트 25선</strong>
@@ -296,7 +296,7 @@
       </div>
     </a>
 
-    <a class="paid" href="https://www.postype.com/@heartney20/post/23858408" target="_blank" rel="noopener">
+    <a class="paid" data-cta="hub_tax_card" href="https://www.postype.com/@heartney20/post/23858408?utm_source=heartney_web&utm_medium=cta&utm_campaign=tax_leak_kit&utm_content=hub_paid_card" target="_blank" rel="noopener">
       <div class="p-ico">📑</div>
       <div>
         <strong>세금 누수 리포트 키트</strong>
@@ -305,7 +305,7 @@
       </div>
     </a>
 
-    <a class="paid" href="https://www.postype.com/@heartney20/post/23860814" target="_blank" rel="noopener">
+    <a class="paid" data-cta="hub_saju_card" href="https://www.postype.com/@heartney20/post/23860814?utm_source=heartney_web&utm_medium=cta&utm_campaign=saju_2027&utm_content=hub_paid_card" target="_blank" rel="noopener">
       <div class="p-ico">🌙</div>
       <div>
         <strong>2027 신년운세 리포트</strong>
@@ -314,7 +314,7 @@
       </div>
     </a>
 
-    <a class="paid" href="https://kmong.com/@%ED%95%98%ED%8A%B8%EB%8B%88%EC%9E%90%EB%8F%99%ED%99%94%EC%97%B0%EA%B5%AC%EC%86%8C" target="_blank" rel="noopener">
+    <a class="paid" data-cta="hub_kmong_card" href="https://kmong.com/@%ED%95%98%ED%8A%B8%EB%8B%88%EC%9E%90%EB%8F%99%ED%99%94%EC%97%B0%EA%B5%AC%EC%86%8C?utm_source=heartney_web&utm_medium=cta&utm_campaign=kmong_automation&utm_content=hub_paid_card" target="_blank" rel="noopener">
       <div class="p-ico">🛠️</div>
       <div>
         <strong>크몽 · 하트니자동화연구소</strong>
@@ -341,5 +341,27 @@
   </div>
 
 </div>
+<!-- CTA 클릭 계측: 링크의 UTM은 고정값, 클릭 수만 무료 카운터로 기록(실패해도 이동에 영향 없음) -->
+<script>
+(function(){
+  function key(a){
+    if(a.dataset && a.dataset.cta) return a.dataset.cta;
+    try{
+      var u=new URL(a.href, location.href);
+      if(!/^heartney\.github\.io$/.test(u.hostname)) return '';
+      var c=u.searchParams.get('utm_campaign'), t=u.searchParams.get('utm_content');
+      if(!c) return '';
+      return 'utm_'+c+(t?'_'+t:'');
+    }catch(e){ return ''; }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var k=key(a); if(!k) return;
+    try{ fetch('https://abacus.jasoncameron.dev/hit/heartney_cta/'+encodeURIComponent(k),{keepalive:true,mode:'cors'}).catch(function(){}); }catch(_){}
+  },true);
+})();
+</script>
 </body>
+
 </html>

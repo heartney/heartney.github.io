@@ -539,7 +539,7 @@
         <li><span class="n">2</span><span id="ctaStem">상대 성향에 맞춘 문장</span></li>
         <li><span class="n">3</span><span>지금 하면 마음 접히는 행동 체크리스트</span></li>
       </ul>
-      <a class="btn-buy" id="buyBtn" href="https://www.postype.com/@heartney20/post/23860855">답장 유도 카톡 멘트 25선 확인하기<small>포스타입에서 1,000P로 바로 열람</small></a>
+      <a class="btn-buy" id="buyBtn" data-cta="love_buy_btn" href="https://www.postype.com/@heartney20/post/23860855?utm_source=heartney_web&utm_medium=cta&utm_campaign=love_reply25&utm_content=result_buy_btn">답장 유도 카톡 멘트 25선 확인하기<small>포스타입에서 1,000P로 바로 열람</small></a>
       <p class="micro">결제는 포스타입에서 진행돼요 · 재미로 보는 진단이에요</p>
     </article>
 
@@ -654,7 +654,7 @@
   "use strict";
 
   /* ---------- 유료 링크 (HTML 의 #buyBtn href 와 같은 주소) ---------- */
-  var DATA = { paidUrl: "https://www.postype.com/@heartney20/post/23860855" };
+  var DATA = { paidUrl: "https://www.postype.com/@heartney20/post/23860855?utm_source=heartney_web&utm_medium=cta&utm_campaign=love_reply25&utm_content=result_buy_btn" };
 
   /* ================================================================
      60갑자 · 일주 · 궁합 엔진 (기존 로직 그대로)
@@ -1923,5 +1923,27 @@
 
 })();
 </script>
+<!-- CTA 클릭 계측: 링크의 UTM은 고정값, 클릭 수만 무료 카운터로 기록(실패해도 이동에 영향 없음) -->
+<script>
+(function(){
+  function key(a){
+    if(a.dataset && a.dataset.cta) return a.dataset.cta;
+    try{
+      var u=new URL(a.href, location.href);
+      if(!/^heartney\.github\.io$/.test(u.hostname)) return '';
+      var c=u.searchParams.get('utm_campaign'), t=u.searchParams.get('utm_content');
+      if(!c) return '';
+      return 'utm_'+c+(t?'_'+t:'');
+    }catch(e){ return ''; }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var k=key(a); if(!k) return;
+    try{ fetch('https://abacus.jasoncameron.dev/hit/heartney_cta/'+encodeURIComponent(k),{keepalive:true,mode:'cors'}).catch(function(){}); }catch(_){}
+  },true);
+})();
+</script>
 </body>
+
 </html>
