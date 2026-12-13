@@ -284,7 +284,9 @@
   .hp-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
   .hp-tx b{font-family:var(--title);font-weight:400;font-size:14.5px;line-height:1.25}
   .hp-tx span{font-family:var(--hand);font-size:11.5px;color:#8A5B33}
-  .hp-go{margin-left:auto;font-family:var(--num);font-size:15px;color:var(--acc)}
+  .hp-price{margin-left:auto;font-family:var(--num);font-size:13px;font-weight:600;color:#8A4B22;
+    background:#fff;border:1.2px solid rgba(228,87,46,.38);border-radius:99px;padding:2px 9px;white-space:nowrap}
+  .hp-go{font-family:var(--num);font-size:15px;color:var(--acc)}
 
   .pack-ribbon{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 11px;text-decoration:none;font-family:var(--body);
     background:#FFF6E3;border:1.5px dashed rgba(228,87,46,.5);border-radius:11px 8px 12px 9px;
@@ -307,6 +309,11 @@
   .pc-list li{padding-left:16px;position:relative;line-height:1.5}
   .pc-list li:before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50% 50% 50% 0;
     background:var(--leaf);transform:rotate(-45deg)}
+  .pc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin:11px 0 10px;padding-top:9px;
+    border-top:1.2px dashed rgba(58,47,33,.24)}
+  .pc-price b{font-family:var(--num);font-size:27px;line-height:1;color:var(--acc);letter-spacing:-.01em}
+  .pc-price .pc-p{font-family:var(--hand);font-size:12px;color:var(--ink2)}
+  .pc-price .pc-unit{margin-left:auto;font-family:var(--hand);font-size:11.5px;color:var(--ink3)}
   .pc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
   .pc-fine{font-family:var(--hand);font-size:11.5px;color:var(--ink3);margin-top:8px}
   html[data-tier="high"] .pack-card{background:#fff;box-shadow:none}
@@ -913,9 +920,10 @@
       <p class="lede">뿌리(유아)에서 초1~6, 중등·고등까지 <b>나무를 타고 내려가면</b> 단원 하나가 나옵니다.
         단원마다 딱 한 페이지 — 지문·그림·연습·질문까지, 끝낸 만큼 나무에 <b>열매</b>가 달려요.</p>
       <div class="stats" id="treeStats"></div>
-      <a class="hero-pack" href="https://www.postype.com/@heartney20" target="_blank" rel="noopener">
+      <a class="hero-pack" href="https://www.postype.com/@heartney20/post/23865081" target="_blank" rel="noopener">
         <span class="hp-ico" aria-hidden="true">📚</span>
-        <span class="hp-tx"><b>초1 전 과목 58단원 + 부모 지도책 한 권</b><span>PDF 묶음으로 받기</span></span>
+        <span class="hp-tx"><b>초1 전 과목 58단원 + 부모 지도책 한 권</b><span>PDF 묶음으로 받기 · 단원당 약 170원</span></span>
+        <span class="hp-price">9,900원</span>
         <span class="hp-go" aria-hidden="true">↗</span>
       </a>
       <div class="hero-links">
@@ -991,7 +999,7 @@
   <footer>
     <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.14<br>
     무료 사이트 링크는 2026-12-13 직접 접속 확인 · <a href="https://heartney.github.io/edu/" target="_blank" rel="noopener">heartney.github.io/edu</a><br>
-    <a href="https://www.postype.com/@heartney20" target="_blank" rel="noopener">📚 전 단원 PDF 묶음 · 부모 지도책</a></p>
+    <a href="https://www.postype.com/@heartney20/post/23865081" target="_blank" rel="noopener">📚 전 단원 PDF 묶음 · 부모 지도책 (9,900원)</a></p>
   </footer>
 </main>
 
@@ -4725,16 +4733,16 @@ function chainOf(u){
   return [[labels[0],u.w],[labels[1],third],[labels[2],mid],[labels[3],LIFE_LINK[fam]]];
 }
 /* ---------- 패키지 안내 (전 단원 PDF 묶음) ---------- */
-var PACK_URL="https://www.postype.com/@heartney20";
+var PACK_URL="https://www.postype.com/@heartney20/post/23865081";
 function packRibbon(){
   return '<a class="pack-ribbon" href="'+PACK_URL+'" target="_blank" rel="noopener">'+
     '<span aria-hidden="true">📚</span><span>전 단원 PDF · <b>초1 58단원 + 부모 지도책</b></span>'+
-    '<span class="pr-go">보기 ↗</span></a>';
+    '<span class="pr-go">9,900원 보기 ↗</span></a>';
 }
 function packCard(u){
   var g1=u.g==="g1";
   return '<aside class="pack-card">'+
-    '<div class="pc-head"><span class="pc-k">full package</span><span class="pc-badge">PDF · A4 인쇄용</span></div>'+
+    '<div class="pc-head"><span class="pc-k">full package</span><span class="pc-badge">PDF 68쪽 · A4 인쇄용</span></div>'+
     '<h3>초1 전 과목 58단원 + 부모 지도책 한 권</h3>'+
     '<p>'+(g1?"지금 보는 「"+esc(u.t)+"」 같은 1페이지 학습지를 초1 전 과목 58단원으로 묶은 PDF입니다.":
       "초1 전 과목 58단원을 한 묶음으로 정리한 PDF입니다. 지금 보는 「"+esc(u.t)+"」처럼 단원마다 한 장으로 구성됩니다.")+
@@ -4744,9 +4752,11 @@ function packCard(u){
       '<li>부모 지도책 한 권 — 정답 대신 묻는 말, 학년별 연결 지도</li>'+
       '<li>분기별 진도표 + 열매 도장판 (A4 인쇄용)</li>'+
     '</ul>'+
+    '<div class="pc-price"><b>9,900원</b><span class="pc-p">포스타입 결제 9,900P</span>'+
+      '<span class="pc-unit">58단원 기준 단원당 약 170원</span></div>'+
     '<div class="pc-cta"><a class="btn acc" href="'+PACK_URL+'" target="_blank" rel="noopener">📚 패키지 받으러 가기 ↗</a>'+
       '<span class="hand" style="font-size:12px;color:var(--ink3)">이 페이지는 지금처럼 무료로 인쇄할 수 있어요</span></div>'+
-    '<p class="pc-fine">가격과 다른 학년 묶음은 같은 채널에서 안내해요.</p>'+
+    '<p class="pc-fine">결제하면 바로 내려받습니다. 집에서 자녀 수만큼 인쇄해 쓰고, 다른 학년 묶음은 같은 채널에 있어요.</p>'+ 
     '</aside>';
 }
 
