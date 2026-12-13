@@ -15,6 +15,9 @@
 <meta property="og:url" content="https://heartney.github.io/edu/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="큰 배움의 나무 · 1페이지 생각 통장">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@300;400;700&family=Do+Hyeon&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme: light;
@@ -41,6 +44,54 @@
     --r1:18px 13px 20px 14px / 14px 20px 13px 18px;
     --r2:13px 19px 12px 17px / 18px 12px 19px 13px;
   }
+
+  /* ---------- 학년 취향 테마 (kids · mid · high) ---------- */
+  html[data-tier="kids"]{
+    --paper:#FFFCF4;--ink:#2C261C;--ink2:#5C5546;--ink3:#8E8674;
+    --acc:#E4815F;--leaf:#8FBF6A;--leaf2:#C7E3A8;--wood:#C9AE8C;--wood2:#EBD9BC;
+    --my:#FDE68A;--mb:#CFE8F7;--mg:#D8F0C4;--mr:#FBD7D0;
+    --title:'Jua','Do Hyeon',system-ui,sans-serif;
+    --hand:'Gaegu','Nanum Pen',sans-serif;
+    --brush:'Nanum Brush Script','Gaegu',serif;
+  }
+  html[data-tier="mid"]{
+    --paper:#FBFAF4;--ink:#23262B;--ink2:#525860;--ink3:#8A9098;
+    --acc:#3F6FA8;--leaf:#7FA867;--leaf2:#C2DDA8;--wood:#C6AE8E;--wood2:#E8DAC2;
+    --my:#FCEFC0;--mb:#D9E7F6;--mg:#DEEFCF;--mr:#F8DAD5;
+    --title:'Jua','Do Hyeon',system-ui,sans-serif;
+    --hand:'Gaegu','Nanum Pen',sans-serif;
+    --brush:'Nanum Brush Script','Gaegu',serif;
+  }
+  html[data-tier="high"]{
+    --paper:#F7F8F6;--ink:#1D2430;--ink2:#4B5563;--ink3:#8A929C;
+    --acc:#2F4E63;--leaf:#7E9880;--leaf2:#B7C8B4;--wood:#C0B39B;--wood2:#E2DACA;
+    --my:#E8EFE8;--mb:#DFE8EF;--mg:#E4EDE6;--mr:#EEE1DE;
+    --title:'Pretendard','Hahmlet',system-ui,sans-serif;
+    --hand:'Pretendard',system-ui,sans-serif;
+    --brush:'Hahmlet',Georgia,serif;
+  }
+  html[data-tier="high"] h1{font-weight:600;letter-spacing:-.02em}
+  html[data-tier="high"] .fstep{border-width:1.4px;border-radius:6px;box-shadow:none;background:#fff}
+  html[data-tier="high"] .fstep.sread,html[data-tier="high"] .fstep.s2,html[data-tier="high"] .fstep.s3,html[data-tier="high"] .fstep.s4{background:#fff}
+  html[data-tier="high"] .fhead b{font-size:15.5px;letter-spacing:-.01em}
+  html[data-tier="high"] .fhead .fno{border-width:1px;border-radius:3px;background:transparent;letter-spacing:.1em}
+  html[data-tier="high"] .sheet{border-width:1.4px;border-radius:8px;box-shadow:none}
+  html[data-tier="high"] .sheet:before{display:none}
+  html[data-tier="high"] .sheet>.sbody{padding-left:0}
+  html[data-tier="high"] .stat{border-width:1.1px;border-radius:6px;box-shadow:none}
+  html[data-tier="high"] .qbox{border-width:1.1px;border-radius:6px}
+  html[data-tier="high"] .bank{border-width:1.2px;border-radius:8px;background:#fff}
+  html[data-tier="high"] .tag{border-width:1px;border-radius:4px}
+  html[data-tier="high"] .pbox{border-width:1.3px;border-radius:6px;box-shadow:none;background:#fff}
+  html[data-tier="high"] .pkind{border-width:1px;background:transparent}
+  html[data-tier="high"] .tnode{border-width:1.3px;border-radius:8px;box-shadow:none}
+  html[data-tier="high"] .sh-lab .n{border-radius:4px;width:20px;height:20px;font-size:12px}
+  html[data-tier="high"] .site{border-width:1.1px;border-radius:6px}
+  html[data-tier="kids"] .fstep{border-radius:17px 11px 19px 12px}
+  html[data-tier="kids"] .qbox{border-radius:14px 9px 15px 10px;background:#FFFEFA}
+  html[data-tier="kids"] .stat{border-radius:15px 10px 16px 11px}
+  html[data-tier="kids"] .sh-lab .n{background:var(--my)}
+  html[data-tier="kids"] .pbox{border-radius:16px 10px 18px 12px}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
@@ -128,15 +179,52 @@
   /* ---------- 큰 나무 ---------- */
   .tree-stage{position:relative;width:100%;max-width:760px;margin:8px auto 0;aspect-ratio:720/1180}
   .tree-stage svg.tree-art{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  /* ---------- 손그림 나무 ---------- */
+  .tree-art{--lf-a:#A8CE82;--lf-b:#BFDF9C;--lf-c:#D7EBBF;--sun:#FCE29B;--nest:#EBD3AC}
+  html[data-tier="mid"] .tree-art{--lf-a:#A5C58B;--lf-b:#BFDAA6;--lf-c:#D8E9C6;--sun:#FAE4A8}
+  html[data-tier="high"] .tree-art{--lf-a:#93A991;--lf-b:#B3C3B1;--lf-c:#D2DDD0;--sun:#EFE7CF;--nest:#DCCFB8}
+  .tree-art path,.tree-art circle,.tree-art ellipse{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .tree-art .tr-lf1{fill:var(--lf-a)}
+  .tree-art .tr-lf2{fill:var(--lf-b)}
+  .tree-art .tr-lf3{fill:var(--lf-c)}
+  .tree-art .tr-leafstroke path{stroke:var(--ink2);stroke-width:1.5;opacity:.45}
+  .tree-art .tr-wood{fill:var(--wood2)}
+  .tree-art .tr-bark path{stroke:#B08F6A;stroke-width:1.7;opacity:.8}
+  .tree-art .tr-knot{fill:#CDA87C}
+  .tree-art .tr-branch path{stroke-width:7}
+  .tree-art .tr-branch .tr-twig{stroke-width:2.2}
+  .tree-art .tr-tip path{fill:var(--lf-b);stroke-width:1.8}
+  .tree-art .tr-fruit circle{fill:#FFFDF7;stroke-width:2}
+  .tree-art .tr-fruitstem path{stroke:#7A9B57;stroke-width:1.6}
+  .tree-art .tr-root path{stroke-width:2.4}
+  .tree-art .tr-ground{stroke-width:2.8}
+  .tree-art .tr-ground2{stroke-width:1.8;opacity:.65}
+  .tree-art .tr-grass path{stroke:#6E9B4C;stroke-width:1.9}
+  .tree-art .tr-flower circle{fill:#F8C6CE;stroke:#C08A93;stroke-width:1.3}
+  .tree-art .tr-flower path{stroke:#6E9B4C;stroke-width:1.5}
+  .tree-art .tr-mush path{fill:#F2CDB2}
+  .tree-art .tr-stone ellipse{fill:#E9E3D5}
+  .tree-art .tr-sun circle{fill:var(--sun)}
+  .tree-art .tr-cloud path{fill:#FFFDF7;stroke-width:1.8}
+  .tree-art .tr-bird path{stroke-width:1.8;opacity:.8}
+  .tree-art .tr-nest .tr-nestfill{fill:var(--nest)}
+  .tree-art .tr-nest ellipse{fill:#FFFDF7;stroke-width:1.6}
+  .tree-art text.tr-note{font-family:var(--hand);font-size:17px;fill:var(--ink3);stroke:none;opacity:.85}
   .tnode{
-    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
-    width:var(--w,40%);min-width:0;
+    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(-.4deg);
+    width:var(--w,36%);min-width:0;
     display:flex;flex-direction:column;align-items:flex-start;gap:2px;
     background:var(--white);border:2.4px solid var(--ink);
     border-radius:var(--r1);padding:8px 10px 7px;text-align:left;cursor:pointer;
     box-shadow:3px 4px 0 rgba(27,27,27,.10);
     transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
   }
+  html[data-tier="kids"] .tnode:before{
+    content:"";position:absolute;left:50%;top:-8px;width:46px;height:13px;
+    transform:translateX(-50%) rotate(-2.5deg);background:rgba(250,229,150,.9);
+    border:1px solid rgba(44,38,28,.22);border-radius:2px
+  }
+  html[data-tier="high"] .tnode:before{content:none}
   .tnode:hover,.tnode:focus-visible{transform:translate(-50%,-52%) rotate(-.6deg);box-shadow:5px 7px 0 rgba(27,27,27,.14);outline:none;background:#fff}
   .tnode .tn-top{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;width:100%}
   .tnode .tn-name{font-family:var(--title);font-size:clamp(15px,4.4vw,21px);line-height:1.05;letter-spacing:-.01em}
@@ -147,8 +235,8 @@
   .tnode .fruit-row i.on{background:var(--acc);border-color:var(--ink)}
   .tnode .fruit-row .fc{font-family:var(--num);font-size:11px;color:var(--ink3);margin-left:2px}
   .tnode.is-done{background:#FFFEF3}
-  .tnode.baby{--w:34%;border-style:dashed}
-  .tnode.mid,.tnode.high{--w:41%}
+  .tnode.baby{--w:31%;border-style:dashed}
+  .tnode.mid,.tnode.high{--w:38%}
   .crown-note{
     position:absolute;left:50%;top:7.5%;transform:translate(-50%,-50%);
     text-align:center;width:max-content;max-width:66%;pointer-events:none;
@@ -545,6 +633,46 @@
   .fm-h{font-family:var(--title);font-size:14px;display:flex;gap:6px;align-items:baseline;margin-bottom:5px}
   .fm-h span{font-family:var(--hand);font-size:11.5px;color:var(--ink3)}
 
+  /* ---------- 지문 박스 · 그림 삽화 ---------- */
+  .fstep.sread{background:#FFFBF0}
+  .fstep.s4{background:#F5F8FE}
+  .fstep.s3 .fhead .fno{background:var(--mg)}
+  .fstep.s4 .fhead .fno{background:var(--mb)}
+  .readwrap{display:grid;gap:10px}
+  .readart{margin:0}
+  .art{display:block;width:100%;height:auto}
+  .art .paper{fill:#FFFDF7;stroke:rgba(58,50,39,.35);stroke-width:2}
+  .art path,.art circle,.art ellipse,.art rect,.art line,.art polyline,.art polygon{stroke:#3A3227;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .art .thin{stroke-width:1.5}
+  .art text{font-family:'Jua','Pretendard',sans-serif;fill:#3A3227;stroke:none;font-weight:400}
+  .art [fill="#3A3227"]{fill:#3A3227;stroke:none}
+  .art [stroke="none"]{stroke:none}
+  .art .f-sun{fill:#FBE3A2}.art .f-leaf{fill:#CFE5AE}.art .f-leaf2{fill:#B7D98F}
+  .art .f-cream{fill:#FBF0DA}.art .f-wood{fill:#EBD6B4}.art .f-coral{fill:#F7C9B5}
+  .art .f-blue{fill:#CBE0F0}.art .f-pink{fill:#F8D8DC}.art .f-sky{fill:#E4F1F8}
+  .art .f-white{fill:#FFFDF7}.art .f-ink{fill:#3A3227}
+  .pbox{position:relative;border:2.4px solid var(--ink);border-radius:14px 10px 16px 11px;background:#FFFDF4;padding:13px 15px 16px;box-shadow:3px 3px 0 rgba(27,27,27,.07)}
+  .pbox.poem{background-image:repeating-linear-gradient(90deg,rgba(27,27,27,.075) 0 1px,transparent 1px 24px),repeating-linear-gradient(0deg,rgba(27,27,27,.075) 0 1px,transparent 1px 24px)}
+  .pbox-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;border-bottom:1.6px dashed rgba(27,27,27,.3);padding-bottom:7px;margin-bottom:9px}
+  .pkind{font-family:var(--hand);font-size:11.5px;border:1.4px solid var(--ink);border-radius:99px;padding:0 8px;background:var(--my)}
+  .ptitle{font-family:var(--title);font-weight:400;font-size:19px;line-height:1.2}
+  .psrc{font-family:var(--hand);font-size:10.5px;color:var(--ink3);margin-left:auto}
+  .pbox .pbody{display:block}
+  .pbox .pv{display:block;font-family:var(--hand);font-size:18.5px;line-height:1.95;letter-spacing:.01em}
+  .pbox.book .pv{font-family:var(--body);font-size:16px;line-height:1.9}
+  .ptr{margin-top:8px;border-top:1px dashed rgba(27,27,27,.25);padding-top:6px;display:grid;gap:2px}
+  .ptr span{font-size:12px;color:var(--ink2)}
+  .rcheck{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-family:var(--hand);font-size:12px;color:var(--ink2)}
+  .rcheck span{display:inline-flex;align-items:center;gap:5px;border:1.3px dashed rgba(27,27,27,.35);border-radius:99px;padding:2px 9px;background:#fff}
+  .rcheck i{width:12px;height:12px;border:1.4px solid var(--ink);border-radius:3px;display:inline-block}
+  .visframe{display:flex;align-items:center;gap:10px;border:1.8px dashed var(--ink);border-radius:12px;padding:10px 12px;background:#fff}
+  .vis-ico{width:38px;height:38px;flex:0 0 auto}
+  .vis-txt{min-width:0}
+  .vis-txt b{font-family:var(--title);font-size:15px;display:block}
+  .vis-txt p{margin:2px 0 0;font-size:13px;color:var(--ink2);line-height:1.5}
+  .vis-badge{font-family:var(--hand);font-size:11px;border:1.3px solid var(--ink);border-radius:99px;padding:0 8px;margin-left:auto;white-space:nowrap}
+  @media (min-width:720px){ .readwrap{grid-template-columns:minmax(0,250px) minmax(0,1fr);align-items:start} }
+
   /* ---------- 인쇄 ---------- */
   #printArea{display:none}
   @media print{
@@ -602,6 +730,30 @@
     .pcheck3 span{display:inline-flex;align-items:center;gap:1.6mm}
     .pcheck3 i{width:3.6mm;height:3.6mm;border:1px solid #000;display:inline-block}
     .ptip{font-size:8.4pt;line-height:1.5;border:1px dashed #555;border-radius:1.2mm;padding:1.6mm 2.4mm;margin-top:3mm;background:#FAFAFA}
+
+    /* 지문·그림 인쇄 */
+    html.printing .psheet .fstep{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0;margin-top:3.4mm;break-inside:avoid}
+    html.printing .psheet .fhead{display:flex;align-items:center;gap:2mm;border-bottom:1px solid #000;padding-bottom:.7mm;margin-bottom:1.6mm}
+    html.printing .psheet .fhead .fno{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:7pt;border:1px solid #000;border-radius:1mm;padding:0 1.2mm;background:#fff}
+    html.printing .psheet .fhead b{font-family:'Do Hyeon','Jua',sans-serif;font-size:10.4pt;font-weight:400}
+    html.printing .psheet .fhead .ftime{font-size:7.2pt;margin-left:auto}
+    html.printing .readwrap{display:grid;grid-template-columns:76mm minmax(0,1fr);gap:4mm;align-items:start}
+    html.printing .readart{margin:0}
+    html.printing .art{width:100%;height:auto}
+    html.printing .pbox{border:1.2px solid #000;border-radius:2mm;padding:2mm 2.6mm 2.4mm;background:#fff}
+    html.printing .pbox.poem{background-image:none}
+    html.printing .pbox-top{border-bottom:.8px dashed #000;padding-bottom:1mm;margin-bottom:1.2mm;gap:1.6mm}
+    html.printing .pkind{font-size:7pt;border:.8px solid #000;border-radius:1mm;padding:0 1.2mm;background:#fff}
+    html.printing .ptitle{font-size:11.5pt;line-height:1.2}
+    html.printing .psrc{font-size:6.6pt}
+    html.printing .pbox .pv{font-size:11pt;line-height:1.9}
+    html.printing .pbox.book .pv{font-size:10.2pt;line-height:1.8}
+    html.printing .ptr{margin-top:1.4mm;padding-top:1mm}
+    html.printing .ptr span{font-size:8pt}
+    html.printing .rcheck{display:flex;gap:3mm;font-size:8pt;margin-top:1.6mm}
+    html.printing .rcheck span{border:0;padding:0;background:none;gap:1.2mm}
+    html.printing .rcheck i{width:3.2mm;height:3.2mm;border:.8px solid #000}
+    html.printing .fhint{display:none}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -671,95 +823,7 @@
     </div>
 
     <div class="tree-stage" id="treeStage">
-      <svg class="tree-art" viewBox="0 0 720 1180" aria-hidden="true">
-        <!-- 해 · 새 -->
-        <g opacity=".9">
-          <circle cx="606" cy="96" r="30" fill="#FDE68A" stroke="#1B1B1B" stroke-width="2.4"/>
-          <g stroke="#1B1B1B" stroke-width="2.2" stroke-linecap="round" opacity=".85">
-            <path d="M606 44v-9M606 148v9M554 96h-9M658 96h9M569 59l-6-6M643 133l6 6M643 59l6-6M569 133l-6 6"/>
-          </g>
-          <path d="M92 168c8-7 15-7 22-1 7-6 14-6 21 1" fill="none" stroke="#1B1B1B" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M150 204c6-5 11-5 16-1 5-4 10-4 15 1" fill="none" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-        </g>
-
-        <!-- 땅 -->
-        <path d="M26 1058c60-9 118-9 178-2s118 9 178 2 118-9 178-2 96 7 134 3" fill="none" stroke="#1B1B1B" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M60 1074c14-6 24-6 38 0M104 1074c10-4 18-4 28 0M560 1076c12-5 22-5 34 0M612 1076c9-4 17-4 26 0" fill="none" stroke="#6FA84B" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
-
-        <!-- 뿌리 -->
-        <g fill="none" stroke="#1B1B1B" stroke-width="2.6" stroke-linecap="round">
-          <path d="M348 1062c-12 30-42 48-76 62-22 9-36 18-46 32"/>
-          <path d="M372 1062c12 32 46 50 82 62 20 7 32 16 40 28"/>
-          <path d="M360 1066c0 30-5 52-9 76"/>
-          <path d="M330 1082c-16 16-30 24-46 30M392 1084c14 14 26 22 40 28"/>
-          <path d="M214 1156c-8 4-16 6-26 5M494 1152c10 3 18 5 28 4" stroke-width="2.2"/>
-        </g>
-
-        <!-- 줄기 -->
-        <path d="M326 1058c-8-160 12-360 6-566h60c-6 206 12 406 6 566z" fill="var(--wood2)" stroke="#1B1B1B" stroke-width="2.8" stroke-linejoin="round"/>
-        <g fill="none" stroke="#B79A78" stroke-width="1.8" stroke-linecap="round" opacity=".9">
-          <path d="M345 1040c-5-130 8-300 4-450"/>
-          <path d="M366 1052c4-150-6-330-2-520"/>
-          <path d="M381 1010c-3-120 6-250 3-330"/>
-          <path d="M338 986c6-8 16-8 20 0M376 900c5-7 13-7 17 0M340 800c6-8 15-8 19 0M378 700c5-7 13-7 16 0M342 610c6-7 14-7 18 0"/>
-        </g>
-
-        <!-- 가지 -->
-        <g fill="none" stroke="#1B1B1B" stroke-width="6.5" stroke-linecap="round">
-          <path d="M340 982c-24-3-52-8-84-14"/>
-          <path d="M382 906c24-4 52-9 84-15"/>
-          <path d="M340 830c-24-3-52-8-84-18"/>
-          <path d="M384 750c24-4 52-10 84-18"/>
-          <path d="M342 668c-24-4-50-9-82-19"/>
-          <path d="M386 586c24-5 52-11 84-21"/>
-        </g>
-        <g fill="none" stroke="#B79A78" stroke-width="2.4" stroke-linecap="round" opacity=".8">
-          <path d="M340 976c-24-3-52-8-84-14"/>
-          <path d="M382 900c24-4 52-9 84-15"/>
-          <path d="M340 824c-24-3-52-8-84-18"/>
-          <path d="M384 744c24-4 52-10 84-18"/>
-          <path d="M342 662c-24-4-50-9-82-19"/>
-          <path d="M386 580c24-5 52-11 84-21"/>
-        </g>
-
-        <!-- 윗가지 · 중등/고등 -->
-        <g fill="none" stroke="#1B1B1B" stroke-width="8" stroke-linecap="round">
-          <path d="M338 500c-30-38-62-84-84-116"/>
-          <path d="M390 500c30-38 62-86 84-116"/>
-        </g>
-        <g fill="none" stroke="#1B1B1B" stroke-width="5" stroke-linecap="round">
-          <path d="M300 424c-18-26-30-44-40-62M410 424c18-26 32-46 42-64"/>
-        </g>
-
-        <!-- 잎 -->
-        <g>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(232,952) rotate(-14) scale(1.15)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(214,936) rotate(-44) scale(.9)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(476,874) rotate(16) scale(1.1)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(496,892) rotate(46) scale(.85)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(228,798) rotate(-18) scale(1.1)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(486,718) rotate(18) scale(1.05)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(236,640) rotate(-20) scale(1.15)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(490,556) rotate(20) scale(1.1)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(246,392) rotate(-26) scale(1.25)"/>
-          <use href="#leaf" width="30" height="18" x="0" y="0" transform="translate(478,392) rotate(26) scale(1.25)"/>
-        </g>
-
-        <!-- 나무관(캐노피) -->
-        <g>
-          <path d="M360 372c-72-6-124-46-130-106-6-64 42-104 96-108 14-46 56-72 104-64 46 8 76 44 80 86 46 10 74 48 68 96-6 52-54 90-112 96-36 4-72-2-106 0z" fill="var(--leaf2)" stroke="#1B1B1B" stroke-width="2.8"/>
-          <g fill="none" stroke="#4F7F36" stroke-width="1.6" opacity=".55">
-            <path d="M290 250c10-14 24-18 38-14M420 210c10-12 26-14 38-8M330 320c12-8 26-10 38-4M470 276c8-10 18-12 28-8"/>
-          </g>
-        </g>
-
-        <!-- 열매(완료 수만큼 채워짐) -->
-        <g id="crownFruit" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="2">
-          <circle cx="300" cy="256" r="9"/><circle cx="340" cy="236" r="9"/><circle cx="384" cy="238" r="9"/><circle cx="424" cy="258" r="9"/>
-          <circle cx="286" cy="298" r="9"/><circle cx="326" cy="280" r="9"/><circle cx="368" cy="282" r="9"/><circle cx="408" cy="300" r="9"/>
-          <circle cx="346" cy="338" r="9"/><circle cx="388" cy="338" r="9"/><circle cx="306" cy="350" r="9"/><circle cx="428" cy="342" r="9"/>
-        </g>
-      </svg>
+      <svg class="tree-art" id="treeArt" viewBox="0 0 720 1180" aria-hidden="true"></svg>
 
       <div class="crown-note">
         <div class="cn-t">열매는 1페이지 완료!</div>
@@ -767,15 +831,15 @@
       </div>
 
       <!-- 학년 노드 -->
-      <button class="tnode mid" style="--x:23.33%;--y:34.75%" data-grade="m"><span class="tn-top"><span class="tn-name">중등</span><span class="tn-sub">줄기가 굵어지는</span></span><span class="tn-subj">국·수·영·사회·과학·진로</span><span class="fruit-row" data-fruits="m"></span></button>
-      <button class="tnode high" style="--x:76.67%;--y:34.75%" data-grade="h"><span class="tn-top"><span class="tn-name">고등</span><span class="tn-sub">열매를 고르는</span></span><span class="tn-subj">국·수·영·탐구·진로·IB</span><span class="fruit-row" data-fruits="h"></span></button>
+      <button class="tnode mid" style="--x:21%;--y:35.4%" data-grade="m"><span class="tn-top"><span class="tn-name">중등</span><span class="tn-sub">줄기가 굵어지는</span></span><span class="tn-subj">국·수·영·사회·과학·진로</span><span class="fruit-row" data-fruits="m"></span></button>
+      <button class="tnode high" style="--x:79%;--y:35.4%" data-grade="h"><span class="tn-top"><span class="tn-name">고등</span><span class="tn-sub">열매를 고르는</span></span><span class="tn-subj">국·수·영·탐구·진로·IB</span><span class="fruit-row" data-fruits="h"></span></button>
 
-      <button class="tnode" style="--x:23.33%;--y:54.92%" data-grade="g5"><span class="tn-top"><span class="tn-name">초5</span><span class="tn-sub">스스로 계획</span></span><span class="tn-subj">국·수·영·탐구·경제창업</span><span class="fruit-row" data-fruits="g5"></span></button>
-      <button class="tnode" style="--x:76.67%;--y:47.97%" data-grade="g6"><span class="tn-top"><span class="tn-name">초6</span><span class="tn-sub">중등 예열</span></span><span class="tn-subj">국·수·영·탐구·경제창업</span><span class="fruit-row" data-fruits="g6"></span></button>
-      <button class="tnode" style="--x:23.33%;--y:68.64%" data-grade="g3"><span class="tn-top"><span class="tn-name">초3</span><span class="tn-sub">공부가 시작</span></span><span class="tn-subj">국·수·영·사회·과학·경제</span><span class="fruit-row" data-fruits="g3"></span></button>
-      <button class="tnode" style="--x:76.67%;--y:61.86%" data-grade="g4"><span class="tn-top"><span class="tn-name">초4</span><span class="tn-sub">생각이 깊어짐</span></span><span class="tn-subj">국·수·영·사회·과학·경제</span><span class="fruit-row" data-fruits="g4"></span></button>
-      <button class="tnode" style="--x:23.33%;--y:81.86%" data-grade="g1"><span class="tn-top"><span class="tn-name">초1</span><span class="tn-sub">한글·수 씨앗</span></span><span class="tn-subj">국·수·영·통합·경제·IB</span><span class="fruit-row" data-fruits="g1"></span></button>
-      <button class="tnode" style="--x:76.67%;--y:75.42%" data-grade="g2"><span class="tn-top"><span class="tn-name">초2</span><span class="tn-sub">읽고 세는 힘</span></span><span class="tn-subj">국·수·영·탐구·경제</span><span class="fruit-row" data-fruits="g2"></span></button>
+      <button class="tnode" style="--x:21%;--y:54.8%" data-grade="g5"><span class="tn-top"><span class="tn-name">초5</span><span class="tn-sub">스스로 계획</span></span><span class="tn-subj">국·수·영·탐구·경제창업</span><span class="fruit-row" data-fruits="g5"></span></button>
+      <button class="tnode" style="--x:79%;--y:47.9%" data-grade="g6"><span class="tn-top"><span class="tn-name">초6</span><span class="tn-sub">중등 예열</span></span><span class="tn-subj">국·수·영·탐구·경제창업</span><span class="fruit-row" data-fruits="g6"></span></button>
+      <button class="tnode" style="--x:21%;--y:68.6%" data-grade="g3"><span class="tn-top"><span class="tn-name">초3</span><span class="tn-sub">공부가 시작</span></span><span class="tn-subj">국·수·영·사회·과학·경제</span><span class="fruit-row" data-fruits="g3"></span></button>
+      <button class="tnode" style="--x:79%;--y:61.8%" data-grade="g4"><span class="tn-top"><span class="tn-name">초4</span><span class="tn-sub">생각이 깊어짐</span></span><span class="tn-subj">국·수·영·사회·과학·경제</span><span class="fruit-row" data-fruits="g4"></span></button>
+      <button class="tnode" style="--x:21%;--y:81.8%" data-grade="g1"><span class="tn-top"><span class="tn-name">초1</span><span class="tn-sub">한글·수 씨앗</span></span><span class="tn-subj">국·수·영·통합·경제·IB</span><span class="fruit-row" data-fruits="g1"></span></button>
+      <button class="tnode" style="--x:79%;--y:75.4%" data-grade="g2"><span class="tn-top"><span class="tn-name">초2</span><span class="tn-sub">읽고 세는 힘</span></span><span class="tn-subj">국·수·영·탐구·경제</span><span class="fruit-row" data-fruits="g2"></span></button>
 
       <button class="tnode baby" style="--x:50%;--y:93.9%" data-grade="b"><span class="tn-top"><span class="tn-name">유아</span><span class="tn-sub">씨앗·뿌리 · 놀이가 곧 배움</span></span><span class="fruit-row" data-fruits="b"></span></button>
     </div>
@@ -2598,6 +2662,1315 @@ PRACTICE = Object.assign(PRACTICE, {
  p1:{g:"보기 · 전공: 컴퓨터공학 / 진로: 데이터 분석 / 준비: 자격증·포트폴리오",q:"내 설계를 채우세요. 전공 (  ) 진로 (  ) 준비 (  )"},
  p2:{q:"10년 뒤 내 모습을 한 문장으로 쓰고, 올해 할 일 하나를 정하세요."}}
 });
+/* ============ 초1 58단원 · 지문(동시·이야기·그림) 데이터 ============ */
+/* 모두 자체 창작(저작권 걱정 없이 인쇄해 쓸 수 있는 글)입니다.
+   kind: 동시 | 이야기 | 그림일기 | 대화 | 그림 학습 | 영어 이야기
+   art : data13.js 의 그림 키.  args: 그림에 넘기는 값
+   lines: 지문 줄/문단.  tr: 영어 지문의 우리말 도움말
+   q1,q2: 지문 속 내용을 근거로 푸는 연필 문제 */
+var PASSAGES = {
+
+/* ---------- 초1 국어 16 ---------- */
+"g1-kor-01":{kind:"동시", title:"한글 놀이", art:"jamo",
+ lines:["동그라미 하나 그리면 ㅇ","네모 상자 하나 그리면 ㅁ","ㄱ자로 꺾으면 ㄴ","모두 모여 글자가 돼요","손끝으로 그리며 읽어요"],
+ q1:{g:"지문 1연",q:"'동그라미 하나 그리면' 나오는 자음을 쓰세요. (   )"},
+ q2:{g:"지문 3연",q:"'ㄱ자로 꺾으면' 나오는 자음으로 시작하는 낱말을 하나 쓰세요. (   )"}},
+
+"g1-kor-02":{kind:"동시", title:"글자를 만들어요", art:"syll",
+ lines:["고 위에 ㅁ이 오면 곰","하 아래에 ㄴ이 오면 한","무 옆에 ㄹ이 오면 물","자음 하나로 소리가 달라져요","소리 내어 또박또박"],
+ q1:{g:"지문 1연",q:"'고'에 'ㅁ'이 오면 어떤 글자가 되나요? (   )"},
+ q2:{g:"지문 3연",q:"'무'에 'ㄹ'이 오면 무엇이 되나요? 그 낱말로 짧은 문장을 쓰세요."}},
+
+"g1-kor-03":{kind:"이야기", title:"산에서 만난 친구", art:"forest",
+ lines:["강아지가 산에 갔어요.","산에서 곰을 만났어요.","강아지는 곰에게 인사를 했어요.","\"안녕, 곰아. 나는 강아지야.\"","곰이 웃으며 손을 흔들었어요."],
+ q1:{g:"지문",q:"강아지는 산에서 누구를 만났나요? (   )"},
+ q2:{g:"지문 속 낱말",q:"이야기에 나오는 낱말 중 받침이 있는 낱말을 두 개 쓰세요."}},
+
+"g1-kor-04":{kind:"이야기", title:"우리 집 앞 공원", art:"town",
+ lines:["우리 집 앞에는 작은 공원이 있어요.","아침마다 할머니가 산책을 하세요.","옆집 아저씨는 강아지와 나와요.","학교 가는 길에 모두 \"안녕\" 하고 인사해요."],
+ q1:{g:"지문",q:"'나'의 이웃은 누구인가요? 지문에서 두 명 찾아 쓰세요."},
+ q2:{g:"지문",q:"학교에 가는 길에 만난 사람에게 한 인사를 그대로 쓰세요."}},
+
+"g1-kor-05":{kind:"이야기", title:"처음 만난 날", art:"friends",
+ lines:["지우는 오늘 전학을 갔어요.","교실 문 앞에서 발이 멈췄어요.","\"안녕, 나는 지우야.\"","한 친구가 손을 내밀었어요.","지우도 웃으며 손을 잡았어요.","\"만나서 반가워!\""],
+ q1:{g:"지문",q:"지우가 처음 한 인사를 그대로 쓰세요."},
+ q2:{g:"지문",q:"친구가 손을 내밀었을 때 지우의 마음은 어땠을까요? 한 줄로 쓰세요."}},
+
+"g1-kor-06":{kind:"동시", title:"쉼표와 마침표", art:"punct",
+ lines:["쉼표는 잠깐, 숨을 쉬고","마침표는 뚝, 멈춰요","물음표는 목소리 올려","'너도 왔니?' 하고 물어요","느낌표는 깜짝 놀라서","'와, 예쁘다!' 하고 외쳐요"],
+ q1:{g:"지문 4연",q:"'너도 왔니?'에 쓰인 부호의 이름을 쓰세요. (   )"},
+ q2:{g:"지문 6연",q:"느낌표가 쓰인 문장을 지문에서 찾아 그대로 쓰세요."}},
+
+"g1-kor-07":{kind:"이야기", title:"비 오는 날", art:"rainy",
+ lines:["비가 오는 날이었어요.","나는 우산을 쓰고 학교에 갔어요.","길에 물웅덩이가 많아 발밑을 조심했어요.","교실에 도착하니 친구들이 반가웠어요."],
+ q1:{g:"지문",q:"비를 피하려고 쓴 물건은 무엇인가요? (   )"},
+ q2:{g:"지문",q:"길에 물이 고여 있는 곳을 지문에서는 무엇이라고 했나요? (   )"}},
+
+"g1-kor-08":{kind:"이야기", title:"가게에서 배운 낱말", art:"shopstreet",
+ lines:["나는 문구점에 갔어요.","\"연필 하나 주세요.\" 하고 말했어요.","주인 이모가 웃으며 연필을 주셨어요.","\"고맙습니다.\" 하고 인사했어요.","가게에는 낱말이 가득했어요."],
+ q1:{g:"지문",q:"'나'가 가게에서 산 물건은 무엇인가요? (   )"},
+ q2:{g:"지문",q:"빈칸에 알맞은 낱말을 지문에서 찾아 쓰세요. ① 연필을 (  ) 해요. ② 가게 (  )에게 인사해요."}},
+
+"g1-kor-09":{kind:"동시", title:"내 마음 날씨", art:"moodweather",
+ lines:["내 마음은 날씨 같아요","기쁠 땐 맑은 하늘","속상할 땐 비가 와요","무서울 땐 안개가 자욱","엄마가 안아 주면","다시 햇살이 쨍쨍"],
+ q1:{g:"지문 3연",q:"속상할 때 마음 날씨는 무엇인가요? (   )"},
+ q2:{g:"지문 5~6연",q:"'엄마가 안아 주면' 마음이 어떻게 되나요? 지문의 낱말을 써서 답하세요."}},
+
+"g1-kor-10":{kind:"동시", title:"닮은 낱말", art:"pairs",
+ lines:["달과 탈은 닮았어요","ㄷ이 서면 달, ㅌ이 서면 탈","불과 풀도 닮았어요","ㅂ이 서면 불, ㅍ이 서면 풀","입 모양을 크게 하고","하나씩 또박또박 읽어요"],
+ q1:{g:"지문 2연",q:"'ㅌ이 서면' 되는 낱말을 쓰세요. (   )"},
+ q2:{g:"지문",q:"지문에서 소리가 비슷한 낱말 두 쌍을 찾아 쓰세요."}},
+
+"g1-kor-11":{kind:"그림일기", title:"7월 3일 그림일기", art:"diary",
+ lines:["7월 3일 수요일 맑음","오늘 나는 친구와 줄넘기를 했다.","처음에는 하나도 못 넘었다.","친구가 '하나, 둘!' 하고 세어 주었다.","나는 열 번을 넘었다. 정말 기뻤다."],
+ q1:{g:"지문 첫 줄",q:"그림일기의 날짜와 날씨를 그대로 쓰세요."},
+ q2:{g:"그림일기 쓰기",q:"오늘 내가 한 일을 그림일기처럼 한 문장으로 쓰세요. (오늘 나는 ~)"}},
+
+"g1-kor-12":{kind:"이야기", title:"할머니의 목도리", art:"knitting",
+ lines:["할머니는 겨울마다 목도리를 떠 주셨어요.","올해는 손이 아프셔서 아주 천천히 떴어요.","한 코, 한 코, 밤늦게까지.","나는 목도리를 하고 할머니 손을 잡았어요.","할머니 손은 따뜻했어요."],
+ q1:{g:"지문",q:"가장 인상 깊은 장면을 한 문장으로 쓰세요."},
+ q2:{g:"지문",q:"그 장면에서 든 내 느낌을 한 줄로 쓰세요."}},
+
+"g1-kor-13":{kind:"대화", title:"개미는 왜 줄을 설까", art:"ants",
+ lines:["지호: 개미가 줄을 서서 걸어요.","누나: 왜 그럴까?","지호: 앞 개미를 따라가는 거 아니에요?","누나: 그럼 맨 앞 개미는 누구를 따라가?","지호: 음... 그건 생각해 본 적이 없어요."],
+ q1:{g:"지문",q:"누나가 지호에게 다시 물은 말을 그대로 쓰세요."},
+ q2:{g:"내 생각",q:"개미가 줄을 서서 걷는 까닭을 내 생각으로 한 줄 써 보세요."}},
+
+"g1-kor-14":{kind:"이야기", title:"아침 풍경", art:"sunwin",
+ lines:["아침에 해가 떴다.","새가 나무에서 노래한다.","나는 가방을 메고 학교에 간다.","오늘은 무엇을 배울까?"],
+ q1:{g:"지문 3줄",q:"'나는 가방을 메고 학교에 간다.'에서 '나는'을 '동생은'으로 바꾸어 쓰세요."},
+ q2:{g:"지문",q:"지문에 있는 문장 하나를 골라 그대로 옮겨 쓰세요."}},
+
+"g1-kor-15":{kind:"이야기", title:"봄이 온 공원", art:"springpark",
+ lines:["봄이 되면 우리 동네 공원이 달라져요.","나무에 새잎이 돋고, 꽃이 피어요.","아이들은 가벼운 옷을 입고 나와요.","공원에는 웃음소리가 가득해요."],
+ q1:{g:"지문",q:"이 글에서 가장 중요한 내용을 고르세요. ① 겨울은 춥다 ② 봄이 되면 공원이 달라진다 ③ 공원에는 벤치가 있다 (   )"},
+ q2:{g:"지문",q:"이 글에 어울리는 제목을 하나 지어 쓰세요."}},
+
+"g1-kor-16":{kind:"동시", title:"빗방울 소리", art:"rainwindow",
+ lines:["빗방울이 창문을 톡톡","유리 위에 길을 그리고","처마 끝에서 또각또각","나는 귀를 기울여요","비가 오는 날은","노래가 되어요"],
+ q1:{g:"지문",q:"빗방울 소리를 나타내는 말 두 개를 지문에서 찾아 쓰세요."},
+ q2:{g:"내 말로",q:"빗소리를 다른 말로 표현한다면 어떻게 들릴까요? 한 줄로 쓰세요."}},
+
+/* ---------- 초1 수학 12 ---------- */
+"g1-mat-01":{kind:"그림 학습", title:"9까지의 수", art:"count", args:{n:6},
+ lines:["사과를 하나씩 짚으며 세어 보세요.","마지막에 센 수가 '모두 몇 개'예요."],
+ q1:{g:"그림",q:"그림의 사과는 모두 몇 개인가요? (   )"},
+ q2:{g:"그림",q:"사과가 9개가 되려면 몇 개를 더 그려야 하나요? (   )"}},
+
+"g1-mat-02":{kind:"그림 학습", title:"여러 가지 모양", art:"shapes3d",
+ lines:["상자는 쌓기만 해요.","공과 둥근기둥은 굴러가요.","그림을 보고 모양의 이름을 말해 보세요."],
+ q1:{g:"그림",q:"그림에서 굴러가는 모양 두 가지를 쓰세요."},
+ q2:{g:"그림",q:"상자처럼 쌓기만 하는 모양의 이름을 쓰세요. (   )"}},
+
+"g1-mat-03":{kind:"그림 학습", title:"모으기와 가르기", art:"split", args:{n:7,a:3,b:4},
+ lines:["7은 3과 4로 갈라져요.","3과 4를 모으면 다시 7이 돼요."],
+ q1:{g:"그림",q:"7을 2와 (  )로 가를 수 있어요. 빈칸에 알맞은 수를 쓰세요."},
+ q2:{g:"그림",q:"5를 1과 (  )로 가르고, 다시 모아 5가 되는지 확인해 보세요."}},
+
+"g1-mat-04":{kind:"그림 학습", title:"식으로 나타내기", art:"add", args:{a:3,b:2},
+ lines:["새가 3마리, 또 2마리 날아왔어요.","모두 몇 마리인지 덧셈식으로 써 보세요."],
+ q1:{g:"그림",q:"그림을 보고 덧셈식으로 쓰세요. (  ) + (  ) = (  )"},
+ q2:{g:"지문",q:"'4 + 3 = 7'을 말로 읽어 보세요. '4와 3을 (  ) 7'"},
+ q2note:""},
+
+"g1-mat-05":{kind:"그림 학습", title:"비교하기", art:"compare",
+ lines:["긴 것과 짧은 것, 무거운 것과 가벼운 것,","많은 것과 적은 것을 말로 비교해요."],
+ q1:{g:"그림",q:"두 연필 중 더 긴 것은 ①, 짧은 것은 ②예요. 더 긴 것은 어느 것인가요? (   )"},
+ q2:{g:"그림",q:"그림에서 무거운 가방과 가벼운 가방을 찾아 쓰세요."}},
+
+"g1-mat-06":{kind:"그림 학습", title:"50까지의 수", art:"bundles", args:{t:3,o:7},
+ lines:["10개씩 묶으면 '십', 낱개는 '일'이에요.","묶음과 낱개를 세어 수를 말해요."],
+ q1:{g:"그림",q:"묶음이 3개, 낱개가 7개이면 모두 몇 개인가요? (   )"},
+ q2:{g:"그림",q:"42를 10개씩 묶음과 낱개로 나타낼 때, 묶음은 몇 개인가요? (   )"}},
+
+"g1-mat-07":{kind:"그림 학습", title:"100까지의 수", art:"bundles", args:{t:5,o:8},
+ lines:["10개씩 묶음이 몇 개인지 먼저 세요.","그다음 낱개를 세면 수가 보여요."],
+ q1:{g:"그림",q:"10개씩 묶음이 5개, 낱개가 8개이면 몇인가요? (   )"},
+ q2:{g:"그림",q:"90보다 6 큰 수를 쓰세요. (   )"}},
+
+"g1-mat-08":{kind:"그림 학습", title:"두 자리 수의 덧셈과 뺄셈", art:"twodigit", args:{a:23,b:14},
+ lines:["23은 십이 2개, 낱개가 3개예요.","십끼리, 낱개끼리 모아요."],
+ q1:{g:"그림",q:"23 + 14를 계산하세요. (   )"},
+ q2:{g:"계산",q:"56 - 24를 계산하고, 어떻게 계산했는지 한 줄로 쓰세요. (   )"}},
+
+"g1-mat-09":{kind:"그림 학습", title:"여러 가지 모양 (평면)", art:"shapes2d",
+ lines:["세모, 네모, 동그라미를 찾아보세요.","같은 모양끼리 모아 세어 보세요."],
+ q1:{g:"그림",q:"그림에서 세모를 모두 몇 개 찾을 수 있나요? (   )"},
+ q2:{g:"그림",q:"네모 2개를 붙이면 어떤 모양이 될까요? 그려 보세요."}},
+
+"g1-mat-10":{kind:"그림 학습", title:"10이 되는 더하기", art:"tenmake", args:{a:8,b:4},
+ lines:["8에 2를 더하면 10이에요.","10이 되고 남은 2를 더하면 12."],
+ q1:{g:"그림",q:"8 + 4를 계산할 때, 먼저 8에 (  )을 더해 10을 만들어요."},
+ q2:{g:"계산",q:"13 - 5를 계산하세요. (   )"}},
+
+"g1-mat-11":{kind:"그림 학습", title:"시계 보기와 규칙 찾기", art:"clockpattern", args:{h:3,m:30},
+ lines:["짧은바늘은 '시', 긴바늘은 '분'을 가리켜요.","규칙을 찾아 다음 모양을 그려 보세요."],
+ q1:{g:"그림",q:"그림의 시계는 몇 시 몇 분인가요? (   )"},
+ q2:{g:"그림",q:"규칙을 찾아 빈칸에 알맞은 모양을 그리세요. ○△○△○ (  )"}},
+
+"g1-mat-12":{kind:"그림 학습", title:"받아올림이 있는 덧셈", art:"tenmake", args:{a:7,b:5},
+ lines:["7에 3을 더하면 10이에요.","10이 되고 남은 2를 더하면 12."],
+ q1:{g:"그림",q:"7 + 5를 계산하세요. (   )"},
+ q2:{g:"계산",q:"15 - 7을 10에서 빼서 계산해 보세요. (   )"}},
+
+/* ---------- 초1 영어 8 ---------- */
+"g1-eng-01":{kind:"영어 카드", title:"Alphabet Friends", art:"abc",
+ lines:["A, B, C. Let's sing together.","Big A and small a are the same letter."],
+ tr:["에이, 비, 씨. 함께 노래해요.","큰 A와 작은 a는 같은 글자예요."],
+ q1:{g:"그림",q:"그림 블록에 있는 알파벳을 순서대로 쓰세요. (   ) (   ) (   )"},
+ q2:{g:"쓰기",q:"대문자 B의 소문자를 쓰세요. (   )"}},
+
+"g1-eng-02":{kind:"영어 카드", title:"Hello!", art:"hello",
+ lines:["\"Hello!\"","\"Hi!\"","\"Goodbye!\"","\"See you!\""],
+ tr:["안녕!","안녕! (가볍게)","안녕히 가세요!","또 만나!"],
+ q1:{g:"그림",q:"그림 속 말풍선의 인사말을 그대로 쓰세요."},
+ q2:{g:"쓰기",q:"친구를 만났을 때 하는 말을 영어로 하나 쓰세요. (   )"}},
+
+"g1-eng-03":{kind:"영어 카드", title:"Short a, Short e", art:"phonicAE",
+ lines:["cat  /  bed","A cat is on the bed.","a, a, cat   e, e, bed"],
+ tr:["고양이 / 침대","고양이가 침대 위에 있어요.","애, 애, 캣   에, 에, 베드"],
+ q1:{g:"그림",q:"낱말 cat에서 첫소리 글자를 쓰세요. (   )"},
+ q2:{g:"그림",q:"'e' 소리가 나는 낱말을 고르세요. ( cat / bed ) (   )"}},
+
+"g1-eng-04":{kind:"영어 카드", title:"Colors", art:"colors",
+ lines:["red   blue   yellow","\"What color is it?\"","\"It is red.\""],
+ tr:["빨강   파랑   노랑","\"무슨 색이야?\"","\"빨강이야.\""],
+ q1:{g:"그림",q:"그림에서 '빨강'을 영어로 쓰세요. (   )"},
+ q2:{g:"쓰기",q:"내가 좋아하는 색을 영어로 쓰고, 그 색 물건을 하나 그려 보세요."}},
+
+"g1-eng-05":{kind:"영어 카드", title:"Short i, o, u", art:"phonicIOU",
+ lines:["pig   dog   cup","The pig is in the cup? No!","pig, dog, cup"],
+ tr:["돼지   강아지   컵","돼지가 컵 안에 있다고? 아니지!","피그, 도그, 컵"],
+ q1:{g:"그림",q:"'i' 소리가 나는 낱말을 고르세요. ( pig / dog / cup ) (   )"},
+ q2:{g:"그림",q:"낱말 dog의 첫소리 글자를 쓰세요. (   )"}},
+
+"g1-eng-06":{kind:"영어 카드", title:"Numbers 1~10", art:"numbers110",
+ lines:["one, two, three, four, five,","six, seven, eight, nine, ten.","Let's count together!"],
+ tr:["하나, 둘, 셋, 넷, 다섯,","여섯, 일곱, 여덟, 아홉, 열.","함께 세어 봐요!"],
+ q1:{g:"그림",q:"그림을 보고 숫자를 영어로 쓰세요. 3 (   )  7 (   )"},
+ q2:{g:"쓰기",q:"one부터 ten까지 세어 보고, 10을 영어로 쓰세요. (   )"}},
+
+"g1-eng-07":{kind:"영어 카드", title:"Family and Animals", art:"familyanimals",
+ lines:["mom   dad   cat   dog","\"This is my mom.\"","\"This is my dog.\""],
+ tr:["엄마   아빠   고양이   강아지","\"이분은 우리 엄마예요.\"","\"이건 우리 강아지예요.\""],
+ q1:{g:"그림",q:"그림에서 '고양이'를 영어로 쓰세요. (   )"},
+ q2:{g:"그림",q:"그림에서 '엄마'를 영어로 쓰세요. (   )"}},
+
+"g1-eng-08":{kind:"영어 이야기", title:"The Red Ball", art:"picturebook",
+ lines:["I see a red ball.","The ball is in the box.","A cat comes.","\"Hello, ball!\"","The cat plays with the ball."],
+ tr:["나는 빨간 공을 봐요.","공은 상자 안에 있어요.","고양이가 와요.","\"안녕, 공아!\"","고양이는 공을 가지고 놀아요."],
+ q1:{g:"지문",q:"이야기에서 공의 색은 무엇인가요? (   )"},
+ q2:{g:"지문",q:"이야기에 나오는 동물을 영어로 쓰세요. (   )"}},
+
+/* ---------- 초1 통합교과 8 ---------- */
+"g1-int-01":{kind:"이야기", title:"학교에 처음 간 날", art:"school",
+ lines:["오늘은 학교에 처음 간 날이에요.","교실 문에는 우리 반 이름이 붙어 있었어요.","선생님이 웃으며 이름을 불러 주셨어요.","\"하늘이, 어서 와.\"","나는 자리에 앉아 책가방을 정리했어요."],
+ q1:{g:"지문",q:"선생님이 '나'에게 한 말을 그대로 쓰세요."},
+ q2:{g:"내 생각",q:"학교에서 지켜야 할 약속을 하나 쓰고, 왜 필요한지 적어 보세요."}},
+
+"g1-int-02":{kind:"이야기", title:"우리 동네 사람들", art:"people",
+ lines:["우리 동네에는 여러 사람이 살아요.","아침마다 우유를 주시는 아저씨,","가게에서 반갑게 인사하시는 이모,","버스에서 자리를 양보하시는 할아버지.","모두 내 이웃이에요."],
+ q1:{g:"지문",q:"지문에 나오는 이웃을 두 명 찾아 쓰세요."},
+ q2:{g:"내 생각",q:"내가 도움을 받은 사람에게 하고 싶은 말을 한 줄 쓰세요."}},
+
+"g1-int-03":{kind:"이야기", title:"태극기 이야기", art:"flag",
+ lines:["태극기는 우리나라를 나타내는 깃발이에요.","가운데 동그라미는 빨강과 파랑이 만나는 모양이에요.","네 모서리의 검은 막대는 하늘·땅·물·불을 나타내요.","우리는 태극기를 보며 우리나라를 생각해요."],
+ q1:{g:"지문",q:"태극기 가운데 동그라미의 색 두 가지를 쓰세요."},
+ q2:{g:"생활",q:"태극기를 다는 날을 하나 알고 있나요? 써 보세요. (   )"}},
+
+"g1-int-04":{kind:"이야기", title:"탐험 가방 싸기", art:"map",
+ lines:["탐험을 떠나기 전, 가방을 챙겨요.","물병, 돋보기, 모자, 작은 공책.","준비물을 하나씩 세어 보아요.","'하나, 둘, 셋, 넷!'","이제 무엇을 살펴볼까요?"],
+ q1:{g:"지문",q:"탐험 가방에 넣은 준비물을 세 가지 쓰세요."},
+ q2:{g:"내 생각",q:"내가 탐험한다면 궁금한 것을 질문 하나로 쓰세요."}},
+
+"g1-int-05":{kind:"이야기", title:"나의 하루", art:"daynight",
+ lines:["아침이 되면 해가 떠요.","나는 일어나 이를 닦고 밥을 먹어요.","낮에는 학교에서 공부하고 뛰어놀아요.","저녁이 되면 해가 지고 별이 떠요.","나는 책을 읽고 잠자리에 들어요."],
+ q1:{g:"지문",q:"저녁에 하는 일을 지문에서 찾아 두 가지 쓰세요."},
+ q2:{g:"내 생각",q:"아침·낮·저녁 중 내가 가장 좋아하는 때와 그 까닭을 한 줄 쓰세요."}},
+
+"g1-int-06":{kind:"동시", title:"상상 놀이", art:"imagine",
+ lines:["종이 위에 동그라미 하나","그 위에 네모 하나","꼬리 하나 붙이면 고양이","날개를 붙이면 새","무엇이든 되어 볼 수 있어요","상상은 내 마음의 문이에요"],
+ q1:{g:"지문 3연",q:"'꼬리 하나 붙이면' 무엇이 되나요? (   )"},
+ q2:{g:"지문 4연",q:"'날개를 붙이면' 무엇이 되나요? (   )"}},
+
+"g1-int-07":{kind:"이야기", title:"새끼손가락 약속", art:"promise",
+ lines:["지우와 나는 새끼손가락을 걸었어요.","\"내일 아침 8시에 공원에서 만나.\"","\"약속 안 지키면 손가락 도장!\"","다음 날 나는 일찍 나갔어요.","지우가 벤치에 앉아 손을 흔들었어요."],
+ q1:{g:"지문",q:"두 사람이 한 약속을 지문에서 찾아 그대로 쓰세요."},
+ q2:{g:"내 생각",q:"내가 지키기 어려웠던 약속과 그 까닭을 한 줄 쓰세요."}},
+
+"g1-int-08":{kind:"이야기", title:"별을 거는 아이", art:"stars",
+ lines:["옛날 옛적에 작은 마을이 있었어요.","마을 사람들은 밤이 너무 길어 걷기 어려웠어요.","한 아이가 하늘에 별을 하나 걸었어요.","다음 날 또 하나, 그다음 날 또 하나.","밤하늘이 반짝반짝 밝아졌어요."],
+ q1:{g:"지문",q:"아이가 하늘에 무엇을 걸었나요? (   )"},
+ q2:{g:"내 생각",q:"이 이야기의 장면을 그림으로 그린다면 무엇을 그릴지 한 줄로 쓰세요."}},
+
+/* ---------- 초1 어린이 경제 6 ---------- */
+"g1-eco-01":{kind:"이야기", title:"동전 세는 날", art:"coins",
+ lines:["나는 주머니에 동전을 넣고 가게에 갔어요.","500원짜리 하나, 100원짜리 세 개.","모두 800원이에요.","빵 하나가 500원이라 500원을 냈어요.","받은 거스름돈은 300원이에요."],
+ q1:{g:"지문",q:"지문에서 낸 돈과 받은 거스름돈을 쓰세요."},
+ q2:{g:"계산",q:"500원으로 300원짜리 과자를 사면 거스름돈은 얼마인가요? (   )"}},
+
+"g1-eco-02":{kind:"이야기", title:"용돈 봉투 세 개", art:"envelopes",
+ lines:["용돈 3,000원을 받았어요.","나는 봉투 세 개에 나누어 넣어요.","쓰기 봉투 1,500원, 저축 봉투 1,000원,","나눔 봉투 500원.","한 달 뒤 저축 봉투가 무거워졌어요."],
+ q1:{g:"지문",q:"저축 봉투에 넣은 금액을 쓰세요. (   )"},
+ q2:{g:"내 계획",q:"내 용돈 3,000원을 세 봉투에 어떻게 나눌지 금액을 적어 보세요."}},
+
+"g1-eco-03":{kind:"이야기", title:"필요한 것과 갖고 싶은 것", art:"stationery",
+ lines:["나는 문구점에 갔어요.","필통은 이미 있지만 새 필통이 갖고 싶었어요.","내일 미술 시간에 필요한 색연필은 없었어요.","나는 색연필을 샀어요.","새 필통은 다음에 사기로 했어요."],
+ q1:{g:"지문",q:"'꼭 필요한 것'으로 산 물건은 무엇인가요? (   )"},
+ q2:{g:"내 생각",q:"내가 '갖고 싶은 것'과 '필요한 것'을 하나씩 쓰세요."}},
+
+"g1-eco-04":{kind:"이야기", title:"은행에 맡긴 1,000원", art:"piggy",
+ lines:["나는 은행에 1,000원을 맡겼어요.","1년 뒤 1,000원이 1,050원이 되었어요.","늘어난 50원을 이자라고 해요.","은행은 내 돈을 안전하게 보관하고 이자를 줘요."],
+ q1:{g:"지문",q:"지문에서 이자 금액을 찾아 쓰세요. (   )"},
+ q2:{g:"계산",q:"2,000원을 1년 맡기면 얼마가 될까요? 지문처럼 이자가 붙는다고 생각하고 계산해 보세요. (   )"}},
+
+"g1-eco-05":{kind:"이야기", title:"우리 동네 가게", art:"shopstreet",
+ lines:["우리 동네에는 여러 가게가 있어요.","빵집에서는 빵 냄새가 나요.","문구점에는 연필과 공책이 쌓여 있어요.","약국에는 하얀 약사 아저씨가 계세요.","가게마다 파는 물건이 달라요."],
+ q1:{g:"지문",q:"지문에 나오는 가게 세 곳을 쓰세요."},
+ q2:{g:"내 생각",q:"우리 동네 가게 하나를 골라 무엇을 파는지 쓰세요."}},
+
+"g1-eco-06":{kind:"이야기", title:"따뜻한 외투", art:"sharing",
+ lines:["나는 작년에 입던 외투를 정리했어요.","아직 따뜻한 외투가 두 벌 있었어요.","엄마와 함께 나눔 상자에 넣었어요.","며칠 뒤, 어린 동생이 그 외투를 입고 웃고 있었어요."],
+ q1:{g:"지문",q:"나눔 상자에 넣은 물건은 무엇인가요? (   )"},
+ q2:{g:"내 생각",q:"내가 나눌 수 있는 물건 하나와 그 까닭을 쓰세요."}},
+
+/* ---------- 초1 어린이 창업 4 ---------- */
+"g1-start-01":{kind:"이야기", title:"우리 반 불편한 것", art:"classroom",
+ lines:["우리 반 교실을 살펴보았어요.","의자 하나가 흔들려요.","칠판 지우개가 자주 사라져요.","창가 자리는 겨울에 너무 추워요.","나는 불편한 것을 공책에 적었어요."],
+ q1:{g:"지문",q:"지문에서 찾은 불편한 것 세 가지를 쓰세요."},
+ q2:{g:"내 생각",q:"우리 집에서 불편한 것 하나를 찾아 쓰세요."}},
+
+"g1-start-02":{kind:"이야기", title:"아이디어 회의", art:"ideas",
+ lines:["모둠이 둘러앉았어요.","\"지우개가 사라지지 않게 하려면?\"","민지: 끈을 달아요.","준호: 지우개 집을 만들어요.","나는 바구니에 이름표를 붙이자고 했어요.","아이디어가 열 개나 모였어요."],
+ q1:{g:"지문",q:"지문에서 나온 아이디어를 하나 골라 쓰세요."},
+ q2:{g:"내 생각",q:"불편한 것 하나를 정하고, 해결 아이디어를 3개 써 보세요."}},
+
+"g1-start-03":{kind:"이야기", title:"종이 가게 만들기", art:"papershop",
+ lines:["나는 종이로 가게를 만들었어요.","큰 종이를 접어 간판을 세우고,","작은 종이로 사과와 빵을 만들었어요.","색종이로 가격표도 붙였어요.","\"사과 100원, 빵 200원.\""],
+ q1:{g:"지문",q:"지문에서 사과와 빵의 값을 쓰세요."},
+ q2:{g:"내 생각",q:"내가 종이로 만들 물건 두 가지를 정하고 값을 정해 보세요."}},
+
+"g1-start-04":{kind:"이야기", title:"첫 손님", art:"pricetag",
+ lines:["오늘은 첫 손님이 오는 날이에요.","엄마가 손님이 되어 주셨어요.","\"빵 하나 주세요.\"","\"200원입니다. 감사합니다.\"","나는 거스름돈 300원을 세어 드렸어요."],
+ q1:{g:"지문",q:"손님이 낸 돈은 얼마인가요? 빵 값과 거스름돈으로 생각해 보세요. (   )"},
+ q2:{g:"내 생각",q:"가격표를 붙일 물건과 값을 정해 쓰세요."}},
+
+/* ---------- 초1 IB 탐구 4 ---------- */
+"g1-ib-01":{kind:"이야기", title:"내 질문 노트", art:"question",
+ lines:["나는 개미를 보고 질문을 만들었어요.","\"개미는 왜 줄을 서서 걸을까?\"","\"개미는 무엇을 먹을까?\"","\"비가 오면 어디로 갈까?\"","질문이 많을수록 궁금한 것이 커져요."],
+ q1:{g:"지문",q:"지문에서 '왜'로 시작하는 질문을 그대로 쓰세요."},
+ q2:{g:"내 질문",q:"내가 궁금한 것 하나를 '왜' 또는 '어떻게' 질문으로 만들어 쓰세요."}},
+
+"g1-ib-02":{kind:"이야기", title:"화분 관찰 일지", art:"notebook",
+ lines:["나는 창가 화분을 관찰했어요.","잎은 다섯 장, 새잎은 아직 작아요.","흙은 촉촉하고, 줄기는 조금 기울었어요.","나는 그림을 그리고 한 줄로 적었어요.","\"오늘 새잎이 하나 더 나왔다.\""],
+ q1:{g:"지문",q:"지문에서 관찰한 잎의 수를 쓰세요. (   )"},
+ q2:{g:"내 기록",q:"내 주변에서 관찰할 것을 하나 정하고, 본 것을 한 줄로 적어 보세요."}},
+
+"g1-ib-03":{kind:"이야기", title:"종이 탑 프로젝트", art:"blocks",
+ lines:["우리 모둠은 종이 탑을 만들었어요.","민지는 종이를 접고, 나는 테이프를 붙였어요.","준호는 높이를 재었어요.","탑이 넘어졌지만, 우리는 다시 세웠어요.","역할을 나누니 빨리 만들 수 있었어요."],
+ q1:{g:"지문",q:"지문에서 각자 맡은 일을 찾아 쓰세요."},
+ q2:{g:"내 생각",q:"모둠에서 내가 잘할 수 있는 역할 하나와 그 까닭을 쓰세요."}},
+
+"g1-ib-04":{kind:"이야기", title:"발표한 날", art:"podium",
+ lines:["나는 모둠 작품을 발표했어요.","처음에는 목소리가 작았어요.","친구들이 고개를 끄덕여 주었어요.","나는 조금 더 크게 말했어요.","발표가 끝나고 내가 잘한 점을 하나 찾았어요.","\"끝까지 말했어요.\""],
+ q1:{g:"지문",q:"발표가 끝나고 찾은 잘한 점을 그대로 쓰세요."},
+ q2:{g:"내 생각",q:"오늘 내가 잘한 일 하나와 다음에 해 보고 싶은 일을 쓰세요."}}
+};
+/* ============ 손그림풍 인라인 SVG 삽화 라이브러리 ============
+   모든 그림은 자체 제작(저작권 없음). 인쇄해도 선이 살아 있도록
+   채움은 파스텔, 테두리는 잉크색 손그림 선으로만 그립니다. */
+var ART = {};
+
+function _svg(inner,label){
+  return '<svg class="art" viewBox="0 0 340 210" role="img" aria-label="'+label+'">'+
+    '<rect class="paper" x="1.5" y="1.5" width="337" height="207" rx="16"/>'+inner+'</svg>';
+}
+function _sun(x,y,r){
+  var s='<circle class="f-sun" cx="'+x+'" cy="'+y+'" r="'+r+'"/><g class="thin">';
+  for(var i=0;i<8;i++){var a=i*Math.PI/4, x1=x+Math.cos(a)*(r+5), y1=y+Math.sin(a)*(r+5), x2=x+Math.cos(a)*(r+13), y2=y+Math.sin(a)*(r+13);
+    s+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';}
+  s+='</g>';
+  s+='<circle cx="'+(x-4)+'" cy="'+(y-2)+'" r="1.8" fill="#3A3227"/><circle cx="'+(x+4)+'" cy="'+(y-2)+'" r="1.8" fill="#3A3227"/><path class="thin" d="M'+(x-4)+' '+(y+5)+'q4 4 8 0"/>';
+  return s;
+}
+function _cloud(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')"><path class="f-white" d="M-26 8c-8 0-14-6-14-13 0-8 7-14 15-13 3-9 11-14 20-12 6 1 10 6 12 11 9-2 17 3 17 11 0 9-8 16-17 16z"/></g>';
+}
+function _grass(x,y){
+  return '<g class="thin"><path d="M'+x+' '+y+'c1-6 2-9 4-11M'+(x+3)+' '+y+'c0-5 1-8 3-10M'+(x-3)+' '+y+'c-1-5-2-8-4-10"/></g>';
+}
+function _hill(y,cls){
+  return '<path class="'+(cls||'f-leaf')+'" d="M0 '+(y+30)+'c30-14 58-20 90-16 34 4 58 14 92 12 36-2 60-14 92-12 26 2 46 8 66 16v'+(210-y-30+30)+'H0z"/>';
+}
+function _apple(x,y,r){
+  return '<circle class="f-coral" cx="'+x+'" cy="'+y+'" r="'+r+'"/><path class="thin" d="M'+x+' '+(y-r)+'v-'+(r*0.6)+'"/><path class="f-leaf" d="M'+x+' '+(y-r*1.4)+'c4-5 9-5 12-2-3 5-8 6-12 2z"/>';
+}
+function _tree(x,y,s,cls){
+  s=s||1;
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'+
+    '<path class="f-wood" d="M-5 0c-3-22-2-38 0-52h10c2 14 3 30 0 52z"/>'+
+    '<path class="'+(cls||'f-leaf2')+'" d="M0-42c-18-2-30-14-28-30 2-15 16-24 30-21 3-12 15-19 28-16 12 3 19 13 19 24 11 2 18 12 16 23-2 13-15 22-30 21-9-1-18 0-25 0z"/>'+
+    '<g class="thin"><path d="M-16-74c5-6 11-8 17-6M8-88c5-5 11-6 17-3"/></g></g>';
+}
+function _kid(x,y,h,o){
+  o=o||{};var hr=h*0.17, hy=y-h*0.84, w=hr*1.5;
+  var hair=o.hair||'f-wood', cloth=o.cloth||'f-coral';
+  var s='<g>';
+  s+='<path class="'+cloth+'" d="M'+(x-w*0.75)+' '+(hy+hr*0.9)+'c'+(w*0.2)+'-'+(hr*0.6)+' '+(w*1.3)+'-'+(hr*0.6)+' '+(w*1.5)+' 0l'+(w*0.35)+' '+(h*0.36)+'h-'+(w*2.2)+'z"/>';
+  s+='<path d="M'+(x-hr*0.45)+' '+(y-h*0.2)+'v'+(h*0.2)+'M'+(x+hr*0.45)+' '+(y-h*0.2)+'v'+(h*0.2)+'"/>';
+  s+='<path class="'+cloth+'" d="M'+(x-w*0.7)+' '+(hy+hr*1.2)+'l-'+(w*0.55)+' '+(h*0.28)+'"/>';
+  s+='<path class="'+cloth+'" d="M'+(x+w*0.7)+' '+(hy+hr*1.2)+'l'+(w*0.55)+' '+(h*0.28)+'"/>';
+  s+='<circle class="f-cream" cx="'+x+'" cy="'+hy+'" r="'+hr+'"/>';
+  s+='<path class="'+hair+'" d="M'+(x-hr)+' '+(hy-1)+'c0-'+(hr*1.15)+' '+(hr*2)+'-'+(hr*1.15)+' '+(hr*2)+' 0c-'+(hr*0.4)+'-'+(hr*0.5)+'-'+(hr*1.6)+'-'+(hr*0.5)+'-'+(hr*2)+' 0z"/>';
+  s+='<circle cx="'+(x-hr*0.34)+'" cy="'+(hy+1)+'" r="1.5" fill="#3A3227"/><circle cx="'+(x+hr*0.34)+'" cy="'+(hy+1)+'" r="1.5" fill="#3A3227"/>';
+  s+='<path class="thin" d="M'+(x-3)+' '+(hy+hr*0.45)+'q3 2.5 6 0"/>';
+  s+='</g>';return s;
+}
+function _label(x,y,t,size){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" style="font-size:'+(size||12)+'px">'+t+'</text>';
+}
+function _box(x,y,w,h,cls){
+  return '<rect class="'+(cls||'')+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8"/>';
+}
+
+/* ---------- 국어 ---------- */
+ART.jamo=function(){
+  var s='';
+  s+='<g class="thin"><path d="M28 96c30-4 58-4 86 0"/></g>';
+  s+='<circle class="f-sun" cx="86" cy="58" r="26"/>';            /* ㅇ */
+  s+=_label(86,142,'ㅇ (이응)',13);
+  s+=_box(146,32,56,52,'f-leaf');s+=_label(174,142,'ㅁ (미음)',13); /* ㅁ */
+  s+='<path d="M234 84V34h44"/>';                                  /* ㄴ */
+  s+=_label(256,142,'ㄴ (니은)',13);
+  s+='<path class="thin" d="M60 168c40 10 70 10 108 0 30-8 60-8 96 0"/>';
+  s+='<path d="M300 60c-12 6-16 20-8 30" class="thin"/><path d="M292 90l-8 4 2-9" class="thin"/>';
+  s+=_label(288,110,'모두 모여',11);s+=_label(288,126,'글자!',13);
+  return _svg(s,'동그라미·네모·ㄱ자 모양의 자음 ㅇ ㅁ ㄴ');
+};
+ART.syll=function(){
+  var s='';
+  s+=_box(18,44,64,54,'f-white');s+=_label(50,80,'고',30);
+  s+=_label(96,80,'+',22);
+  s+=_box(118,30,30,26,'f-leaf');s+=_label(133,50,'ㅁ',16);
+  s+=_label(164,80,'=',20);
+  s+=_box(184,34,66,66,'f-white');s+=_label(217,82,'곰',34);
+  s+='<circle class="f-wood" cx="276" cy="118" r="24"/>';
+  s+='<circle cx="262" cy="102" r="9"/><circle cx="290" cy="102" r="9"/>';
+  s+='<circle cx="268" cy="114" r="2" fill="#3A3227"/><circle cx="284" cy="114" r="2" fill="#3A3227"/>';
+  s+='<path class="thin" d="M270 124q6 5 12 0"/><circle class="f-cream" cx="276" cy="124" r="6"/>';
+  s+=_label(276,166,'곰',13);
+  s+='<path class="thin" d="M40 150c60 8 120 8 180 0"/>';
+  s+=_label(120,176,'자음 하나로 소리가 달라져요',12);
+  return _svg(s,'고에 ㅁ을 더하면 곰, 글자를 만드는 그림');
+};
+ART.forest=function(){
+  var s=_hill(150,'f-leaf')+_sun(290,44,20)+_cloud(70,42,.7);
+  s+=_tree(70,168,1.15)+_tree(140,170,.8);
+  s+=_kid(196,170,52,{cloth:'f-coral'});
+  s+='<g>'+'<circle class="f-wood" cx="254" cy="136" r="24"/><circle cx="240" cy="118" r="9"/><circle cx="268" cy="118" r="9"/><circle cx="246" cy="132" r="2" fill="#3A3227"/><circle cx="262" cy="132" r="2" fill="#3A3227"/><path class="thin" d="M248 144q6 5 12 0"/></g>';
+  s+='<path class="thin" d="M196 148c-8-6-8-12 0-16 8 4 8 10 0 16z" />';
+  s+=_grass(30,182)+_grass(300,182)+_grass(170,186);
+  return _svg(s,'숲에서 강아지와 곰이 만나 인사하는 그림');
+};
+ART.town=function(){
+  var s='<path class="f-sky" d="M0 150h340v60H0z"/>'+_sun(48,40,17)+_cloud(250,36,.7);
+  s+='<path class="f-wood" d="M40 150v-58l46-26 46 26v58z"/>';
+  s+='<path class="f-coral" d="M30 96l56-34 56 34z"/>';
+  s+='<rect class="f-white" x="66" y="112" width="22" height="20" rx="3"/><rect class="f-white" x="100" y="112" width="20" height="38" rx="3"/>';
+  s+='<path class="thin" d="M110 150v-30h12v30"/>';
+  s+=_tree(258,152,.95);
+  s+='<path class="f-wood" d="M196 140h44v8h-44z"/><path d="M200 148v22M236 148v22" class="thin"/>';
+  s+=_kid(190,152,38,{cloth:'f-blue'});
+  s+='<path class="thin" d="M300 146c0-10 8-18 18-18s18 8 18 18"/>';
+  s+=_grass(20,166)+_grass(320,168);
+  return _svg(s,'집과 나무, 벤치와 강아지가 있는 동네 풍경');
+};
+ART.friends=function(){
+  var s='<path class="f-cream" d="M60 190v-96h120v96z"/>';
+  s+='<rect class="white" x="86" y="106" width="68" height="84" rx="4"/>';
+  s+='<circle class="f-wood" cx="200" cy="128" r="4"/>';
+  s+=_kid(150,190,86,{cloth:'f-blue',hair:'f-ink'});
+  s+=_kid(196,190,82,{cloth:'f-coral'});
+  s+='<path d="M164 168c8-6 18-6 26-2" class="thin"/>';
+  s+='<path class="f-pink" d="M232 90c-8-6-8-16 0-20 8 4 8 14 0 20z" transform="translate(6,4)"/>';
+  s+=_label(230,120,'반가워!',12);
+  s+='<path class="thin" d="M228 106c-14 8-20 16-24 26"/>';
+  return _svg(s,'교실 문 앞에서 두 아이가 손을 잡고 인사하는 그림');
+};
+ART.punct=function(){
+  var s='';
+  function card(x,t,mk,cls){
+    return '<rect class="'+cls+'" x="'+x+'" y="52" width="62" height="72" rx="10" transform="rotate('+(x%2?3:-3)+' '+x+' 88)"/>'+
+      '<text x="'+(x+31)+'" y="104" text-anchor="middle" style="font-size:38px">'+mk+'</text>'+
+      '<text x="'+(x+31)+'" y="140" text-anchor="middle" style="font-size:12px">'+t+'</text>';
+  }
+  s+=card(28,'쉼표',',','f-cream');
+  s+=card(104,'마침표','.','f-leaf');
+  s+=card(180,'물음표','?','f-blue');
+  s+=card(256,'느낌표','!','f-pink');
+  s+='<path class="thin" d="M46 162q60 14 120 0t120 0"/>';
+  s+=_label(170,184,'잠깐 · 뚝 · 올려 · 깜짝',12);
+  return _svg(s,'쉼표, 마침표, 물음표, 느낌표 카드 그림');
+};
+ART.rainy=function(){
+  var s='<path class="f-sky" d="M0 150h340v60H0z"/>';
+  s+=_cloud(90,44,.85)+_cloud(240,36,.6);
+  s+='<g class="thin" stroke="#5B87A8">';
+  for(var i=0;i<11;i++){var x=20+i*29,y=64+((i*37)%40);s+='<path d="M'+x+' '+y+'l-3 12"/>';}
+  s+='</g>';
+  s+='<path class="f-coral" d="M170 78c26 0 48 18 52 40h-104c4-22 26-40 52-40z"/>';
+  s+='<path d="M170 78v-8c0-4 4-6 8-6" class="thin"/>';
+  s+='<path class="thin" d="M118 118c-2 8 0 14 4 18M222 118c2 8 0 14-4 18"/>';
+  s+=_kid(170,176,74,{cloth:'f-blue'});
+  s+='<path class="f-blue" d="M60 170c8-6 20-6 30 0 6 4 6 10-2 10H62c-8 0-8-6-2-10z"/>';
+  s+='<path class="f-blue" d="M64 182c6-4 14-4 20 0" class="thin"/>';
+  s+=_grass(28,168)+_grass(310,166);
+  return _svg(s,'비 오는 날 우산 쓴 아이와 물웅덩이');
+};
+ART.moodweather=function(){
+  var s='';
+  function panel(x,y,cls){return '<rect class="'+cls+'" x="'+x+'" y="'+y+'" width="88" height="96" rx="12"/>';}
+  s+=panel(16,44,'f-cream')+panel(126,44,'f-blue')+panel(236,44,'f-white');
+  s+=_sun(60,86,17);
+  s+='<path class="f-white" d="M30 104c-6 0-10-5-10-10 0-7 6-12 13-11 3-6 9-9 15-7 5 1 8 4 9 8 6-1 12 3 12 9 0 6-6 11-12 11z"/>';
+  s+='<g class="thin" stroke="#5B87A8"><path d="M36 122l-2 8M52 122l-2 8M68 122l-2 8"/></g>';
+  s+='<g class="thin"><path d="M146 84c8-4 16-4 24 0M146 100c8-4 16-4 24 0M146 116c8-4 16-4 24 0"/></g>';
+  s+='<circle cx="268" cy="86" r="2.2" fill="#3A3227"/><circle cx="292" cy="86" r="2.2" fill="#3A3227"/><path d="M272 96q8 6 16 0"/>';
+  s+=_label(60,158,'기뻐요',12)+_label(170,158,'속상해요',12)+_label(280,158,'무서워요',12);
+  s+='<path class="f-pink" d="M166 184c-8-8-20-4-20 4 0 8 12 12 20 18 8-6 20-10 20-18 0-8-12-12-20-4z" transform="translate(4,-8) scale(.8)"/>';
+  s+=_label(220,178,'엄마가 안아 주면 햇살!',11);
+  return _svg(s,'마음 날씨 세 칸: 맑음, 비, 안개');
+};
+ART.pairs=function(){
+  var s='';
+  function tile(x,t,mk){
+    return '<rect class="f-white" x="'+x+'" y="50" width="70" height="80" rx="10"/>'+mk+_label(x+35,158,t,15);
+  }
+  var moon='<path class="f-sun" d="M'+28+62+' 78a18 18 0 1 0 0 28 22 22 0 0 1 0-28z" transform="translate(-28,0)"/>';
+  s+=tile(18,'달',moon);
+  s+=tile(96,'탈','<path class="f-wood" d="M131 72c14 0 22 10 22 22 0 14-10 22-22 22s-22-8-22-22c0-12 8-22 22-22z"/><circle cx="122" cy="92" r="3" fill="#3A3227"/><circle cx="140" cy="92" r="3" fill="#3A3227"/><path d="M124 104q7 5 14 0"/>');
+  s+=tile(174,'불','<path class="f-coral" d="M209 70c10 12 14 20 14 28 0 10-8 16-16 16s-16-6-16-16c0-8 6-18 18-28z"/><path class="f-sun" d="M209 96c4 5 6 9 6 12 0 5-3 8-7 8s-7-3-7-8c0-3 3-7 8-12z"/>');
+  s+=tile(252,'풀','<g class="thin"><path d="M276 116c0-14 4-24 10-30M286 116c2-12 6-20 12-24M268 116c-2-12-6-18-10-22"/></g><path d="M258 116h44" class="thin"/>');
+  s+=_label(170,186,'ㄷ/ㅌ, ㅂ/ㅍ 하나로 소리가 달라져요',11);
+  return _svg(s,'달·탈·불·풀 네 낱말 그림 카드');
+};
+ART.diary=function(){
+  var s='';
+  s+='<rect class="f-white" x="40" y="34" width="118" height="140" rx="8" transform="rotate(-3 99 104)"/>';
+  s+='<path class="thin" d="M56 62h88M56 80h88M56 98h88M56 116h70M56 134h82M56 152h54"/>';
+  s+=_label(99,52,'7월 3일 · 맑음',12);
+  s+=_kid(232,168,66,{cloth:'f-leaf'});
+  s+='<path class="f-coral" d="M258 92c22 16 34 34 36 54" stroke-dasharray="0"/><path d="M258 92c22 16 34 34 36 54" stroke-dasharray="6 6" class="thin"/>';
+  s+='<path class="thin" d="M252 88c-4 2-6 6-4 10"/>';
+  s+='<circle class="f-wood" cx="296" cy="152" r="5"/><circle class="f-wood" cx="296" cy="152" r="2" fill="#fff"/>';
+  s+='<path class="thin" d="M186 44h30v30h-30z"/><path class="thin" d="M186 44l15 18 15-18"/><path class="thin" d="M201 44v18"/>';
+  return _svg(s,'그림일기장과 줄넘기하는 아이');
+};
+ART.knitting=function(){
+  var s='';
+  s+='<circle class="f-wood" cx="96" cy="66" r="24"/>';
+  s+='<path class="thin" d="M72 62c2-16 12-24 24-24s22 8 24 24"/>';
+  s+='<circle cx="88" cy="68" r="1.8" fill="#3A3227"/><circle cx="104" cy="68" r="1.8" fill="#3A3227"/>';
+  s+='<path class="thin" d="M88 76q8 4 16 0"/>';
+  s+='<circle class="f-white" cx="84" cy="66" r="7"/><circle class="f-white" cx="108" cy="66" r="7"/><path class="thin" d="M91 66h4M101 66h4"/>';
+  s+='<path class="f-coral" d="M62 178c0-46 12-72 34-72s34 26 34 72z"/>';
+  s+='<path d="M92 120l-16 30M104 120l14 28" class="thin"/>';
+  s+='<path class="f-leaf" d="M74 96c-6 10-10 22-10 34h28c0-12-4-24-10-34z"/>';
+  s+='<path class="f-white" d="M98 130c14 0 24 8 34 14-10 4-20 4-30 2" transform="translate(0,8)"/>';
+  s+='<path class="thin" d="M124 148l10 4M124 154l10 4"/>';
+  s+='<circle class="f-pink" cx="150" cy="176" r="12"/><path class="thin" d="M150 164c-2 8-2 16 0 24M138 176c8-2 16-2 24 0"/>';
+  s+=_kid(250,182,60,{cloth:'f-leaf'});
+  s+='<path class="f-coral" d="M232 138c10-4 26-4 36 0 4 2 4 8 0 10-10 4-26 4-36 0-4-2-4-8 0-10z"/>';
+  s+=_label(250,204,'목도리',11);
+  return _svg(s,'목도리를 뜨는 할머니와 그 목도리를 한 아이');
+};
+ART.ants=function(){
+  var s='<path class="f-wood" d="M0 168h340v42H0z"/>';
+  s+='<g class="thin"><path d="M20 168c50-12 120-12 180 0 40 8 90 8 120 0"/></g>';
+  for(var i=0;i<5;i++){
+    var x=40+i*48, y=158-(i%2)*4;
+    s+='<g><circle cx="'+x+'" cy="'+y+'" r="5"/><circle cx="'+(x+9)+'" cy="'+y+'" r="4"/><circle cx="'+(x+16)+'" cy="'+y+'" r="5"/>'+
+      '<path class="thin" d="M'+x+' '+y+'l-3-8M'+(x+3)+' '+y+'l1-9M'+(x+9)+' '+y+'l-2-8M'+(x+12)+' '+y+'l2-8M'+(x+16)+' '+y+'l3-8M'+(x+18)+' '+y+'l4-7"/>'+
+      '<path class="thin" d="M'+(x-2)+' '+(y+6)+'l-2 7M'+(x+4)+' '+(y+7)+'l-1 8M'+(x+9)+' '+(y+6)+'l0 8M'+(x+14)+' '+(y+5)+'l2 8"/></g>';
+  }
+  s+='<circle class="f-coral" cx="286" cy="150" r="8"/><path class="thin" d="M282 146l8 8M290 146l-8 8"/>';
+  s+='<path class="thin" d="M244 96c8-10 18-14 28-12 10 2 16 10 14 20-2 12-14 18-26 14" /><path class="thin" d="M258 118l-6 10 11-3"/>';
+  s+='<text x="286" y="86" text-anchor="middle" style="font-size:40px">?</text>';
+  return _svg(s,'줄을 서서 걸어가는 개미들과 물음표');
+};
+ART.sunwin=function(){
+  var s=_sun(280,44,18);
+  s+='<rect class="f-cream" x="34" y="26" width="180" height="140" rx="6"/>';
+  s+='<rect class="f-sky" x="46" y="38" width="156" height="102" rx="4"/>';
+  s+=_sun(124,84,16);
+  s+='<path class="thin" d="M46 92c26-10 52-10 78 0M46 116c26-8 52-8 78 0"/>';
+  s+='<path d="M124 38v102M46 89h156" stroke-width="4"/>';
+  s+='<path class="f-coral" d="M34 26c22 4 30 30 26 58-16-6-26-28-26-58z" transform="rotate(180 60 60) translate(46,4)"/>';
+  s+='<path class="f-wood" d="M34 166h180v10H34z"/>';
+  s+='<path class="f-coral" d="M60 146h22l-4 18H64z"/>';
+  s+='<g class="thin"><path d="M71 146c-4-10 0-18 6-22M71 146c4-8 10-12 14-14"/></g>';
+  s+='<path class="f-white" d="M228 120c10-4 24-4 34 0 6 2 6 10 0 12-10 4-24 4-34 0-6-2-6-10 0-12z"/>';
+  s+='<path class="thin" d="M232 132v26M258 132v26"/>';
+  s+=_grass(120,186)+_grass(300,186);
+  return _svg(s,'햇살이 들어오는 창문과 화분');
+};
+ART.springpark=function(){
+  var s=_hill(140,'f-leaf')+_sun(56,44,18)+_cloud(250,40,.7);
+  s+=_tree(80,164,1.25,'f-leaf');
+  s+='<g class="f-pink"><circle cx="54" cy="90" r="6"/><circle cx="96" cy="76" r="5"/><circle cx="110" cy="98" r="5"/><circle cx="46" cy="112" r="5"/></g>';
+  s+='<path class="f-wood" d="M196 148h56v8h-56z"/><path d="M201 156v18M247 156v18" class="thin"/>';
+  s+=_kid(180,160,42,{cloth:'f-blue'});
+  s+=_grass(140,180)+_grass(300,178);
+  for(var i=0;i<3;i++){s+='<g transform="translate('+(266+i*22)+',172)"><circle class="f-pink" cx="0" cy="0" r="5"/><path class="thin" d="M0 5v10"/></g>';}
+  return _svg(s,'봄날 꽃이 핀 공원과 벤치');
+};
+ART.rainwindow=function(){
+  var s='<rect class="f-cream" x="26" y="20" width="188" height="160" rx="8"/>';
+  s+='<rect class="f-sky" x="38" y="32" width="164" height="136" rx="4"/>';
+  s+='<path d="M120 32v136M38 100h164" stroke-width="5"/>';
+  s+='<g stroke="#5B87A8" class="thin"><path d="M60 60c0 6-5 8-5 12 0 4 3 6 5 6s5-2 5-6c0-4-5-6-5-12z"/><path d="M150 76c0 6-5 8-5 12 0 4 3 6 5 6s5-2 5-6c0-4-5-6-5-12z"/><path d="M92 118c0 6-5 8-5 12 0 4 3 6 5 6s5-2 5-6c0-4-5-6-5-12z"/></g>';
+  s+='<g class="thin"><path d="M180 128c-2 6-1 12 3 16M176 152c4-2 8-2 12 0"/></g>';
+  s+='<text x="266" y="80" text-anchor="middle" style="font-size:26px">♪</text>';
+  s+='<text x="286" y="112" text-anchor="middle" style="font-size:20px">♬</text>';
+  s+='<path class="thin" d="M244 60c-6 14-6 28 0 42"/>';
+  s+=_label(268,150,'톡톡',12)+_label(288,170,'또각',12);
+  return _svg(s,'빗방울이 맺힌 창문과 음표');
+};
+
+/* ---------- 통합 ---------- */
+ART.school=function(){
+  var s='<path class="f-sky" d="M0 156h340v54H0z"/>'+_cloud(60,38,.75)+_sun(300,40,16);
+  s+='<rect class="f-cream" x="46" y="66" width="230" height="96" rx="6"/>';
+  s+='<path class="f-coral" d="M36 70l125-34 125 34z"/>';
+  s+='<rect class="f-white" x="150" y="112" width="40" height="50" rx="4"/><path class="thin" d="M170 112v50"/>';
+  for(var i=0;i<3;i++){s+='<rect class="f-sky" x="'+(64+i*26)+'" y="86" width="18" height="16" rx="3"/><rect class="f-sky" x="'+(212+i*26)+'" y="86" width="18" height="16" rx="3"/>';}
+  s+='<circle class="f-white" cx="170" cy="58" r="13"/><path class="thin" d="M170 58v-7M170 58l3 3"/>';
+  s+='<path class="thin" d="M292 66v-26h22v26"/><path class="f-coral" d="M292 40h22v10h-22z"/>';
+  s+=_tree(28,158,.8,'f-leaf');
+  s+=_grass(100,164)+_grass(250,164);
+  return _svg(s,'학교 건물과 시계, 태극기');
+};
+ART.people=function(){
+  var s='<path class="f-cream" d="M0 160h340v50H0z"/>';
+  s+='<path class="f-coral" d="M210 96h110l-6 16h-98z"/><path class="thin" d="M214 96v64M316 96v64M244 96v-30h40v30"/>';
+  s+='<rect class="f-white" x="226" y="112" width="72" height="26" rx="4"/>';
+  s+='<path class="thin" d="M232 126h58"/>';
+  s+=_label(262,152,'가게',12);
+  s+=_kid(56,166,70,{cloth:'f-leaf'});
+  s+=_kid(120,166,64,{cloth:'f-blue'});
+  s+=_kid(176,166,78,{cloth:'f-white',hair:'f-white'});
+  s+='<path class="thin" d="M86 130c10 4 18 4 26 0"/>';
+  s+=_grass(300,172)+_grass(320,168);
+  return _svg(s,'동네 사람들과 가게');
+};
+ART.flag=function(){
+  var s='';
+  s+='<path class="f-wood" d="M84 26h8v158h-8z"/>';
+  s+='<ellipse class="f-leaf" cx="88" cy="188" rx="26" ry="7"/>';
+  s+='<rect class="f-white" x="96" y="30" width="150" height="104" rx="3"/>';
+  var cx=171, cy=82, r=26;
+  s+='<g transform="rotate(-90 '+cx+' '+cy+')">';
+  s+='<circle class="f-white" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+  s+='<path class="f-coral" d="M'+cx+' '+(cy-r)+'a'+r+' '+r+' 0 0 1 0 '+(r*2)+'a'+(r/2)+' '+(r/2)+' 0 0 0 0 -'+r+'a'+(r/2)+' '+(r/2)+' 0 0 1 0 -'+r+'z"/>';
+  s+='<path class="f-blue" d="M'+cx+' '+(cy+r)+'a'+r+' '+r+' 0 0 1 0 -'+(r*2)+'a'+(r/2)+' '+(r/2)+' 0 0 0 0 '+r+'a'+(r/2)+' '+(r/2)+' 0 0 1 0 '+r+'z"/>';
+  s+='<circle class="f-white" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#3A3227"/>';
+  s+='</g>';
+  function gw(x,y,rot,split){
+    var g='<g transform="translate('+x+','+y+') rotate('+rot+')">';
+    for(var i=0;i<3;i++){
+      var yy=-8+i*8;
+      if(split) g+='<path d="M-14 '+yy+'h10M4 '+yy+'h10"/>';
+      else g+='<path d="M-14 '+yy+'h28"/>';
+    }
+    return g+'</g>';
+  }
+  s+='<g stroke="#3A3227" fill="none" stroke-linecap="round">';
+  s+=gw(126,50,-30,false)+gw(216,50,30,true)+gw(126,116,30,true)+gw(216,116,-30,false);
+  s+='</g>';
+  return _svg(s,'태극기');
+};
+ART.map=function(){
+  var s='';
+  s+='<path class="f-cream" d="M26 62l74-22 74 22 74-22v112l-74 22-74-22-74 22z"/>';
+  s+='<path class="thin" d="M100 40v112M174 62v112M248 40v112"/>';
+  s+='<path d="M46 122c22-10 34-24 42-44 8 22 24 30 46 34" stroke-dasharray="6 6"/>';
+  s+='<path class="f-coral" d="M206 104l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/>';
+  s+='<circle class="f-sky" cx="270" cy="152" r="26"/>';
+  s+='<circle cx="270" cy="152" r="6" fill="#3A3227"/><path class="thin" d="M270 128l4 8h-8z"/>';
+  s+=_label(270,164,'N',12);
+  s+='<circle cx="88" cy="70" r="16"/><path class="thin" d="M100 82l14 14"/>';
+  s+=_label(150,190,'지도 · 돋보기 · 나침반',11);
+  return _svg(s,'펼친 지도와 돋보기, 나침반');
+};
+ART.daynight=function(){
+  var s=_hill(150,'f-leaf');
+  s+='<path class="f-sky" d="M0 150c40-40 90-52 170-40 70 10 120 8 170-2v62H0z" opacity=".5"/>';
+  s+=_sun(64,54,20);
+  s+='<path class="f-sun" d="M282 44a18 18 0 1 0 0 30 22 22 0 0 1 0-30z" transform="translate(0,0)"/>';
+  s+='<g class="thin"><path d="M240 34l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/><path d="M308 84l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g>';
+  s+='<path class="thin" stroke-dasharray="5 7" d="M96 60c60-26 130-26 178 6"/>';
+  s+='<rect class="f-wood" x="150" y="128" width="52" height="34" rx="3"/><path class="f-coral" d="M142 128l34-20 34 20z"/>';
+  s+='<rect class="f-sun" x="164" y="138" width="14" height="14" rx="2"/>';
+  s+=_label(64,104,'아침',12)+_label(292,96,'저녁',12);
+  s+='<path class="thin" d="M176 162h20"/>';
+  return _svg(s,'아침 해에서 저녁 별까지 하루의 흐름');
+};
+ART.imagine=function(){
+  var s='';
+  s+='<rect class="f-white" x="16" y="42" width="140" height="120" rx="10"/>';
+  s+='<rect class="f-white" x="184" y="42" width="140" height="120" rx="10"/>';
+  s+='<circle class="f-cream" cx="70" cy="86" r="20"/><rect class="f-cream" x="56" y="106" width="30" height="26" rx="4"/>';
+  s+='<path d="M86 120c16 4 22 18 18 34" stroke-dasharray="0"/>';
+  s+='<circle cx="64" cy="84" r="1.8" fill="#3A3227"/><circle cx="78" cy="84" r="1.8" fill="#3A3227"/><path class="thin" d="M66 92q6 4 12 0"/>';
+  s+='<path class="thin" d="M50 74l-8-10M90 74l8-10M50 70l8-8M90 70l-8-8"/>';
+  s+=_label(70,148,'고양이',12);
+  s+='<circle class="f-cream" cx="238" cy="88" r="20"/><rect class="f-cream" x="224" y="108" width="30" height="24" rx="4"/>';
+  s+='<path class="f-sky" d="M214 80c-16-14-8-30 8-28 8 1 12 8 10 16-10-6-18-2-18 12z"/>';
+  s+='<path class="f-sky" d="M262 80c16-14 8-30-8-28-8 1-12 8-10 16 10-6 18-2 18 12z"/>';
+  s+='<circle cx="232" cy="86" r="1.8" fill="#3A3227"/><circle cx="246" cy="86" r="1.8" fill="#3A3227"/><path class="thin" d="M236 94c4 6 8 5 8 0"/>';
+  s+=_label(238,148,'새',12);
+  s+='<path class="thin" d="M156 104h28M170 96l8 8-8 8"/>';
+  return _svg(s,'동그라미와 네모에 꼬리·날개를 붙여 고양이와 새를 상상한 그림');
+};
+ART.promise=function(){
+  var s='';
+  s+='<path class="f-wood" d="M196 148h64v8h-64z"/><path d="M202 156v20M254 156v20" class="thin"/>';
+  s+='<circle class="f-white" cx="262" cy="52" r="16"/><path class="thin" d="M262 52v-7M262 52l5 3"/>';
+  s+=_label(262,78,'8시',11);
+  s+=_kid(70,170,78,{cloth:'f-blue'});
+  s+=_kid(140,170,74,{cloth:'f-coral'});
+  s+='<path class="f-cream" d="M100 106c8-6 12-14 10-22M110 106c-6 2-12 0-16-4"/>';
+  s+='<path class="thin" d="M104 104c14 4 22 4 30 0"/>';
+  s+='<path class="f-coral" d="M112 100c6-6 14-4 16 2-4 6-12 6-16-2z"/>';
+  s+='<path class="thin" d="M188 96c-10 8-14 20-12 30"/>';
+  s+=_label(96,196,'새끼손가락 걸고 약속!',11);
+  return _svg(s,'새끼손가락을 걸고 약속하는 두 아이와 8시 시계, 벤치');
+};
+ART.stars=function(){
+  var s='<path class="f-sky" d="M0 0h340v210H0z" stroke="none"/>';
+  s+='<rect class="paper" x="1.5" y="1.5" width="337" height="207" rx="16"/>';
+  s+='<path class="f-leaf" d="M0 210v-44c60-26 120-22 180-6 60 16 110 14 160 2v48z"/>';
+  s+='<path class="f-sun" d="M272 40a18 18 0 1 0 0 30 22 22 0 0 1 0-30z"/>';
+  for(var i=0;i<9;i++){
+    var x=34+((i*53)%250), y=34+((i*29)%70);
+    s+='<path class="f-sun" d="M'+x+' '+(y-6)+'l2 4 5 1-3 4 1 5-5-3-4 3 1-5-3-4 5-1z"/>';
+  }
+  s+='<path class="thin" d="M150 62v-14"/><path class="f-coral" d="M150 48l5 4-5 4z"/>';
+  s+=_kid(120,192,64,{cloth:'f-coral'});
+  s+='<path class="thin" d="M104 150l-10-20M136 150l10-20"/>';
+  s+=_label(230,90,'반짝반짝',12);
+  return _svg(s,'별을 하늘에 거는 아이와 밤하늘');
+};
+
+/* ---------- 경제 ---------- */
+ART.coins=function(){
+  var s='';
+  s+='<path class="f-wood" d="M28 138c0-8 10-14 30-14h106c20 0 30 6 30 14v30c0 8-10 14-30 14H58c-20 0-30-6-30-14z"/>';
+  s+='<path class="f-wood" d="M28 138c0 8 10 14 30 14h106c20 0 30-6 30-14" fill="none"/>';
+  s+='<circle class="f-sun" cx="66" cy="82" r="26"/><text x="66" y="90" text-anchor="middle" style="font-size:15px">500</text>';
+  s+='<circle class="f-white" cx="122" cy="86" r="19"/><text x="122" y="92" text-anchor="middle" style="font-size:12px">100</text>';
+  s+='<circle class="f-white" cx="160" cy="86" r="19"/><text x="160" y="92" text-anchor="middle" style="font-size:12px">100</text>';
+  s+='<circle class="f-white" cx="196" cy="86" r="19"/><text x="196" y="92" text-anchor="middle" style="font-size:12px">100</text>';
+  s+='<path class="f-leaf" d="M240 78h44v40h-44z"/><path class="thin" d="M250 92h24M250 100h24M250 108h16"/>';
+  s+='<path class="thin" d="M156 124l6 10 12-16"/>';
+  s+=_label(170,176,'500 + 100 + 100 + 100 = 800원',12);
+  return _svg(s,'500원 동전 하나와 100원 동전 세 개');
+};
+ART.envelopes=function(){
+  var s='';
+  function env(x,t,cls){
+    return '<path class="'+cls+'" d="M'+x+' 76h82v58h-82z"/><path class="thin" d="M'+x+' 76l41 30 41-30"/>'+_label(x+41,152,t,13);
+  }
+  s+=env(22,'쓰기','f-cream')+env(128,'저축','f-leaf')+env(234,'나눔','f-pink');
+  s+='<text x="63" y="112" text-anchor="middle" style="font-size:13px">1,500원</text>';
+  s+='<text x="169" y="112" text-anchor="middle" style="font-size:13px">1,000원</text>';
+  s+='<text x="275" y="112" text-anchor="middle" style="font-size:13px">500원</text>';
+  s+='<circle class="f-sun" cx="46" cy="42" r="14"/><circle class="f-sun" cx="292" cy="44" r="10"/>';
+  s+=_label(170,182,'용돈 3,000원을 세 봉투로',11);
+  return _svg(s,'쓰기·저축·나눔 세 봉투에 나눈 용돈');
+};
+ART.stationery=function(){
+  var s='';
+  s+='<path class="f-leaf" d="M22 78h74v52H22z"/><path class="thin" d="M22 78c12 10 62 10 74 0"/>';
+  s+='<rect class="f-blue" x="36" y="88" width="8" height="34" rx="3"/><rect class="f-coral" x="52" y="88" width="8" height="34" rx="3"/><rect class="f-sun" x="68" y="88" width="8" height="34" rx="3"/>';
+  s+=_label(59,152,'색연필',12);
+  s+='<path class="f-blue" d="M22 40h74v20H22z"/><path class="f-white" d="M26 46h66v10H26z"/><path class="thin" d="M59 40v-2"/>';
+  s+='<path class="f-coral" d="M150 84h60v46h-60z"/><path class="thin" d="M150 84c8 8 52 8 60 0"/>';
+  s+=_label(180,152,'필통',12);
+  s+='<circle class="f-sun" cx="272" cy="72" r="14"/><text x="272" y="77" text-anchor="middle" style="font-size:10px">100</text>';
+  s+='<circle class="f-white" cx="272" cy="72" r="14"/>';
+  s+='<path class="thin" d="M258 100h28v20h-28z"/><path class="thin" d="M258 92h28"/>';
+  s+=_label(272,140,'가격표',11);
+  s+='<path class="thin" d="M120 120c10 4 18 4 26 0"/>';
+  return _svg(s,'색연필 묶음과 필통, 가격표');
+};
+ART.piggy=function(){
+  var s='';
+  s+='<path class="f-pink" d="M64 100c0-18 20-32 46-32s46 14 46 32v22c0 16-20 28-46 28s-46-12-46-28z"/>';
+  s+='<path class="f-pink" d="M148 104c10-4 18 0 18 8 0 8-8 12-18 10"/>';
+  s+='<circle cx="92" cy="106" r="2.4" fill="#3A3227"/><circle cx="118" cy="106" r="2.4" fill="#3A3227"/>';
+  s+='<ellipse class="f-pink" cx="74" cy="126" rx="10" ry="7"/><circle cx="71" cy="126" r="1.6" fill="#3A3227"/><circle cx="77" cy="126" r="1.6" fill="#3A3227"/>';
+  s+='<path d="M96 84c10-4 18-2 24 4" class="thin"/>';
+  s+='<circle class="f-sun" cx="216" cy="70" r="16"/><text x="216" y="75" text-anchor="middle" style="font-size:10px">+50</text>';
+  s+='<path class="thin" d="M196 96c-3 14-2 26 4 38"/><path class="thin" d="M188 128l12 10 6-14"/>';
+  s+='<rect class="f-white" x="240" y="104" width="72" height="52" rx="5"/><path class="thin" d="M240 118h72M252 132h48M252 142h34"/>';
+  s+=_label(276,168,'통장 1,050원',11);
+  return _svg(s,'저금통과 이자 50원, 통장');
+};
+ART.shopstreet=function(){
+  var s='<path class="f-cream" d="M0 158h340v52H0z"/>';
+  function shop(x,cls,t){
+    return '<path class="'+cls+'" d="M'+x+' 92h84v66h-84z"/>'+
+      '<path class="f-white" d="M'+(x-6)+' 92h96l-8 16h-80z"/>'+
+      _label(x+42,148,t,12);
+  }
+  s+=shop(14,'f-cream','빵집')+shop(118,'f-leaf','문구점')+shop(222,'f-blue','약국');
+  s+='<g class="thin"><path d="M28 116h56M132 116h56M236 116h56"/></g>';
+  s+='<circle class="f-sun" cx="56" cy="140" r="7"/><rect class="f-white" x="150" y="130" width="8" height="18"/><rect class="f-coral" x="162" y="130" width="8" height="18"/>';
+  s+='<path class="f-white" d="M258 132h22v18h-22z"/><path class="thin" d="M269 132v-4M264 144h10"/>';
+  s+='<path class="f-wood" d="M170 158v-8h20v8z"/>';
+  return _svg(s,'빵집·문구점·약국이 늘어선 동네 가게');
+};
+ART.sharing=function(){
+  var s='';
+  s+='<path class="f-wood" d="M40 106h100v66H40z"/><path class="thin" d="M40 106l50-24 50 24"/>';
+  s+='<path class="f-coral" d="M60 108c0-10 14-16 30-16s30 6 30 16v22c0 8-14 14-30 14s-30-6-30-14z"/>';
+  s+='<path class="thin" d="M66 108c8 6 40 6 48 0M90 92v40"/>';
+  s+=_kid(226,188,72,{cloth:'f-blue'});
+  s+='<path class="f-leaf" d="M206 130c12-6 30-6 40 0 6 3 6 10 0 13-12 6-30 6-40 0-6-3-6-10 0-13z"/>';
+  s+='<path class="thin" d="M148 92c14-6 24-2 30 8M148 100c10 0 18 4 22 10"/>';
+  s+='<path class="f-pink" d="M170 46c-7-6-17-3-17 4 0 6 10 10 17 15 7-5 17-9 17-15 0-7-10-10-17-4z"/>';
+  s+=_label(170,196,'따뜻한 외투를 나눔 상자에',11);
+  return _svg(s,'나눔 상자에 담긴 외투와 그것을 입은 동생');
+};
+
+/* ---------- 창업 ---------- */
+ART.classroom=function(){
+  var s='<path class="f-cream" d="M0 160h340v50H0z"/>';
+  s+='<rect class="f-white" x="26" y="34" width="120" height="58" rx="6"/>';
+  s+='<g class="thin"><path d="M40 50h80M40 64h60M40 78h70"/></g>';
+  s+='<path class="f-wood" d="M196 122h74v10h-74z"/><path d="M204 132v28M262 132v28" class="thin"/>';
+  s+='<path class="f-blue" d="M212 96h42v26h-42z"/>';
+  s+='<path class="thin" d="M206 96l-8 20M260 96l8 20"/>';
+  s+='<path class="thin" stroke-dasharray="4 4" d="M232 96l3 26"/>';
+  s+='<circle cx="238" cy="76" r="18"/><path class="thin" d="M250 88l16 16"/>';
+  s+=_label(118,124,'흔들리는 의자',11);
+  s+='<path class="thin" d="M300 74h20v26h-20z"/><path class="thin" d="M304 82h12M304 90h12"/>';
+  return _svg(s,'교실 의자와 돋보기, 관찰 공책');
+};
+ART.ideas=function(){
+  var s='';
+  s+='<circle class="f-sun" cx="110" cy="80" r="30"/>';
+  s+='<path class="thin" d="M96 108h28M98 118h24M102 128h16"/>';
+  s+='<g class="thin"><path d="M110 20v-8M68 40l-8-8M152 40l8-8M40 80h-8M180 80h8"/></g>';
+  s+='<path class="f-white" d="M222 52h58v44h-58z" transform="rotate(-4 251 74)"/>';
+  s+='<path class="f-leaf" d="M270 108h58v44h-58z" transform="rotate(3 299 130)"/>';
+  s+='<path class="thin" d="M232 66h38M232 78h28"/><path class="thin" d="M280 122h38M280 134h24"/>';
+  s+='<path class="thin" d="M212 66c-10-2-18-8-22-16"/>';
+  s+=_label(110,160,'아이디어 10개!',12);
+  return _svg(s,'전구와 아이디어가 적힌 포스트잇');
+};
+ART.papershop=function(){
+  var s='';
+  s+='<path class="f-cream" d="M60 92h180v92H60z"/>';
+  s+='<path class="f-coral" d="M50 92h200l-10-26H60z"/>';
+  s+=_label(130,134,'종이 가게',14);
+  s+='<path class="f-coral" d="M96 150c10-6 22-6 30 0 2 8-8 14-15 14s-17-6-15-14z"/><path class="thin" d="M111 150v-6"/>';
+  s+='<path class="f-sun" d="M164 148c10-4 22-4 30 2 2 8-10 14-16 14s-16-6-14-16z"/>';
+  s+='<path class="thin" d="M216 140h18v16h-18z"/><text x="225" y="153" text-anchor="middle" style="font-size:9px">100</text>';
+  s+='<path class="thin" d="M84 186h140"/>';
+  return _svg(s,'종이로 만든 간판과 종이 사과·빵, 가격표');
+};
+ART.pricetag=function(){
+  var s='';
+  s+='<path class="f-white" d="M40 70h70v48H40z"/><path class="f-leaf" d="M132 70h70v48h-70z"/>';
+  s+='<text x="75" y="100" text-anchor="middle" style="font-size:16px">100원</text>';
+  s+='<text x="167" y="100" text-anchor="middle" style="font-size:16px">200원</text>';
+  s+='<circle cx="40" cy="70" r="4"/><circle cx="132" cy="70" r="4"/>';
+  s+='<circle class="f-sun" cx="236" cy="86" r="18"/><text x="236" y="91" text-anchor="middle" style="font-size:11px">500</text>';
+  s+='<circle class="f-white" cx="286" cy="92" r="14"/><text x="286" y="97" text-anchor="middle" style="font-size:10px">100</text>';
+  s+='<path class="f-cream" d="M150 150c-16 0-26-10-26-22h84c0 12-10 22-26 22z"/>';
+  s+='<path class="thin" d="M150 128v-10M124 150h56"/>';
+  s+='<path class="thin" d="M64 140c8 10 20 14 30 12"/>';
+  s+=_label(170,190,'물건값과 거스름돈을 세어 봐요',11);
+  return _svg(s,'가격표와 동전, 손님 손');
+};
+
+/* ---------- IB ---------- */
+ART.question=function(){
+  var s='';
+  s+='<text x="170" y="112" text-anchor="middle" style="font-size:78px">?</text>';
+  s+='<circle class="f-sky" cx="266" cy="140" r="24"/><path class="thin" d="M282 156l16 16"/>';
+  s+='<g transform="translate(70,160)"><circle cx="0" cy="0" r="5"/><circle cx="9" cy="0" r="4"/><circle cx="16" cy="0" r="5"/><path class="thin" d="M0 0l-3-8M4 0l1-9M9 0l-2-8M13 0l2-8M16 0l3-8M-2 6l-2 7M4 7l-1 8M9 6v8M14 5l2 8"/></g>';
+  s+='<path class="thin" d="M100 150c26-8 50-8 70 0"/>';
+  s+=_label(170,196,'왜? 어떻게?',13);
+  return _svg(s,'물음표와 개미, 돋보기');
+};
+ART.notebook=function(){
+  var s='';
+  s+='<path class="f-coral" d="M196 132h24l-4 34h-16z"/>';
+  s+='<g class="thin"><path d="M208 132c-8-14-4-26 2-34M208 132c6-12 14-18 20-20"/></g>';
+  s+='<circle class="f-leaf" cx="204" cy="90" r="8"/><circle class="f-leaf" cx="220" cy="82" r="7"/>';
+  s+='<rect class="f-white" x="40" y="46" width="120" height="132" rx="6" transform="rotate(-2 100 112)"/>';
+  s+='<path class="thin" d="M54 76h90M54 94h90M54 112h70M54 130h82M54 148h54"/>';
+  s+=_label(100,66,'관찰 일지',12);
+  s+='<path class="f-sun" d="M176 152l8 34 6-10 6 14z" transform="rotate(-12 180 160)"/>';
+  s+=_label(100,196,'잎 5장 · 새잎 1장',11);
+  return _svg(s,'관찰 일지 공책과 화분, 연필');
+};
+ART.blocks=function(){
+  var s='';
+  var x=170,y=176;
+  for(var i=0;i<4;i++){
+    var w=64-i*8;
+    s+='<path class="'+(i%2?'f-cream':'f-white')+'" d="M'+(x-w/2)+' '+(y-i*26)+'h'+w+'v22h-'+w+'z"/>';
+    s+='<path class="thin" d="M'+(x-w/2+8)+' '+(y-i*26+8)+'h'+(w-16)+'"/>';
+  }
+  s+='<path class="thin" d="M120 186l-24 8M220 186l24 8"/>';
+  s+='<path class="f-cream" d="M96 156c-8-8-4-18 6-18 10 0 14 10 6 18-2 2-2 6-2 6h-8z"/>';
+  s+='<path class="f-cream" d="M246 152c-8-8-4-18 6-18 10 0 14 10 6 18-2 2-2 6-2 6h-8z"/>';
+  s+=_label(170,70,'우리 모둠 종이 탑',12);
+  s+='<path class="thin" d="M60 120c10-14 22-18 32-14M280 120c-10-14-22-18-32-14"/>';
+  return _svg(s,'여러 손이 함께 쌓은 종이 탑');
+};
+ART.podium=function(){
+  var s='';
+  s+='<path class="f-wood" d="M126 118h88l10 62h-108z"/>';
+  s+=_label(170,158,'발표',14);
+  s+=_kid(170,118,58,{cloth:'f-blue'});
+  s+='<path class="f-white" d="M204 56h84v34h-84z"/><path class="thin" d="M204 90l10 10v-10"/>';
+  s+='<path class="thin" d="M214 68h60M214 80h40"/>';
+  s+='<path class="f-sun" d="M64 52l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>';
+  s+='<path class="thin" d="M92 104c14 6 22 14 26 26"/>';
+  s+=_label(78,134,'잘했어!',12);
+  return _svg(s,'발표대에 선 아이와 말풍선, 별');
+};
+
+/* ---------- 수학 ---------- */
+ART.count=function(p){
+  var n=(p&&p.args&&p.args.n)||6, s='';
+  var x0=64,y0=44,cw=42,ch=42;
+  for(var r=0;r<2;r++)for(var c=0;c<5;c++){
+    var i=r*5+c, x=x0+c*cw, y=y0+r*ch;
+    s+='<rect class="'+(i<n?'f-white':'f-cream')+'" x="'+x+'" y="'+y+'" width="38" height="38" rx="6"/>';
+    if(i<n) s+=_apple(x+19,y+20,12);
+  }
+  s+='<path class="thin" d="M50 34v92h216"/>';
+  s+='<rect class="f-leaf" x="284" y="56" width="42" height="42" rx="8"/>';
+  s+='<text x="305" y="86" text-anchor="middle" style="font-size:24px">?</text>';
+  s+=_label(170,158,'하나씩 짚으며 세어 보세요',12);
+  s+='<path class="thin" d="M64 172h212"/>';
+  s+=_label(170,192,'모두 (        ) 개',13);
+  return _svg(s,'사각 틀에 담긴 사과 '+n+'개');
+};
+ART.shapes3d=function(){
+  var s='';
+  s+='<path class="f-cream" d="M46 96l34-18 34 18v34l-34 18-34-18z"/><path class="thin" d="M46 96l34 18 34-18M80 114v34"/>';
+  s+=_label(80,170,'① 상자',12);
+  s+='<ellipse class="f-blue" cx="180" cy="84" rx="24" ry="10"/><path class="f-blue" d="M156 84v34a24 10 0 0 0 48 0V84"/>';
+  s+=_label(180,170,'② 둥근기둥',12);
+  s+='<circle class="f-leaf" cx="272" cy="104" r="26"/><path class="thin" d="M254 92c10-6 24-6 34 2"/>';
+  s+=_label(272,170,'③ 공',12);
+  s+='<path class="thin" d="M118 150c16 10 30 12 44 10M214 148c14 8 26 10 36 10"/>';
+  return _svg(s,'상자와 둥근기둥, 공 모양');
+};
+ART.split=function(p){
+  var a=(p&&p.args&&p.args.a)||3, b=(p&&p.args&&p.args.b)||4, n=a+b, s='';
+  s+='<circle class="f-sun" cx="170" cy="40" r="22"/><text x="170" y="48" text-anchor="middle" style="font-size:20px">'+n+'</text>';
+  s+='<path class="thin" d="M156 58l-40 32M184 58l40 32"/>';
+  s+='<circle class="f-coral" cx="96" cy="108" r="22"/><text x="96" y="116" text-anchor="middle" style="font-size:18px">'+a+'</text>';
+  s+='<circle class="f-leaf" cx="244" cy="108" r="22"/><text x="244" y="116" text-anchor="middle" style="font-size:18px">'+b+'</text>';
+  var i;
+  for(i=0;i<a;i++) s+=_apple(52+i*20,158,9);
+  for(i=0;i<b;i++) s+=_apple(200+i*20,158,9);
+  s+='<path class="thin" d="M40 176h116M196 176h104"/>';
+  s+=_label(96,196,'가르기',11)+_label(244,196,'모으면 다시 '+n,11);
+  return _svg(s,'수 '+n+'을 '+a+'와 '+b+'로 가르는 그림');
+};
+ART.add=function(p){
+  var a=(p&&p.args&&p.args.a)||3, b=(p&&p.args&&p.args.b)||2, s='', i;
+  for(i=0;i<a;i++) s+=_apple(40+i*26,80,13);
+  s+='<text x="132" y="88" text-anchor="middle" style="font-size:26px">+</text>';
+  for(i=0;i<b;i++) s+=_apple(158+i*26,80,13);
+  s+='<text x="212" y="88" text-anchor="middle" style="font-size:26px">=</text>';
+  s+='<rect class="f-cream" x="230" y="52" width="56" height="56" rx="8"/><text x="258" y="90" text-anchor="middle" style="font-size:24px">?</text>';
+  s+='<path class="thin" d="M34 118c20 6 34 6 52 0M152 118c14 4 24 4 36 0"/>';
+  s+=_label(170,154,'그림을 보고 덧셈식으로 써 보세요',12);
+  s+='<path class="thin" d="M60 172h220"/>';
+  s+=_label(170,194,'(   ) + (   ) = (   )',14);
+  return _svg(s,'사과 '+a+'개와 '+b+'개를 더하는 그림');
+};
+ART.compare=function(){
+  var s='';
+  s+='<path class="f-sun" d="M40 52h136v12H40z"/><path class="thin" d="M176 58l16-6-2 12z"/>';
+  s+='<path class="f-blue" d="M40 92h84v12H40z"/><path class="thin" d="M124 98l14-6-2 12z"/>';
+  s+=_label(190,62,'①긴 연필',11)+_label(150,102,'②짧은 연필',11);
+  s+='<path class="f-coral" d="M40 140h30v34H40z"/><path class="thin" d="M52 140c0-8 6-12 10-12"/>';
+  s+=_label(55,190,'무거운 가방',11);
+  s+='<path class="f-leaf" d="M96 152h26v22H96z"/><path class="thin" d="M104 152c0-6 6-8 10-8"/>';
+  s+=_label(109,190,'가벼운 가방',11);
+  s+='<path class="f-white" d="M220 132h34v34h-34z" stroke-dasharray="0"/><path class="f-sky" d="M220 148h34v18h-34z"/>';
+  s+='<path class="f-white" d="M266 148h34v18h-34z"/><path class="f-sky" d="M266 158h34v8h-34z"/>';
+  s+=_label(237,190,'많이',11)+_label(283,190,'적게',11);
+  return _svg(s,'긴 연필과 짧은 연필, 무거운 가방과 가벼운 가방');
+};
+ART.bundles=function(p){
+  var t=(p&&p.args&&p.args.t)||3, o=(p&&p.args&&p.args.o)||7, s='', i,j;
+  for(i=0;i<t;i++){
+    var x=26+i*48;
+    for(j=0;j<10;j++) s+='<path d="M'+(x+j*2.6)+' 62v54"/>';
+    s+='<path class="thin" d="M'+(x-2)+' 84h30"/><path class="thin" d="M'+(x-2)+' 96h30"/>';
+  }
+  for(i=0;i<o;i++) s+='<path d="M'+(186+i*14)+' 72v44"/>';
+  s+='<path class="thin" d="M176 124h130"/>';
+  s+=_label(96,44,'10개씩 묶음 '+t+'개',12);
+  s+=_label(244,44,'낱개 '+o+'개',12);
+  s+=_label(170,152,'묶음과 낱개를 세어 수를 말해요',12);
+  s+='<rect class="f-cream" x="112" y="162" width="116" height="34" rx="8"/>';
+  s+=_label(170,185,'모두 (        ) 개',13);
+  return _svg(s,'10개씩 묶음 '+t+'개와 낱개 '+o+'개');
+};
+ART.twodigit=function(p){
+  var s='',i;
+  for(i=0;i<2;i++){
+    var x=26+i*40;
+    for(var j=0;j<10;j++) s+='<path d="M'+(x+j*2.4)+' 54v46"/>';
+    s+='<path class="thin" d="M'+(x-2)+' 70h28M'+(x-2)+' 80h28"/>';
+  }
+  for(i=0;i<3;i++) s+='<path d="M'+(112+i*12)+' 62v38"/>';
+  s+='<text x="170" y="96" text-anchor="middle" style="font-size:24px">+</text>';
+  for(i=0;i<1;i++){
+    var x2=196;
+    for(var k=0;k<10;k++) s+='<path d="M'+(x2+k*2.4)+' 54v46"/>';
+    s+='<path class="thin" d="M'+(x2-2)+' 70h28M'+(x2-2)+' 80h28"/>';
+  }
+  for(i=0;i<4;i++) s+='<path d="M'+(238+i*12)+' 62v38"/>';
+  s+=_label(76,124,'십 2개, 낱개 3개',11);
+  s+=_label(252,124,'십 1개, 낱개 4개',11);
+  s+='<path class="thin" d="M30 138h280"/>';
+  s+='<rect class="f-cream" x="96" y="150" width="148" height="38" rx="8"/>';
+  s+=_label(170,176,'23 + 14 = (   )',15);
+  return _svg(s,'십 묶음과 낱개로 나타낸 23과 14의 덧셈');
+};
+ART.shapes2d=function(){
+  var s='';
+  s+='<path class="f-coral" d="M70 46l30 50H40z"/>';
+  s+='<rect class="f-leaf" x="126" y="52" width="46" height="46" rx="4"/>';
+  s+='<circle class="f-blue" cx="250" cy="76" r="26"/>';
+  s+='<path class="f-cream" d="M46 148l38-24 38 24v34H46z"/><path class="f-sun" d="M32 148l52-30 52 30z"/>';
+  s+='<path class="thin" d="M150 160l16-22 16 22z"/>';
+  s+=_label(240,150,'세모 · 네모 · 동그라미',11);
+  s+=_label(100,196,'세모를 모두 찾아보세요',12);
+  return _svg(s,'세모, 네모, 동그라미와 세모 지붕 집');
+};
+ART.tenmake=function(p){
+  var a=(p&&p.args&&p.args.a)||8, b=(p&&p.args&&p.args.b)||4, s='', i;
+  var x0=48,y0=44,cw=34;
+  for(i=0;i<10;i++){
+    var c=i%5, r=Math.floor(i/5), x=x0+c*cw, y=y0+r*34;
+    s+='<rect class="'+(i<a?'f-white':(i<10?'f-cream':'f-white'))+'" x="'+x+'" y="'+y+'" width="30" height="30" rx="5"/>';
+    if(i<a) s+=_apple(x+15,y+16,9);
+  }
+  for(i=0;i<2;i++) s+='<path class="thin" d="M'+(x0+cw*5+2+i*14)+' '+(y0+6)+'v'+(b>=2?52:34)+'"/>';
+  s+='<path class="thin" d="M'+(x0+cw*5+2)+' '+(y0+16)+'h'+(b*14+2)+'"/>';
+  s+=_label(120,124,'먼저 10을 만들어요',11);
+  s+='<text x="252" y="84" text-anchor="middle" style="font-size:22px">'+a+' + '+b+'</text>';
+  s+='<rect class="f-cream" x="206" y="104" width="92" height="44" rx="8"/>';
+  s+=_label(252,132,'(   )',16);
+  s+=_label(170,160,'10이 되고 남은 수를 더해요',11);
+  s+='<path class="thin" d="M60 172h216"/>';
+  return _svg(s,'10칸 틀에 담긴 사과 '+a+'개와 더할 사과 '+b+'개');
+};
+ART.clockpattern=function(p){
+  var h=(p&&p.args&&p.args.h)||3, m=(p&&p.args&&p.args.m)||30, s='';
+  var cx=104, cy=92, r=52;
+  s+='<circle class="f-white" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+  var i;
+  for(i=0;i<12;i++){
+    var a=i*Math.PI/6, x1=cx+Math.sin(a)*(r-6), y1=cy-Math.cos(a)*(r-6), x2=cx+Math.sin(a)*(r-11), y2=cy-Math.cos(a)*(r-11);
+    s+='<path class="thin" d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';
+  }
+  s+='<text x="'+cx+'" y="'+(cy-r+22)+'" text-anchor="middle" style="font-size:12px">12</text>';
+  s+='<text x="'+(cx+r-14)+'" y="'+(cy+4)+'" text-anchor="middle" style="font-size:12px">3</text>';
+  s+='<text x="'+cx+'" y="'+(cy+r-8)+'" text-anchor="middle" style="font-size:12px">6</text>';
+  s+='<text x="'+(cx-r+13)+'" y="'+(cy+4)+'" text-anchor="middle" style="font-size:12px">9</text>';
+  var ah=(h+m/60)*Math.PI/6, am=(m/5)*Math.PI/6;
+  s+='<path d="M'+cx+' '+cy+'L'+(cx+Math.sin(ah)*26).toFixed(1)+' '+(cy-Math.cos(ah)*26).toFixed(1)+'" stroke-width="4.5"/>';
+  s+='<path d="M'+cx+' '+cy+'L'+(cx+Math.sin(am)*40).toFixed(1)+' '+(cy-Math.cos(am)*40).toFixed(1)+'"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="3.4" fill="#3A3227"/>';
+  s+=_label(104,166,'몇 시 몇 분일까요?',12);
+  s+='<path class="thin" d="M186 78h110"/>';
+  var shapes=['circle','tri','circle','tri','circle'];
+  for(i=0;i<5;i++){
+    var x=204+i*22;
+    if(shapes[i]==='circle') s+='<circle cx="'+x+'" cy="58" r="8"/>';
+    else s+='<path d="M'+x+' 50l8 14h-16z"/>';
+  }
+  s+='<rect class="f-cream" x="312" y="44" width="20" height="28" rx="4"/><text x="322" y="64" text-anchor="middle" style="font-size:14px">?</text>';
+  s+=_label(266,96,'규칙을 찾아 그려 보세요',11);
+  return _svg(s,h+'시 '+m+'분을 가리키는 시계와 ○△ 규칙');
+};
+
+/* ---------- 영어 ---------- */
+ART.abc=function(){
+  var s='';
+  function block(x,y,big,small,cls){
+    return '<rect class="'+cls+'" x="'+x+'" y="'+y+'" width="56" height="56" rx="10"/>'+
+      '<text x="'+(x+28)+'" y="'+(y+38)+'" text-anchor="middle" style="font-size:26px">'+big+'</text>'+
+      '<text x="'+(x+46)+'" y="'+(y+52)+'" text-anchor="middle" style="font-size:13px">'+small+'</text>';
+  }
+  s+=block(34,52,'A','a','f-coral')+block(104,52,'B','b','f-leaf')+block(174,52,'C','c','f-blue');
+  s+=_apple(280,120,20);
+  s+=_label(280,158,'apple',13);
+  s+=_label(130,150,'A a  B b  C c',14);
+  s+='<path class="thin" d="M60 168h240"/>';
+  return _svg(s,'A B C 알파벳 블록과 사과');
+};
+ART.hello=function(){
+  var s='';
+  s+=_kid(76,176,74,{cloth:'f-coral'});
+  s+=_kid(196,176,74,{cloth:'f-blue'});
+  s+='<path class="f-white" d="M96 44h72v34H96z"/><path class="thin" d="M112 78l-4 12 14-12"/>';
+  s+='<text x="132" y="68" text-anchor="middle" style="font-size:16px">Hello!</text>';
+  s+='<path class="f-white" d="M196 34h76v32h-76z"/><path class="thin" d="M252 66l4 12-14-12"/>';
+  s+='<text x="234" y="56" text-anchor="middle" style="font-size:16px">Hi!</text>';
+  s+='<path class="thin" d="M118 126c14 8 24 8 34 0"/>';
+  s+=_label(170,196,'처음 만나면 Hello!',12);
+  return _svg(s,'두 아이의 Hello! Hi! 말풍선');
+};
+ART.phonicAE=function(){
+  var s='';
+  s+='<circle class="f-wood" cx="92" cy="86" r="30"/>';
+  s+='<path class="thin" d="M64 66l-12-16 22 2M120 66l12-16-22 2"/>';
+  s+='<circle cx="80" cy="86" r="2.4" fill="#3A3227"/><circle cx="104" cy="86" r="2.4" fill="#3A3227"/>';
+  s+='<path class="thin" d="M86 98q6 5 12 0"/><path class="thin" d="M60 90h-22M60 98h-20M124 90h22M124 98h20"/>';
+  s+='<path class="f-wood" d="M52 160h84v16H52z"/><path class="f-leaf" d="M52 142h84v22H52z"/><path class="f-white" d="M62 144h24v16H62z"/>';
+  s+='<path class="thin" d="M52 176v12M136 176v12"/>';
+  s+=_label(94,204,'bed',12);
+  s+=_label(92,132,'cat',14);
+  s+='<text x="236" y="80" text-anchor="middle" style="font-size:22px">a</text>';
+  s+='<text x="236" y="126" text-anchor="middle" style="font-size:22px">e</text>';
+  s+='<path class="thin" d="M212 60c-10 20-10 60 0 80"/>';
+  s+=_label(270,170,'cat / bed',14);
+  return _svg(s,'고양이 cat과 침대 bed 그림');
+};
+ART.colors=function(){
+  var s='';
+  function crayon(x,cls,t,en){
+    return '<g><path class="'+cls+'" d="M'+x+' 60h20v72h-20z"/><path class="'+cls+'" d="M'+x+' 60l10-16 10 16z"/><path class="thin" d="M'+x+' 76h20"/>'+_label(x+10,152,t,12)+_label(x+10,170,en,12)+'</g>';
+  }
+  s+=crayon(58,'f-coral','빨강','red');
+  s+=crayon(126,'f-blue','파랑','blue');
+  s+=crayon(194,'f-sun','노랑','yellow');
+  s+='<path class="f-white" d="M256 66h52v40h-52z"/><path class="thin" d="M256 106l10 10v-10"/>';
+  s+='<text x="282" y="92" text-anchor="middle" style="font-size:13px">It is red.</text>';
+  s+='<path class="thin" d="M40 180h260"/>';
+  return _svg(s,'빨강 파랑 노랑 크레용 카드');
+};
+ART.phonicIOU=function(){
+  var s='';
+  s+='<circle class="f-pink" cx="74" cy="86" r="26"/><circle cx="50" cy="72" r="9"/><circle cx="98" cy="72" r="9"/>';
+  s+='<ellipse class="f-pink" cx="74" cy="94" rx="10" ry="7"/><circle cx="71" cy="94" r="1.6" fill="#3A3227"/><circle cx="77" cy="94" r="1.6" fill="#3A3227"/>';
+  s+='<circle cx="64" cy="80" r="2" fill="#3A3227"/><circle cx="84" cy="80" r="2" fill="#3A3227"/>';
+  s+=_label(74,134,'pig',13);
+  s+='<ellipse class="f-wood" cx="164" cy="96" rx="26" ry="20"/><circle cx="140" cy="76" r="9"/><circle cx="188" cy="76" r="9"/>';
+  s+='<circle cx="156" cy="90" r="2" fill="#3A3227"/><circle cx="172" cy="90" r="2" fill="#3A3227"/><path class="thin" d="M160 104q4 4 8 0"/>';
+  s+=_label(164,134,'dog',13);
+  s+='<path class="f-blue" d="M250 66h40v34h-40z"/><path class="thin" d="M290 76c8 0 8 14 0 14"/><path class="f-cream" d="M258 54c4-6 10-6 14 0"/>';
+  s+=_label(270,134,'cup',13);
+  s+='<path class="thin" d="M40 152h260"/>';
+  s+=_label(170,178,'i · o · u 소리를 찾아보세요',12);
+  return _svg(s,'돼지 pig, 강아지 dog, 컵 cup 그림');
+};
+ART.numbers110=function(){
+  var s='';
+  for(var i=1;i<=10;i++){
+    var c=(i-1)%5, r=Math.floor((i-1)/5), x=40+c*54, y=44+r*70;
+    s+='<rect class="f-white" x="'+x+'" y="'+y+'" width="44" height="58" rx="7"/>';
+    s+='<text x="'+(x+22)+'" y="'+(y+22)+'" text-anchor="middle" style="font-size:15px">'+i+'</text>';
+    var dots='';
+    for(var d=0;d<i;d++) dots+='<circle cx="'+(x+8+(d%4)*9)+'" cy="'+(y+34+Math.floor(d/4)*9)+'" r="2.6" fill="#3A3227"/>';
+    s+='<g>'+dots+'</g>';
+  }
+  s+=_label(170,196,'one · two · three ... ten',12);
+  return _svg(s,'1부터 10까지 숫자 카드와 점');
+};
+ART.familyanimals=function(){
+  var s='';
+  function tile(x,t,en,mk){
+    return '<rect class="f-white" x="'+x+'" y="38" width="66" height="90" rx="10"/>'+mk+_label(x+33,116,en,12)+_label(x+33,134,t,11);
+  }
+  s+=tile(18,'엄마','mom','<circle class="f-coral" cx="51" cy="66" r="16"/><path class="f-wood" d="M35 62c0-12 8-18 16-18s16 6 16 18c-6-6-26-6-32 0z"/><circle cx="45" cy="68" r="1.6" fill="#3A3227"/><circle cx="57" cy="68" r="1.6" fill="#3A3227"/>');
+  s+=tile(96,'아빠','dad','<circle class="f-blue" cx="129" cy="66" r="16"/><path class="f-ink" d="M113 60c0-10 8-16 16-16s16 6 16 16c-8-4-24-4-32 0z"/><circle cx="123" cy="68" r="1.6" fill="#3A3227"/><circle cx="135" cy="68" r="1.6" fill="#3A3227"/>');
+  s+=tile(174,'고양이','cat','<circle class="f-wood" cx="207" cy="70" r="15"/><path class="thin" d="M195 58l-4-10 12 2M219 58l4-10-12 2"/><circle cx="201" cy="70" r="1.6" fill="#3A3227"/><circle cx="213" cy="70" r="1.6" fill="#3A3227"/><path class="thin" d="M195 76h-12M219 76h12"/>');
+  s+=tile(252,'강아지','dog','<ellipse class="f-cream" cx="285" cy="72" rx="16" ry="13"/><circle cx="272" cy="60" r="7"/><circle cx="298" cy="60" r="7"/><circle cx="279" cy="70" r="1.6" fill="#3A3227"/><circle cx="291" cy="70" r="1.6" fill="#3A3227"/><ellipse cx="285" cy="78" rx="4" ry="3" fill="#3A3227" stroke="none"/>');
+  s+=_label(170,172,'This is my mom. / This is my dog.',11);
+  return _svg(s,'엄마 아빠 고양이 강아지 낱말 카드');
+};
+ART.picturebook=function(){
+  var s='';
+  s+='<path class="f-white" d="M40 60c30-14 56-14 86 0v100c-30-12-56-12-86 0z"/>';
+  s+='<path class="f-white" d="M126 60c30-14 56-14 86 0v100c-30-12-56-12-86 0z" transform="translate(0,0)"/>';
+  s+='<path class="f-cream" d="M212 60c30-14 56-14 86 0v100c-30-12-56-12-86 0z"/>';
+  s+='<path class="thin" d="M126 60v100M212 60v100"/>';
+  s+='<circle class="f-coral" cx="78" cy="102" r="16"/>';
+  s+='<rect class="f-wood" x="240" y="100" width="34" height="26" rx="3"/><path class="thin" d="M240 100l17 14 17-14"/>';
+  s+='<circle class="f-wood" cx="292" cy="88" r="12"/><path class="thin" d="M280 82l-3-8 9 3M304 82l3-8-9 3"/>';
+  s+='<path class="thin" d="M60 150h52M60 162h40M148 150h48M148 162h32"/>';
+  s+=_label(126,182,'The Red Ball',13);
+  s+='<path class="f-white" d="M84 48h70v22H84z"/><path class="thin" d="M84 70l10 8v-8"/>';
+  s+='<text x="119" y="63" text-anchor="middle" style="font-size:12px">Hello, ball!</text>';
+  return _svg(s,'펼친 그림책 속 빨간 공과 고양이');
+};
+
+
+/* 그림 키 → 함수 */
+function artOf(key,args){
+  var f=ART[key];
+  if(!f || typeof f!=="function") return "";
+  try{ return f({args:args||{}}); }catch(e){ return ""; }
+}
+/* ============ 손그림 큰 나무 (스케치노트 스타일) ============
+   직선 막대기·사각 박스 대신, 구불구불한 나뭇결 줄기와
+   겹겹이 쌓인 잎 수관, 풀밭·구름·열매·새 둥지로 그립니다. */
+function _blob(cx,cy,rx,ry,n,seed){
+  n=n||14;seed=seed||0;
+  var pts=[],i;
+  for(i=0;i<n;i++){
+    var a=i/n*Math.PI*2, k=1+0.07*Math.sin(i*2.7+seed);
+    pts.push([cx+Math.cos(a)*rx*k, cy+Math.sin(a)*ry*k]);
+  }
+  var d='M'+((pts[0][0]+pts[n-1][0])/2).toFixed(1)+' '+((pts[0][1]+pts[n-1][1])/2).toFixed(1);
+  for(i=0;i<n;i++){
+    var p1=pts[i], p2=pts[(i+1)%n];
+    d+='Q'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' '+((p1[0]+p2[0])/2).toFixed(1)+' '+((p1[1]+p2[1])/2).toFixed(1);
+  }
+  return d+'Z';
+}
+function treeArtSVG(){
+  var s='',i;
+  /* 하늘 · 해 · 구름 · 새 */
+  s+='<g class="tr-sun"><circle cx="600" cy="112" r="33"/>';
+  for(i=0;i<9;i++){
+    var a=i/9*Math.PI*2, x1=600+Math.cos(a)*44, y1=112+Math.sin(a)*44, x2=600+Math.cos(a)*58, y2=112+Math.sin(a)*58;
+    s+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'Q'+(x1+Math.cos(a)*4).toFixed(1)+' '+(y1+Math.sin(a)*4).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';
+  }
+  s+='</g>';
+  s+='<g class="tr-cloud"><path d="M74 158c-18 0-31-13-31-29 0-18 16-31 34-28 6-19 25-29 43-24 12 3 20 12 23 23 18-3 33 9 33 25 0 19-17 33-36 33z"/>';
+  s+='<path d="M232 96c-12 0-20-9-20-19 0-12 11-21 23-19 4-12 17-19 29-15 8 2 13 8 15 15 12-2 22 6 22 16 0 13-12 22-24 22z"/></g>';
+  s+='<g class="tr-bird"><path d="M150 250c9-9 17-9 24-1 7-8 15-8 23 1"/>';
+  s+='<path d="M196 216c7-7 13-7 18-1 5-6 11-6 17 1"/><path d="M118 300c6-6 12-6 17-1 5-5 10-5 15 1"/></g>';
+
+  /* 잎 수관: 뒤 → 앞으로 겹겹이 */
+  var clumps=[
+    [360,250,214,124,'tr-lf1',0.3],
+    [198,296,118,86,'tr-lf1',1.1],
+    [522,290,124,90,'tr-lf1',2.2],
+    [282,170,128,90,'tr-lf2',0.8],
+    [446,164,132,92,'tr-lf2',1.9],
+    [358,124,118,76,'tr-lf2',0.2],
+    [136,238,80,62,'tr-lf3',1.4],
+    [594,232,82,64,'tr-lf3',2.6],
+    [250,238,96,70,'tr-lf3',0.6],
+    [470,236,96,70,'tr-lf3',1.6]
+  ];
+  for(i=0;i<clumps.length;i++){
+    var c=clumps[i];
+    s+='<path class="'+c[4]+'" d="'+_blob(c[0],c[1],c[2],c[3],14,c[5])+'"/>';
+  }
+  /* 잎 결(짧은 곡선) */
+  s+='<g class="tr-leafstroke">';
+  var hatch=[[240,210,22,10],[300,300,26,8],[400,300,24,9],[470,196,22,8],[330,180,24,10],[520,262,20,7],[160,268,18,7],[420,250,20,8],[270,270,18,7],[500,320,20,7]];
+  for(i=0;i<hatch.length;i++){
+    var h=hatch[i];
+    s+='<path d="M'+h[0]+' '+h[1]+'q'+h[2]+' '+(-h[3])+' '+(h[2]*2)+' 0"/>';
+  }
+  s+='</g>';
+
+  /* 새 둥지 */
+  s+='<g class="tr-nest"><path d="M468 236c8 20 18 28 34 28s26-8 34-28z" class="tr-nestfill"/>';
+  s+='<path class="tr-leafstroke" d="M470 240q16 10 32 0M474 248q14 8 28 0"/>';
+  s+='<ellipse cx="492" cy="238" rx="9" ry="7"/><ellipse cx="512" cy="238" rx="9" ry="7"/>';
+  s+='</g>';
+
+  /* 줄기 */
+  s+='<path class="tr-wood" d="M314 1048c-5-70 3-140 8-210 4-58 2-122 12-176 5-28 16-40 26-40s21 12 26 40c10 54 8 118 12 176 5 70 13 140 8 210-32 12-60 12-92 0z"/>';
+  s+='<g class="tr-bark">';
+  s+='<path d="M334 1040c-3-90 6-170 6-250 0-60-2-120 4-160"/>';
+  s+='<path d="M360 1046c-2-100 2-180 2-260 0-60-2-110 0-150"/>';
+  s+='<path d="M386 1038c3-90-4-170-2-250 1-60 4-110 0-150"/>';
+  s+='<path d="M340 960q10 8 20 0M372 900q9 7 17 0M344 820q9 7 18 0M374 760q9 7 16 0M346 690q9 7 17 0"/>';
+  s+='</g>';
+  s+='<ellipse class="tr-knot" cx="352" cy="1002" rx="9" ry="13"/>';
+
+  /* 가지: 학년 자리마다 */
+  var br=[[966,-1],[890,1],[810,-1],[730,1],[648,-1],[566,1]];
+  s+='<g class="tr-branch">';
+  for(i=0;i<br.length;i++){
+    var y=br[i][0], dir=br[i][1], tx=360+dir*76;
+    s+='<path d="M'+(360+dir*8)+' '+y+'C'+(360+dir*30)+' '+(y-4)+' '+(360+dir*52)+' '+(y-2)+' '+tx+' '+y+'"/>';
+    s+='<path class="tr-twig" d="M'+(360+dir*40)+' '+(y-2)+'C'+(360+dir*54)+' '+(y-16)+' '+(360+dir*58)+' '+(y-24)+' '+(360+dir*56)+' '+(y-34)+'"/>';
+  }
+  /* 위쪽 갈래 (중·고등) */
+  s+='<path d="M354 476C322 456 300 436 292 412"/>';
+  s+='<path d="M366 476C398 456 420 436 428 412"/>';
+  s+='</g>';
+  /* 가지 끝 잎 */
+  s+='<g class="tr-tip">';
+  var tips=[[286,966],[286,810],[286,648],[286,412],[434,890],[434,730],[434,566],[428,412]];
+  for(i=0;i<tips.length;i++){
+    var t=tips[i], sd=(i%2?1:-1);
+    s+='<path d="M'+t[0]+' '+(t[1]-14)+'c14-8 26-2 28 10-12 8-24 2-28-10z"/>';
+    s+='<path d="M'+(t[0]-4)+' '+(t[1]+6)+'c-14 6-24 0-24-10 8-6 18-2 24 10z"/>';
+  }
+  s+='</g>';
+
+  /* 열매 (완료 수만큼 채워짐) */
+  s+='<g id="crownFruit" class="tr-fruit">';
+  var fruit=[[300,222],[352,204],[402,226],[322,264],[374,258],[426,270],[272,292],[332,302],[394,306],[452,300],[500,266],[232,256],[470,212],[280,182]];
+  for(i=0;i<fruit.length;i++){
+    s+='<circle cx="'+fruit[i][0]+'" cy="'+fruit[i][1]+'" r="8.6"/>';
+  }
+  s+='</g>';
+  s+='<g class="tr-fruitstem">';
+  for(i=0;i<fruit.length;i++){
+    s+='<path d="M'+fruit[i][0]+' '+(fruit[i][1]-8)+'v-5"/>';
+  }
+  s+='</g>';
+
+  /* 뿌리 */
+  s+='<g class="tr-root">';
+  s+='<path d="M330 1050c-14 24-40 38-72 52-20 9-32 16-40 26"/>';
+  s+='<path d="M390 1050c14 24 42 38 74 52 20 8 30 15 38 25"/>';
+  s+='<path d="M360 1052c-2 26-4 46-6 66"/>';
+  s+='<path d="M344 1064c-10 16-22 24-34 30M376 1064c10 14 20 22 32 28"/>';
+  s+='<path d="M232 1128c-8 3-16 4-24 2M488 1126c9 2 17 3 25 1"/>';
+  s+='</g>';
+
+  /* 땅 · 풀밭 */
+  s+='<path class="tr-ground" d="M14 1044c60-10 118-4 176-2 62 2 120-6 182-2 62 4 120-4 180-2 54 2 100 0 154-6"/>';
+  s+='<path class="tr-ground2" d="M0 1070c70-8 130-2 196 0 66 2 132-4 196-2 64 2 130-2 196-4"/>';
+  s+='<g class="tr-grass">';
+  var gx=[40,86,130,196,246,300,420,470,530,586,646,690];
+  for(i=0;i<gx.length;i++){
+    var x=gx[i];
+    s+='<path d="M'+x+' 1064c1-8 2-12 5-16M'+(x+4)+' 1064c0-7 2-11 4-14M'+(x-4)+' 1064c-1-7-3-10-5-13"/>';
+  }
+  s+='</g>';
+  /* 꽃 · 버섯 · 돌 */
+  var fl=[118,206,566,660];
+  s+='<g class="tr-flower">';
+  for(i=0;i<fl.length;i++){
+    s+='<path d="M'+fl[i]+' 1058v-12"/><circle cx="'+fl[i]+'" cy="1042" r="4.6"/><circle cx="'+(fl[i]-6)+'" cy="1044" r="3.6"/><circle cx="'+(fl[i]+6)+'" cy="1044" r="3.6"/>';
+  }
+  s+='</g>';
+  s+='<g class="tr-mush"><path d="M70 1058c0-8 7-13 15-13s15 5 15 13z"/><path d="M82 1058v10h6v-10"/></g>';
+  s+='<g class="tr-stone"><ellipse cx="628" cy="1060" rx="10" ry="6"/><ellipse cx="602" cy="1064" rx="6" ry="4"/></g>';
+  /* 손글씨 표시 */
+  s+='<text class="tr-note" x="96" y="1112">뿌리 = 유아</text>';
+  s+='<text class="tr-note" x="612" y="1112" text-anchor="end">줄기 = 초1~6</text>';
+  return s;
+}
 /* ============ 무료 꿀사이트 · 검증 자료 · 유튜버 ============ */
 /* key, 이름, 기관, 분류, 로그인(free|login), 사이트 내 3초 경로, 설명, URL */
 var SITES = [
@@ -2855,10 +4228,21 @@ function afterRender(el){
 }
 
 /* ---------- 1단: 나무 ---------- */
+function tierOf(gk){
+  if(!gk) return "kids";
+  if(gk==="b"||gk==="g1"||gk==="g2"||gk==="g3") return "kids";
+  if(gk.charAt(0)==="h") return "high";
+  return "mid";
+}
+function setTier(gk){
+  document.documentElement.setAttribute("data-tier", tierOf(gk));
+}
 function renderTree(){
-  showOnly(viewTree); backBtn.hidden=true;
+  showOnly(viewTree); backBtn.hidden=true; setTier("");
   crumbs.innerHTML='<span class="now">큰 배움의 나무</span>';
   setTabs("tree");
+  var ta=document.getElementById("treeArt");
+  if(ta && !ta.getAttribute("data-drawn")){ ta.innerHTML=treeArtSVG(); ta.setAttribute("data-drawn","1"); }
   var done=doneUnits().length, all=UNITS.length;
   document.getElementById("treeStats").innerHTML=
     '<div class="stat"><span>완료한 1페이지</span><b>'+done+'</b><span class="u">/ '+all+'</span></div>'+
@@ -2868,7 +4252,7 @@ function renderTree(){
   document.getElementById("crownCount").textContent=done;
   document.getElementById("crownAll").textContent=all;
   var fr=document.querySelectorAll("#crownFruit circle");
-  for(var i=0;i<fr.length;i++) fr[i].setAttribute("fill", i<Math.min(done,fr.length)?"#E4572E":"#FFFFFF");
+  for(var i=0;i<fr.length;i++) fr[i].style.fill = i<Math.min(done,fr.length)?"#E4572E":"#FFFDF7";
   [].forEach.call(document.querySelectorAll(".tnode"),function(btn){
     var g=btn.getAttribute("data-grade"), row=btn.querySelector('[data-fruits]');
     var inG=function(u){ return g==="m"?u.g.charAt(0)==="m" : g==="h"?u.g.charAt(0)==="h" : u.g===g; };
@@ -2894,7 +4278,7 @@ function updatePurse(){
 
 /* ---------- 2단: 중·고등 학년 고르기 ---------- */
 function renderStage(st){
-  showOnly(viewGrade); backBtn.hidden=false; setTabs("tree");
+  showOnly(viewGrade); backBtn.hidden=false; setTabs("tree"); setTier(st+"1");
   var label=st==="m"?"중등":"고등";
   var grades=GR.filter(function(g){return g.stage===(st==="m"?"mid":"high");});
   setCrumbs([{n:"큰 나무",p:""}],label);
@@ -2923,7 +4307,7 @@ function renderStage(st){
 /* ---------- 2단: 학년 → 과목 ---------- */
 function renderGrade(gk){
   var g=GMAP[gk]; if(!g) return renderTree();
-  showOnly(viewGrade); backBtn.hidden=false;
+  showOnly(viewGrade); backBtn.hidden=false; setTier(gk);
   var items=[{n:"큰 나무",p:""}];
   if(g.stage==="mid"||g.stage==="high") items.push({n:g.stage==="mid"?"중등":"고등",p:g.stage==="mid"?"m":"h"});
   setCrumbs(items, g.n);
@@ -2959,7 +4343,7 @@ function renderGrade(gk){
 function renderSubject(gk,sk){
   var g=GMAP[gk], s=SMAP[gk+"|"+sk];
   if(!s) return renderGrade(gk);
-  showOnly(viewSubject); backBtn.hidden=false;
+  showOnly(viewSubject); backBtn.hidden=false; setTier(gk);
   setCrumbs([{n:"큰 나무",p:""},{n:g.n,p:gk}], s.n);
   setTabs("tree");
   var qs=[1,2,3,4];
@@ -3036,11 +4420,45 @@ function sitesFor(u){
 
 /* ---------- 4단: 실전 연습 페이지 ---------- */
 function prac(u){
-  var p=PRACTICE[u.id];
-  if(p&&p.ex&&p.p1&&p.p2) return p;
-  return {ex:(u.w||"이번 단원의 개념을 한 문장으로 정리해요."),
+  var p=PRACTICE[u.id], ps=PASSAGES[u.id];
+  var base;
+  if(p&&p.ex&&p.p1&&p.p2) base={ex:p.ex,p1:p.p1,p2:p.p2};
+  else base={ex:(u.w||"이번 단원의 개념을 한 문장으로 정리해요."),
     p1:{g:"보기 · "+u.t,q:"'"+u.t+"'에서 가장 중요한 것을 한 문장으로 써 보세요."},
     p2:{g:"보기 · 내가 아는 것과 연결하기",q:"이 단원에서 더 알고 싶은 것을 질문 하나로 써 보세요."}};
+  /* 지문이 있으면 연필 문제도 지문 속 내용을 근거로 바꾼다 */
+  if(ps&&ps.q1&&ps.q2){ base.p1=ps.q1; base.p2=ps.q2; }
+  return base;
+}
+
+/* ---------- 지문 박스 · 그림 삽화 ---------- */
+function readStep(u){
+  var ps=PASSAGES[u.id];
+  if(!ps) return visualStep(u);
+  var poem=(ps.kind==="동시"||ps.kind==="동요");
+  var lines=(ps.lines||[]).map(function(l){ return '<span class="pv">'+esc(l)+'</span>'; }).join("");
+  var tr=ps.tr?'<div class="ptr">'+ps.tr.map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div>':'';
+  var art=artOf(ps.art,ps.args);
+  return '<div class="fstep sread"><div class="fhead"><span class="fno">Step 1</span><b>'+(poem?'지문 읽기':'지문 읽고 그림 보기')+'</b><span class="ftime">3번 읽기 · 3분</span></div>'+
+    '<div class="readwrap">'+
+      (art?'<figure class="readart">'+art+'</figure>':'')+
+      '<div class="pbox '+(poem?'poem':'book')+'">'+
+        '<div class="pbox-top"><span class="pkind">'+esc(ps.kind)+'</span><b class="ptitle">'+esc(ps.title)+'</b><span class="psrc">자체 창작</span></div>'+
+        '<div class="pbody">'+lines+tr+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="rcheck"><span><i></i>손가락으로 짚으며</span><span><i></i>소리 내어 읽기</span><span><i></i>가족에게 읽어 주기</span></div>'+
+    '<p class="fhint">지문을 세 번 읽은 뒤, 연습문제는 지문을 덮고 풀어 보세요. 그림은 지문의 장면을 그린 것이에요.</p>'+
+    '</div>';
+}
+function visualStep(u){
+  var fam=FAMILY[u.s]||"expl";
+  var glyph={kor:"i-kor",mat:"i-mat",eng:"i-eng",expl:"i-sci",fut:"i-eco",ib:"i-ib"}[fam]||"i-info";
+  var lab={kor:"읽고 쓰기",mat:"수와 도형",eng:"소리와 낱말",expl:"관찰과 탐구",fut:"돈과 선택",ib:"질문과 탐구"}[fam]||"탐구";
+  return '<div class="fstep sread"><div class="fhead"><span class="fno">Step 1</span><b>그림으로 미리 보기</b><span class="ftime">30초</span></div>'+
+    '<div class="visframe"><svg class="vis-ico" aria-hidden="true"><use href="#'+glyph+'"/></svg>'+
+    '<div class="vis-txt"><b>'+esc(u.t)+'</b><p>'+esc(u.w)+'</p></div>'+
+    '<span class="vis-badge">'+esc(lab)+'</span></div></div>';
 }
 function noPrefix(v){ return String(v==null?"":v).replace(/^\s*보기\s*·\s*/,"").replace(/\)\s*([②③④⑤])/g,")  $1"); }
 function bandLabel(t){
@@ -3105,7 +4523,7 @@ function renderUnit(gk,sk,uid){
   var u=UMAP[uid]; if(!u) return renderSubject(gk,sk);
   _curUid=uid;
   var g=GMAP[u.g], s=SMAP[u.g+"|"+u.s];
-  showOnly(viewUnit); backBtn.hidden=false;
+  showOnly(viewUnit); backBtn.hidden=false; setTier(u.g);
   setCrumbs([{n:"큰 나무",p:""},{n:g.n,p:gk},{n:s.n,p:gk+"/"+sk}], u.t);
   setTabs("tree");
   var done=isDone(uid), pt=cfgPoint(), kid=cfgName(), P=prac(u);
@@ -3115,7 +4533,7 @@ function renderUnit(gk,sk,uid){
   var ch=chainOf(u);
 
   var html='<div class="vhead"><div class="vk">4단 · 실전 연습 페이지</div><h2>'+esc(u.t)+'</h2>'+
-    '<p>'+esc(g.n)+' '+esc(s.n)+' · '+u.q+'분기('+QLABEL[u.q]+'). <b>①1분 개념 → ②연필 연습 → ③생각 질문</b> 순서로 풀고, 공책 사진을 올리면 열매가 달려요.</p>'+
+    '<p>'+esc(g.n)+' '+esc(s.n)+' · '+u.q+'분기('+QLABEL[u.q]+'). <b>①지문·그림 → ②1분 개념 → ③연필 연습 → ④생각 질문</b> 순서로 풀고, 공책 사진을 올리면 열매가 달려요.</p>'+
     '<div class="roadmap">'+list.map(function(x){return '<b'+(x===u?' style="background:var(--my)"':'')+'>'+esc(x.t)+'</b>';}).join('<i>›</i>')+'</div></div>'+
     '<div class="tool-row">'+
       '<button class="btn mini ink" data-act="print-kid">🖨️ 아이용 학습지 프린트</button>'+
@@ -3137,16 +4555,17 @@ function renderUnit(gk,sk,uid){
     }).join("")+'</div>';
 
   /* 1. 실전 공부 플로우 */
-  html+='<div class="sh-lab"><span class="n">1</span>실전 공부 플로우 <span class="sm">말로만 하지 않고, 여기서 바로 풀어요</span></div>'+
+  html+='<div class="sh-lab"><span class="n">1</span>실전 공부 플로우 <span class="sm">지문을 읽고, 그림을 보고, 연필로 풀어요</span></div>'+
     '<div class="flow">'+
-    '<div class="fstep s1"><div class="fhead"><span class="fno">Step 1</span><b>딱 1분 개념 &amp; 예시</b><span class="ftime">1분</span></div>'+
+    readStep(u)+
+    '<div class="fstep s2"><div class="fhead"><span class="fno">Step 2</span><b>딱 1분 개념 &amp; 예시</b><span class="ftime">1분</span></div>'+
       '<div class="fconcept">'+esc(u.w)+'</div>'+
       '<div class="fex"><span class="flab">예시</span><p>'+esc(P.ex)+'</p></div></div>'+
-    '<div class="fstep s2"><div class="fhead"><span class="fno">Step 2</span><b>연필로 직접 해보는 실전 연습</b><span class="ftime">2문항 · 5분</span></div>'+
+    '<div class="fstep s3"><div class="fhead"><span class="fno">Step 3</span><b>연필로 직접 해보는 실전 연습</b><span class="ftime">2문항 · 5분</span></div>'+
       pItem(1,P.p1)+
       pItem(2,P.p2)+
       '<p class="fhint">답은 이 기기에만 저장돼요. 공책에 먼저 쓰고 옮겨 적어도 좋아요.</p></div>'+
-    '<div class="fstep s3"><div class="fhead"><span class="fno">Step 3</span><b>사고 키우기 질문</b><span class="ftime">3분</span></div>'+
+    '<div class="fstep s4"><div class="fhead"><span class="fno">Step 4</span><b>사고 키우기 질문</b><span class="ftime">3분</span></div>'+
       '<div class="qbank">'+
       qCard("사고력","y",qq.a)+qCard("비판적 사고","r",qq.b)+qCard("하브루타","g",qq.h)+qCard("IB(PYP·MYP) 탐구","b",qq.i)+
       '</div>'+
@@ -3320,34 +4739,36 @@ function kidSheet(u){
   }
   return '<div class="psheet">'+
     '<div class="phead"><div><div class="pk">큰 배움의 나무 · step-by-step worksheet no.'+no+'</div>'+
-    '<h1>'+esc(u.t)+'</h1><div class="pmeta">'+esc(g.n)+' '+esc(s.n)+' · '+u.q+'분기('+QLABEL[u.q]+') · 실전 학습지</div></div>'+
+    '<h1>'+esc(u.t)+'</h1><div class="pmeta">'+esc(g.n)+' '+esc(s.n)+' · '+u.q+'분기('+QLABEL[u.q]+') · 읽고·보고·쓰는 학습지</div></div>'+
     '<div class="pname">이름 <u>'+esc(kid)+'</u><br>날짜 <u></u></div></div>'+
 
-    '<div class="pstep"><h3>Step 1 · 딱 1분 개념 &amp; 예시</h3>'+
+    readStep(u)+
+
+    '<div class="fstep"><div class="fhead"><span class="fno">Step 2</span><b>딱 1분 개념 &amp; 예시</b></div>'+
     '<p class="pconcept">'+esc(u.w)+'</p>'+
     '<div class="pex"><span class="pflab">예시</span><p>'+esc(P.ex)+'</p></div></div>'+
 
-    '<div class="pstep"><h3>Step 2 · 연필로 직접 해보는 실전 연습</h3>'+
+    '<div class="fstep"><div class="fhead"><span class="fno">Step 3</span><b>연필로 직접 해보는 실전 연습</b></div>'+
     prob(1,P.p1)+prob(2,P.p2)+'</div>'+
 
-    '<div class="pstep"><h3>오늘의 생각 한 줄</h3><div class="plines"><i></i><i></i><i></i><i></i></div></div>'+
+    '<div class="fstep"><div class="fhead"><span class="fno">한 줄</span><b>오늘의 생각</b></div><div class="plines"><i></i><i></i><i></i></div></div>'+
 
-    '<div class="ptip"><b>부모님께</b> 정답을 알려 주지 말고 “어떻게 알았어?” “다르게 풀 수 있을까?”만 물어 주세요. 1분이면 충분해요.</div>'+
+    '<div class="ptip"><b>부모님께</b> 지문을 먼저 소리 내어 읽고, 정답 대신 “어떻게 알았어?” “지문 어디에 나와 있었어?”만 물어 주세요. 1분이면 충분해요.</div>'+
 
-    '<div class="pcheck3"><span><i></i>Step 1 예시를 소리 내어 읽었어요</span><span><i></i>연습문제 2개를 다 풀었어요</span><span><i></i>질문 1개에 내 생각을 썼어요</span></div>'+
+    '<div class="pcheck3"><span><i></i>지문을 세 번 읽었어요</span><span><i></i>그림을 보고 답했어요</span><span><i></i>연습문제 2개를 풀었어요</span></div>'+
 
     '<div class="psign"><span>부모 확인 <u></u></span><span>아이 서명 <u></u></span></div>'+
 
-    '<div class="pstep pbreak"><h3>Step 3 · 사고 키우기 질문 — 내 생각을 써 보세요</h3>'+
+    '<div class="fstep pbreak"><div class="fhead"><span class="fno">Step 4</span><b>사고 키우기 질문 — 내 생각을 써 보세요</b></div>'+
     labels.map(function(x){
       return '<div class="pq"><div class="q"><span class="lbl">'+x[0]+'</span>'+esc(x[1])+'</div>'+
         '<div class="plines"><i></i><i></i><i></i><i></i></div></div>';
     }).join("")+'</div>'+
 
-    '<div class="pstep"><h3>더 알고 싶은 것 — 다음 시간에 이어서</h3><div class="plines"><i></i><i></i></div></div>'+
+    '<div class="fstep"><div class="fhead"><span class="fno">다음</span><b>더 알고 싶은 것 — 다음 시간에 이어서</b></div><div class="plines"><i></i><i></i></div></div>'+
 
     '<div class="pfoot"><div class="pfine">무료 복습: '+esc(sitesFor(u).map(function(k){return siteByKey(k).n;}).join(" · "))+'<br>'+
-    '2026.12.13 · heartney.github.io/edu</div><div class="pstampb">완료<br>도장</div></div></div>';
+    '지문·그림 자체 제작 · 2026.12.13 · heartney.github.io/edu</div><div class="pstampb">완료<br>도장</div></div></div>';
 }
 
 function parentSheet(u){
@@ -3476,7 +4897,7 @@ var CATS=[["all","종합·체험"],["eng","영어"],["mat","수학"],["kor","국
 var CATICON={all:"🌳",eng:"🌍",mat:"🔢",kor:"📖",econ:"🪙",career:"🧭"};
 var freeFilter="all";
 function renderFree(){
-  showOnly(viewFree); backBtn.hidden=false;
+  showOnly(viewFree); backBtn.hidden=false; setTier("free");
   setTabs("free");
   setCrumbs([{n:"큰 나무",p:""}],"무료 꿀사이트");
   var freeN=SITES.filter(function(s){return s.login==="free";}).length;
