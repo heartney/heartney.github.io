@@ -93,6 +93,15 @@
   html[data-tier="kids"] .sh-lab .n{background:var(--my)}
   html[data-tier="kids"] .pbox{border-radius:16px 10px 18px 12px}
   html[data-tier="kids"] .pbox .pv{font-weight:700}
+  html[data-tier="high"] .center-node{border-width:1.2px;border-radius:8px;box-shadow:none;background:#fff}
+  html[data-tier="high"] .center-node .cn{letter-spacing:.26em}
+  html[data-tier="high"] .vhead h2{font-weight:600;letter-spacing:-.02em}
+  html[data-tier="high"] .vhead .vk{letter-spacing:.24em;font-size:10.5px}
+  html[data-tier="mid"] .center-node{border-width:2.4px;border-radius:14px 10px 15px 11px;box-shadow:2px 3px 0 rgba(27,27,27,.06)}
+  html[data-tier="high"] .subj{border-width:1.1px;border-radius:6px;box-shadow:none}
+  html[data-tier="high"] .btn{border-width:1.2px;border-radius:6px;box-shadow:none}
+  html[data-tier="kids"] .vhead h2:after{content:"";display:block;width:66px;height:9px;margin-top:7px;background:var(--my);border-radius:5px;transform:rotate(-1.2deg)}
+  html[data-tier="kids"] .btn{border-radius:99px}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
@@ -747,7 +756,7 @@
     html.printing .readart{margin:0}
     html.printing .art{width:100%;height:auto}
     html.printing .pbox{border:1.2px solid #000;border-radius:2mm;padding:2mm 2.6mm 2.4mm;background:#fff;height:auto;min-height:0;overflow:visible}
-    html.printing .psheet .plines i{height:7.6mm}
+    html.printing .psheet .plines i{height:8.6mm}
     html.printing .pbox.poem{background-image:none}
     html.printing .pbox-top{border-bottom:.8px dashed #000;padding-bottom:1mm;margin-bottom:1.2mm;gap:1.6mm}
     html.printing .pkind{font-size:7pt;border:.8px solid #000;border-radius:1mm;padding:0 1.2mm;background:#fff}
@@ -834,7 +843,7 @@
 
       <div class="crown-note">
         <div class="cn-t">열매는 1페이지 완료!</div>
-        <div class="cn-n"><b id="crownCount">0</b> / <span id="crownAll">0</span> 그루</div>
+        <div class="cn-n"><b id="crownCount">0</b> / <span id="crownAll">0</span> 페이지</div>
       </div>
 
       <!-- 학년 노드 -->
@@ -4783,7 +4792,7 @@ function kidSheet(u){
   function prob(n,p){
     return '<div class="pq"><div class="q"><span class="lbl">문제 '+n+'</span>'+
       (p.g?'<span class="pgive-inline">'+giveLabel(p.g)+' · '+esc(noPrefix(p.g))+'</span>':'')+esc(p.q)+'</div>'+
-      '<div class="plines"><i></i><i></i><i></i></div></div>';
+      '<div class="plines"><i></i><i></i><i></i><i></i></div></div>';
   }
   return '<div class="psheet">'+
     '<div class="phead"><div><div class="pk">큰 배움의 나무 · step-by-step worksheet no.'+no+'</div>'+
