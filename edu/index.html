@@ -4566,7 +4566,7 @@ function visualStep(u){
     '<div class="vis-txt"><b>'+esc(u.t)+'</b><p>'+esc(u.w)+'</p></div>'+
     '<span class="vis-badge">'+esc(lab)+'</span></div></div>';
 }
-function giveLabel(g){ return /^(지문|그림)/.test(String(g||""))?"근거":"보기"; }
+function giveLabel(g){ var t=String(g||""); if(/^보기/.test(t)) return "보기"; if(/^(지문|그림)/.test(t)) return "근거"; return "적용"; }
 function noPrefix(v){ return String(v==null?"":v).replace(/^\s*보기\s*·\s*/,"").replace(/\)\s*([②③④⑤])/g,")  $1"); }
 function bandLabel(t){
   function nm(n){ if(n<0) return "유아"; if(n<=6) return "초"+n; if(n<=9) return "중"+(n-6); return "고"+(n-9); }
