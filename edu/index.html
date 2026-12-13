@@ -3000,7 +3000,7 @@ function teachersForCat(cat,gk){
   return TEACHERS.filter(function(t){ return t.cat===cat; })
     .map(function(t){ return {t:t, inRange:(g>=t.gmin&&g<=t.gmax)}; });
 }
-function teacherCard(t,note){
+function teacherCard(t,note,older){
   return '<a class="tc" href="'+t.video.u+'" target="_blank" rel="noopener">'+
     '<span class="tav" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>'+
     '<span class="tb"><b>'+esc(t.n)+'</b><small>'+esc(t.org)+'</small>'+
@@ -3050,17 +3050,17 @@ function bandLabel(t){
   if(t.gmin<0) return "유아~"+nm(t.gmax);
   return nm(t.gmin)+"~"+nm(t.gmax);
 }
-function audBadge(aud){
+function audBadge(aud,older){
   return aud==="kid"
-    ? '<span class="tbadge kid">[아이 시청용]</span>'
+    ? '<span class="tbadge kid">['+(older?'학생 시청용':'아이 시청용')+']</span>'
     : '<span class="tbadge par">[부모 지도용]</span>';
 }
-function teacherCard(t,note){
+function teacherCard(t,note,older){
   var aud=t.aud==="kid"?"kid":"parent";
   return '<a class="tc '+(aud==="kid"?"k":"p")+'" href="'+t.video.u+'" target="_blank" rel="noopener">'+
     '<span class="tav" aria-hidden="true">'+esc(t.n.charAt(0))+'</span>'+
     '<span class="tb">'+
-    '<span class="trow">'+audBadge(aud)+'<span class="tg">'+esc(bandLabel(t))+'</span></span>'+
+    '<span class="trow">'+audBadge(aud,older)+'<span class="tg">'+esc(bandLabel(t))+'</span></span>'+
     '<b>'+esc(t.n)+'</b><small>'+esc(t.org)+'</small>'+
     '<span class="tw">'+esc(t.why)+'</span>'+
     '<span class="tv">▶ '+esc(t.video.t)+' <i>'+esc(t.video.len)+' · 무료</i></span>'+
@@ -3083,11 +3083,12 @@ function teacherSection(u){
     return arr.map(function(x){
       var note="";
       if(!x.inRange) note = (g<x.t.gmin) ? "지금 학년보다 위 · 부모와 함께 보기" : "지금 학년보다 아래 · 복습용";
-      return teacherCard(x.t,note);
+      return teacherCard(x.t,note,gi(u.g)>=7);
     }).join("");
   }
+  var older = gi(u.g)>=7;
   return '<div class="tgrp"><div class="tgh par">📘 [부모 지도용] <span>아이를 어떻게 도울지 — 학부모·교사 대상</span></div><div class="tgrid">'+list(pick.par)+'</div></div>'+
-    '<div class="tgrp"><div class="tgh kid">🧒 [아이 시청용] <span>아이가 직접 보는 짧은 영상</span></div><div class="tgrid">'+list(pick.kid)+'</div></div>'+
+    '<div class="tgrp"><div class="tgh kid">'+(older?'🎧 [학생 시청용]':'🧒 [아이 시청용]')+' <span>'+(older?'학생이 직접 보는 짧은 영상':'아이가 직접 보는 짧은 영상')+'</span></div><div class="tgrid">'+list(pick.kid)+'</div></div>'+
     '<p class="photo-help" style="margin-top:7px">배지 옆 <b>대상 학년</b>을 먼저 확인하세요. 지금 학년보다 위인 영상은 부모와 함께 보는 것이 좋아요.</p>';
 }
 function pItem(n,p){
