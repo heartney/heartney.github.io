@@ -469,8 +469,8 @@ select:focus{outline:2px solid rgba(200,75,49,.28);outline-offset:1px}
           <div class="lockover"><b>12개월 전체가 잠겨 있어요</b><span>풀버전에서 월별로 펼쳐집니다</span></div>
         </div>
         <div class="cta2">
-          <a class="btn" data-cta="saju_postype_btn" href="https://www.postype.com/@heartney20/post/23860814?utm_source=heartney_web&utm_medium=cta&utm_campaign=saju_2027&utm_content=result_report_postype" data-link="postype" target="_blank" rel="noopener">포스타입에서 2027 리포트 보기</a>
-          <a class="btn ghost" data-cta="saju_kmong_btn" href="#" data-link="kmong" target="_blank" rel="noopener">내 사주 맞춤 리포트 (크몽)</a>
+          <a class="btn" href="https://www.postype.com/@heartney20/post/23860814" data-link="postype" target="_blank" rel="noopener">포스타입에서 2027 리포트 보기</a>
+          <a class="btn ghost" href="#" data-link="kmong" target="_blank" rel="noopener">내 사주 맞춤 리포트 (크몽)</a>
         </div>
         <div class="paynote">결제와 다운로드는 각 플랫폼에서 이뤄집니다 · 무료 사주는 계속 무료</div>
       </div>
@@ -591,8 +591,8 @@ const pad2=n=>String(n).padStart(2,'0');
    유료 리포트 링크 — 사주 전용 유료 포스트를 열면 여기만 바꾸면 됩니다.
    ============================================================ */
 const LINKS={
-  postype:'https://www.postype.com/@heartney20/post/23860814?utm_source=heartney_web&utm_medium=cta&utm_campaign=saju_2027&utm_content=result_report_postype',
-  kmong:'https://kmong.com/@하트니자동화연구소?utm_source=heartney_web&utm_medium=cta&utm_campaign=kmong_automation&utm_content=result_report_kmong'
+  postype:'https://www.postype.com/@heartney20/post/23860814',
+  kmong:'https://kmong.com/@하트니자동화연구소'
 };
 
 /* ---- 율리우스일 ---- */
@@ -1637,27 +1637,5 @@ document.querySelectorAll('[data-link]').forEach(a=>{
 
 })();
 </script>
-<!-- CTA 클릭 계측: 링크의 UTM은 고정값, 클릭 수만 무료 카운터로 기록(실패해도 이동에 영향 없음) -->
-<script>
-(function(){
-  function key(a){
-    if(a.dataset && a.dataset.cta) return a.dataset.cta;
-    try{
-      var u=new URL(a.href, location.href);
-      if(!/^heartney\.github\.io$/.test(u.hostname)) return '';
-      var c=u.searchParams.get('utm_campaign'), t=u.searchParams.get('utm_content');
-      if(!c) return '';
-      return 'utm_'+c+(t?'_'+t:'');
-    }catch(e){ return ''; }
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if(!a) return;
-    var k=key(a); if(!k) return;
-    try{ fetch('https://abacus.jasoncameron.dev/hit/heartney_cta/'+encodeURIComponent(k),{keepalive:true,mode:'cors'}).catch(function(){}); }catch(_){}
-  },true);
-})();
-</script>
 </body>
-
 </html>
