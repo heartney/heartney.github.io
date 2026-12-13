@@ -254,6 +254,13 @@
   .tnode.is-done{background:#FFFEF3}
   .tnode.baby{--w:24%;border-style:dashed}
   .tnode.mid,.tnode.high{--w:28%}
+  @media (max-width:560px){
+    .tnode{--w:38%;padding:6px 8px 5px}
+    .tnode.mid,.tnode.high{--w:42%}
+    .tnode.baby{--w:34%}
+    .tnode .tn-name{font-size:15px}
+    .tnode .tn-sub{font-size:9px}
+  }
   .crown-note{
     position:absolute;left:50%;top:3.2%;transform:translate(-50%,-50%);
     text-align:center;width:max-content;max-width:66%;pointer-events:none;
@@ -696,6 +703,7 @@
   .vis-txt b{font-family:var(--title);font-size:15px;display:block}
   .vis-txt p{margin:2px 0 0;font-size:13px;color:var(--ink2);line-height:1.5}
   .vis-badge{font-family:var(--hand);font-size:11px;border:1.3px solid var(--ink);border-radius:99px;padding:0 8px;margin-left:auto;white-space:nowrap}
+  .readart{align-self:center}
   @media (min-width:720px){ .readwrap{grid-template-columns:minmax(0,250px) minmax(0,1fr);align-items:start} }
 
   /* ---------- 인쇄 ---------- */
@@ -762,7 +770,7 @@
     html.printing .psheet .fhead b{font-family:'Do Hyeon','Jua',sans-serif;font-size:10.4pt;font-weight:400}
     html.printing .psheet .fhead .ftime{font-size:7.2pt;margin-left:auto}
     html.printing .readwrap{display:grid;grid-template-columns:76mm minmax(0,1fr);gap:4mm;align-items:start}
-    html.printing .readart{margin:0}
+    html.printing .readart{margin:0;align-self:center}
     html.printing .art{width:100%;height:auto}
     html.printing .pbox{border:1.2px solid #000;border-radius:2mm;padding:2mm 2.6mm 2.4mm;background:#fff;height:auto;min-height:0;overflow:visible}
     html.printing .psheet .plines i{height:8.6mm}
