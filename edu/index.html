@@ -4269,7 +4269,7 @@ function renderTree(){
   if(gN) gN.textContent=done;
   if(gAll) gAll.textContent=all;
   if(gFill) gFill.style.width=Math.max(pct,done?2:0)+"%";
-  if(gPct) gPct.textContent=pct+"%";
+  if(gPct) gPct.textContent=(done>0&&pct<10)?(done/all*100).toFixed(1)+"%":pct+"%";
   if(gLeaf) gLeaf.style.left=Math.min(100,Math.max(0,pct))+"%";
   if(gMsg) gMsg.textContent = pct>=100?"나무에 열매가 가득 찼어요. 한 해를 통째로 해냈습니다."
     : pct>=50?"절반을 넘었어요. 나무가 무성해졌어요."
