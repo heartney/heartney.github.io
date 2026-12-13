@@ -180,63 +180,66 @@
   .tree-stage{position:relative;width:100%;max-width:760px;margin:8px auto 0;aspect-ratio:720/1180}
   .tree-stage svg.tree-art{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
   /* ---------- 손그림 나무 ---------- */
-  .tree-art{--lf-a:#A8CE82;--lf-b:#BFDF9C;--lf-c:#D7EBBF;--sun:#FCE29B;--nest:#EBD3AC}
-  html[data-tier="mid"] .tree-art{--lf-a:#A5C58B;--lf-b:#BFDAA6;--lf-c:#D8E9C6;--sun:#FAE4A8}
-  html[data-tier="high"] .tree-art{--lf-a:#93A991;--lf-b:#B3C3B1;--lf-c:#D2DDD0;--sun:#EFE7CF;--nest:#DCCFB8}
-  .tree-art path,.tree-art circle,.tree-art ellipse{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .tree-art{--lf-a:#A6CC80;--lf-b:#C2E0A0;--lf-c:#DAEDC4;--sun:#FCE29B;--nest:#EBD3AC}
+  html[data-tier="mid"] .tree-art{--lf-a:#A2C488;--lf-b:#BFD9A4;--lf-c:#D9E9C7;--sun:#FAE4A8}
+  html[data-tier="high"] .tree-art{--lf-a:#8FA78E;--lf-b:#B1C2AF;--lf-c:#D1DCCF;--sun:#EFE7CF;--nest:#DCCFB8}
+  .tree-art path,.tree-art circle,.tree-art ellipse{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .tree-art .tr-lf1{fill:var(--lf-a)}
   .tree-art .tr-lf2{fill:var(--lf-b)}
   .tree-art .tr-lf3{fill:var(--lf-c)}
-  .tree-art .tr-leafstroke path{stroke:var(--ink2);stroke-width:1.5;opacity:.45}
-  .tree-art .tr-wood{fill:var(--wood2)}
-  .tree-art .tr-bark path{stroke:#B08F6A;stroke-width:1.7;opacity:.8}
-  .tree-art .tr-knot{fill:#CDA87C}
-  .tree-art .tr-branch path{stroke-width:7}
-  .tree-art .tr-branch .tr-twig{stroke-width:2.2}
-  .tree-art .tr-tip path{fill:var(--lf-b);stroke-width:1.8}
+  .tree-art .tr-leafstroke path{stroke:var(--ink2);stroke-width:1.5;opacity:.42}
+  .tree-art .tr-wood{fill:var(--wood2);stroke-width:2.6}
+  .tree-art .tr-bark path{stroke:#B08F6A;stroke-width:1.7;opacity:.8;fill:none}
+  .tree-art .tr-knot{fill:#CDA87C;stroke-width:2}
+  .tree-art .tr-branch .tr-twig,.tree-art .tr-twig2 path{stroke-width:2;fill:none}
+  .tree-art .tr-branch .tr-wood,.tree-art .tr-limb .tr-wood{stroke-width:2.6}
+  .tree-art .tr-tip path,.tree-art .tr-edges path:first-child{fill:var(--lf-b);stroke-width:1.8}
+  .tree-art .tr-tip2 path,.tree-art .tr-edges path:last-child{fill:var(--lf-a);stroke-width:1.8}
   .tree-art .tr-fruit circle{fill:#FFFDF7;stroke-width:2}
-  .tree-art .tr-fruitstem path{stroke:#7A9B57;stroke-width:1.6}
-  .tree-art .tr-root path{stroke-width:2.4}
-  .tree-art .tr-ground{stroke-width:2.8}
-  .tree-art .tr-ground2{stroke-width:1.8;opacity:.65}
-  .tree-art .tr-grass path{stroke:#6E9B4C;stroke-width:1.9}
+  .tree-art .tr-fruitstem path{stroke:#7A9B57;stroke-width:1.5}
+  .tree-art .tr-root path{stroke-width:2.4;fill:none}
+  .tree-art .tr-hill{fill:var(--lf-c);stroke:none;opacity:.85}
+  .tree-art .tr-ground{stroke-width:2.8;fill:none}
+  .tree-art .tr-grass path{stroke:#6E9B4C;stroke-width:1.9;fill:none}
   .tree-art .tr-flower circle{fill:#F8C6CE;stroke:#C08A93;stroke-width:1.3}
-  .tree-art .tr-flower path{stroke:#6E9B4C;stroke-width:1.5}
+  .tree-art .tr-flower path{stroke:#6E9B4C;stroke-width:1.5;fill:none}
   .tree-art .tr-mush path{fill:#F2CDB2}
   .tree-art .tr-stone ellipse{fill:#E9E3D5}
+  .tree-art .tr-snail circle{fill:#F7E4CC;stroke-width:2}
+  .tree-art .tr-snail path{stroke-width:1.8;fill:none}
   .tree-art .tr-sun circle{fill:var(--sun)}
   .tree-art .tr-cloud path{fill:#FFFDF7;stroke-width:1.8}
-  .tree-art .tr-bird path{stroke-width:1.8;opacity:.8}
+  .tree-art .tr-bird path{stroke-width:1.8;opacity:.8;fill:none}
   .tree-art .tr-nest .tr-nestfill{fill:var(--nest)}
   .tree-art .tr-nest ellipse{fill:#FFFDF7;stroke-width:1.6}
   .tree-art text.tr-note{font-family:var(--hand);font-size:17px;fill:var(--ink3);stroke:none;opacity:.85}
   .tnode{
     position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(-.4deg);
-    width:var(--w,36%);min-width:0;
-    display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-    background:var(--white);border:2.4px solid var(--ink);
-    border-radius:var(--r1);padding:8px 10px 7px;text-align:left;cursor:pointer;
-    box-shadow:3px 4px 0 rgba(27,27,27,.10);
+    width:var(--w,26%);min-width:0;
+    display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    background:#FFFDF6;border:2.2px solid var(--ink);
+    border-radius:11px 7px 12px 8px;padding:7px 9px 6px;text-align:left;cursor:pointer;
+    box-shadow:2px 3px 0 rgba(27,27,27,.10);
     transition:transform .14s ease, box-shadow .14s ease, background .14s ease;
   }
   html[data-tier="kids"] .tnode:before{
-    content:"";position:absolute;left:50%;top:-8px;width:46px;height:13px;
+    content:"";position:absolute;left:50%;top:-8px;width:44px;height:13px;
     transform:translateX(-50%) rotate(-2.5deg);background:rgba(250,229,150,.9);
     border:1px solid rgba(44,38,28,.22);border-radius:2px
   }
   html[data-tier="high"] .tnode:before{content:none}
-  .tnode:hover,.tnode:focus-visible{transform:translate(-50%,-52%) rotate(-.6deg);box-shadow:5px 7px 0 rgba(27,27,27,.14);outline:none;background:#fff}
-  .tnode .tn-top{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;width:100%}
-  .tnode .tn-name{font-family:var(--title);font-size:clamp(15px,4.4vw,21px);line-height:1.05;letter-spacing:-.01em}
-  .tnode .tn-sub{font-family:var(--hand);font-size:clamp(9.5px,2.5vw,12.5px);color:var(--ink2);line-height:1.2}
-  .tnode .tn-subj{margin-top:1px;font-size:clamp(9.5px,2.4vw,11.5px);color:var(--ink3);font-family:var(--hand);line-height:1.25}
-  .tnode .fruit-row{display:flex;align-items:center;gap:2.5px;margin-top:3px;min-height:11px}
-  .tnode .fruit-row i{width:8px;height:8px;border-radius:50%;border:1.4px solid var(--ink);background:transparent;display:block}
+  .tnode:hover,.tnode:focus-visible{transform:translate(-50%,-52%) rotate(-.6deg);box-shadow:4px 6px 0 rgba(27,27,27,.14);outline:none;background:#fff}
+  .tnode .tn-top{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;width:100%}
+  .tnode .tn-name{font-family:var(--title);font-size:clamp(14px,3.9vw,19px);line-height:1.05;letter-spacing:-.01em}
+  .tnode .tn-sub{font-family:var(--hand);font-size:clamp(8.6px,2.2vw,11px);color:var(--ink2);line-height:1.15}
+  .tnode .tn-subj{display:none}
+  .tnode .fruit-row{display:flex;align-items:center;gap:2.5px;margin-top:3px;min-height:10px}
+  .tnode .fruit-row i{width:7px;height:7px;border-radius:50%;border:1.3px solid var(--ink);background:transparent;display:block}
   .tnode .fruit-row i.on{background:var(--acc);border-color:var(--ink)}
-  .tnode .fruit-row .fc{font-family:var(--num);font-size:11px;color:var(--ink3);margin-left:2px}
+  .tnode .fruit-row .fc{font-family:var(--num);font-size:10.5px;color:var(--ink3);margin-left:2px}
   .tnode.is-done{background:#FFFEF3}
-  .tnode.baby{--w:31%;border-style:dashed}
-  .tnode.mid,.tnode.high{--w:38%}
+  .tnode.baby{--w:24%;border-style:dashed}
+  .tnode.mid,.tnode.high{--w:28%}
   .crown-note{
     position:absolute;left:50%;top:7.5%;transform:translate(-50%,-50%);
     text-align:center;width:max-content;max-width:66%;pointer-events:none;
@@ -831,8 +834,8 @@
       </div>
 
       <!-- 학년 노드 -->
-      <button class="tnode mid" style="--x:21%;--y:35.4%" data-grade="m"><span class="tn-top"><span class="tn-name">중등</span><span class="tn-sub">줄기가 굵어지는</span></span><span class="tn-subj">국·수·영·사회·과학·진로</span><span class="fruit-row" data-fruits="m"></span></button>
-      <button class="tnode high" style="--x:79%;--y:35.4%" data-grade="h"><span class="tn-top"><span class="tn-name">고등</span><span class="tn-sub">열매를 고르는</span></span><span class="tn-subj">국·수·영·탐구·진로·IB</span><span class="fruit-row" data-fruits="h"></span></button>
+      <button class="tnode mid" style="--x:21%;--y:36.6%" data-grade="m"><span class="tn-top"><span class="tn-name">중등</span><span class="tn-sub">줄기가 굵어지는</span></span><span class="tn-subj">국·수·영·사회·과학·진로</span><span class="fruit-row" data-fruits="m"></span></button>
+      <button class="tnode high" style="--x:79%;--y:36.6%" data-grade="h"><span class="tn-top"><span class="tn-name">고등</span><span class="tn-sub">열매를 고르는</span></span><span class="tn-subj">국·수·영·탐구·진로·IB</span><span class="fruit-row" data-fruits="h"></span></button>
 
       <button class="tnode" style="--x:21%;--y:54.8%" data-grade="g5"><span class="tn-top"><span class="tn-name">초5</span><span class="tn-sub">스스로 계획</span></span><span class="tn-subj">국·수·영·탐구·경제창업</span><span class="fruit-row" data-fruits="g5"></span></button>
       <button class="tnode" style="--x:79%;--y:47.9%" data-grade="g6"><span class="tn-top"><span class="tn-name">초6</span><span class="tn-sub">중등 예열</span></span><span class="tn-subj">국·수·영·탐구·경제창업</span><span class="fruit-row" data-fruits="g6"></span></button>
@@ -841,7 +844,7 @@
       <button class="tnode" style="--x:21%;--y:81.8%" data-grade="g1"><span class="tn-top"><span class="tn-name">초1</span><span class="tn-sub">한글·수 씨앗</span></span><span class="tn-subj">국·수·영·통합·경제·IB</span><span class="fruit-row" data-fruits="g1"></span></button>
       <button class="tnode" style="--x:79%;--y:75.4%" data-grade="g2"><span class="tn-top"><span class="tn-name">초2</span><span class="tn-sub">읽고 세는 힘</span></span><span class="tn-subj">국·수·영·탐구·경제</span><span class="fruit-row" data-fruits="g2"></span></button>
 
-      <button class="tnode baby" style="--x:50%;--y:93.9%" data-grade="b"><span class="tn-top"><span class="tn-name">유아</span><span class="tn-sub">씨앗·뿌리 · 놀이가 곧 배움</span></span><span class="fruit-row" data-fruits="b"></span></button>
+      <button class="tnode baby" style="--x:50%;--y:92.6%" data-grade="b"><span class="tn-top"><span class="tn-name">유아</span><span class="tn-sub">씨앗·뿌리 · 놀이가 곧 배움</span></span><span class="fruit-row" data-fruits="b"></span></button>
     </div>
 
     <div class="legend">
@@ -3831,7 +3834,7 @@ function artOf(key,args){
   try{ return f({args:args||{}}); }catch(e){ return ""; }
 }
 /* ============ 손그림 큰 나무 (스케치노트 스타일) ============
-   직선 막대기·사각 박스 대신, 구불구불한 나뭇결 줄기와
+   사각 박스·직선 막대 대신, 구불구불한 나뭇결 줄기와
    겹겹이 쌓인 잎 수관, 풀밭·구름·열매·새 둥지로 그립니다. */
 function _blob(cx,cy,rx,ry,n,seed){
   n=n||14;seed=seed||0;
@@ -3847,128 +3850,174 @@ function _blob(cx,cy,rx,ry,n,seed){
   }
   return d+'Z';
 }
+/* 잎이 뭉친 듯한 물결 테두리 */
+function _crown(cx,cy,rx,ry,n,bump,seed){
+  n=n||13;bump=bump||0.14;seed=seed||0;
+  var pts=[],i;
+  for(i=0;i<n;i++){
+    var a=i/n*Math.PI*2;
+    var k=1+0.06*Math.sin(i*1.7+seed);
+    pts.push([cx+Math.cos(a)*rx*k, cy+Math.sin(a)*ry*k]);
+  }
+  var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+  for(i=0;i<n;i++){
+    var p1=pts[i], p2=pts[(i+1)%n];
+    var mx=(p1[0]+p2[0])/2, my=(p1[1]+p2[1])/2;
+    var dx=mx-cx, dy=my-cy, len=Math.sqrt(dx*dx+dy*dy)||1;
+    var ox=mx+dx/len*bump*Math.min(rx,ry), oy=my+dy/len*bump*Math.min(rx,ry);
+    d+='Q'+ox.toFixed(1)+' '+oy.toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+  }
+  return d+'Z';
+}
+/* 폭이 점점 가늘어지는 가지 */
+function _taper(x1,y1,cx,cy,x2,y2,w1,w2){
+  var left=[],right=[],i,st=10;
+  function q(t){
+    var mt=1-t;
+    return [mt*mt*x1+2*mt*t*cx+t*t*x2, mt*mt*y1+2*mt*t*cy+t*t*y2];
+  }
+  function dq(t){
+    return [2*(1-t)*(cx-x1)+2*t*(x2-cx), 2*(1-t)*(cy-y1)+2*t*(y2-cy)];
+  }
+  for(i=0;i<=st;i++){
+    var t=i/st, p=q(t), d=dq(t), L=Math.sqrt(d[0]*d[0]+d[1]*d[1])||1;
+    var nx=-d[1]/L, ny=d[0]/L, w=(w1+(w2-w1)*t)/2;
+    left.push([p[0]+nx*w, p[1]+ny*w]);
+    right.push([p[0]-nx*w, p[1]-ny*w]);
+  }
+  var d='M'+left.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('L');
+  d+='L'+right.reverse().map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('L')+'Z';
+  return d;
+}
+function _leafSprig(x,y,rot,sc){
+  return '<g transform="translate('+x+','+y+') rotate('+rot+') scale('+(sc||1)+')">'+
+    '<path class="tr-tip" d="M0 0c9-7 20-6 26 2-8 8-19 8-26-2z"/>'+
+    '<path class="tr-tip2" d="M4 6c-9 6-19 5-24-2 8-8 18-8 24 2z"/>'+
+    '</g>';
+}
 function treeArtSVG(){
   var s='',i;
-  /* 하늘 · 해 · 구름 · 새 */
-  s+='<g class="tr-sun"><circle cx="600" cy="112" r="33"/>';
+  /* 하늘 */
+  s+='<g class="tr-sun"><circle cx="608" cy="104" r="30"/>';
   for(i=0;i<9;i++){
-    var a=i/9*Math.PI*2, x1=600+Math.cos(a)*44, y1=112+Math.sin(a)*44, x2=600+Math.cos(a)*58, y2=112+Math.sin(a)*58;
-    s+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'Q'+(x1+Math.cos(a)*4).toFixed(1)+' '+(y1+Math.sin(a)*4).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';
+    var a=i/9*Math.PI*2, x1=608+Math.cos(a)*40, y1=104+Math.sin(a)*40, x2=608+Math.cos(a)*54, y2=104+Math.sin(a)*54;
+    s+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'Q'+(x1+Math.cos(a+0.5)*4).toFixed(1)+' '+(y1+Math.sin(a+0.5)*4).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';
   }
   s+='</g>';
-  s+='<g class="tr-cloud"><path d="M74 158c-18 0-31-13-31-29 0-18 16-31 34-28 6-19 25-29 43-24 12 3 20 12 23 23 18-3 33 9 33 25 0 19-17 33-36 33z"/>';
-  s+='<path d="M232 96c-12 0-20-9-20-19 0-12 11-21 23-19 4-12 17-19 29-15 8 2 13 8 15 15 12-2 22 6 22 16 0 13-12 22-24 22z"/></g>';
-  s+='<g class="tr-bird"><path d="M150 250c9-9 17-9 24-1 7-8 15-8 23 1"/>';
-  s+='<path d="M196 216c7-7 13-7 18-1 5-6 11-6 17 1"/><path d="M118 300c6-6 12-6 17-1 5-5 10-5 15 1"/></g>';
+  s+='<g class="tr-cloud"><path d="M86 176c-19 0-32-14-32-30 0-19 17-32 35-29 6-19 26-30 44-25 13 3 21 12 24 24 19-3 34 9 34 26 0 20-18 34-37 34z"/>';
+  s+='<path d="M252 92c-13 0-21-9-21-20 0-12 11-21 24-19 4-13 17-20 30-16 8 2 13 8 15 15 13-2 23 6 23 17 0 13-12 23-25 23z"/></g>';
+  s+='<g class="tr-bird"><path d="M176 262c9-9 17-9 25-1 7-8 15-8 23 1"/>';
+  s+='<path d="M222 228c7-7 13-7 18-1 5-6 11-6 17 1"/><path d="M134 312c6-6 12-6 17-1 5-5 10-5 15 1"/></g>';
 
-  /* 잎 수관: 뒤 → 앞으로 겹겹이 */
-  var clumps=[
-    [360,250,214,124,'tr-lf1',0.3],
-    [198,296,118,86,'tr-lf1',1.1],
-    [522,290,124,90,'tr-lf1',2.2],
-    [282,170,128,90,'tr-lf2',0.8],
-    [446,164,132,92,'tr-lf2',1.9],
-    [358,124,118,76,'tr-lf2',0.2],
-    [136,238,80,62,'tr-lf3',1.4],
-    [594,232,82,64,'tr-lf3',2.6],
-    [250,238,96,70,'tr-lf3',0.6],
-    [470,236,96,70,'tr-lf3',1.6]
-  ];
-  for(i=0;i<clumps.length;i++){
-    var c=clumps[i];
-    s+='<path class="'+c[4]+'" d="'+_blob(c[0],c[1],c[2],c[3],14,c[5])+'"/>';
+  /* 땅: 언덕 + 풀밭 */
+  s+='<path class="tr-hill" d="M0 1062c70-22 140-24 210-14 66 10 130 10 196-2 64-12 130-8 194 6 46 10 84 12 120 8v130H0z"/>';
+
+  /* 뿌리 */
+  s+='<g class="tr-root">';
+  s+='<path d="M300 1056c-16 22-40 34-74 46-26 9-44 20-54 34"/>';
+  s+='<path d="M420 1056c18 22 44 34 78 46 26 8 44 18 54 32"/>';
+  s+='<path d="M332 1060c-6 22-12 38-20 54M392 1060c6 20 12 34 20 50"/>';
+  s+='<path d="M322 1072c-14 14-28 20-42 24M400 1074c14 12 26 18 40 22"/>';
+  s+='<path d="M214 1140c-10 3-20 4-30 1M506 1140c11 3 21 3 31 0"/>';
+  s+='</g>';
+
+  /* 줄기: 밑동이 넓게 퍼지는 나뭇결 */
+  s+='<path class="tr-wood" d="M292 1052c-4-40 6-78 12-112 7-42 8-90 10-140 2-56 6-104 10-140 3-26 12-38 24-38s21 12 24 38c4 36 8 84 10 140 2 50 3 98 10 140 6 34 16 72 12 112-38 16-74 16-112 0z"/>';
+  s+='<g class="tr-bark">';
+  s+='<path d="M316 1044c-2-70 6-130 8-190 2-50 0-100 4-140"/>';
+  s+='<path d="M344 1048c-2-90 0-160 2-230 1-48 0-96 2-136"/>';
+  s+='<path d="M372 1044c2-80-2-150 0-220 1-50 2-96 0-140"/>';
+  s+='<path d="M400 1036c3-64-4-124-2-184 1-44 4-84 0-124"/>';
+  s+='<path d="M320 960q12 9 24 0M352 890q11 8 22 0M326 812q12 8 24 0M356 748q11 8 21 0M330 676q12 8 23 0"/>';
+  s+='</g>';
+  s+='<ellipse class="tr-knot" cx="334" cy="1004" rx="10" ry="15"/><path class="tr-bark" d="M320 990q14 14 28 28"/>';
+
+  /* 위쪽 두 갈래 (중·고등) */
+  s+='<g class="tr-limb">';
+  s+='<path class="tr-wood" d="'+_taper(348,690,334,548,318,432,82,24)+'"/>';
+  s+='<path class="tr-wood" d="'+_taper(374,690,390,544,404,432,82,24)+'"/>';
+  s+='</g>';
+
+  /* 가지: 학년 자리마다 (태그 뒤로 이어짐) */
+  var br=[[966,-1],[890,1],[810,-1],[730,1],[648,-1],[566,1]];
+  s+='<g class="tr-branch">';
+  for(i=0;i<br.length;i++){
+    var y=br[i][0], dir=br[i][1];
+    s+='<path class="tr-wood" d="'+_taper(360+dir*6,y,360+dir*60,y-18,360+dir*128,y-2,34,12)+'"/>';
+    s+='<path class="tr-twig" d="M'+(360+dir*62)+' '+(y-16)+'c'+dir*14+' -14 '+dir*22+' -20 '+dir*24+' -34"/>';
+    s+=_leafSprig(360+dir*86,y-18,dir>0?-24:204,0.85);
+    s+=_leafSprig(360+dir*118,y-8,dir>0?-14:194,0.7);
   }
-  /* 잎 결(짧은 곡선) */
+  s+='</g>';
+  s+='<g class="tr-twig2">';
+  s+='<path d="M318 432c-6-16-8-26-6-38M404 432c6-16 8-26 6-38"/>';
+  s+=_leafSprig(310,404,-40,0.9)+_leafSprig(412,404,220,0.9);
+  s+='</g>';
+
+  /* 잎 수관: 바깥 물결 → 안쪽 잎덩이 */
+  s+='<path class="tr-lf1" d="'+_crown(360,262,248,150,15,0.16,0.4)+'"/>';
+  s+='<path class="tr-lf2" d="'+_blob(300,300,120,80,12,0.6)+'"/>';
+  s+='<path class="tr-lf2" d="'+_blob(430,296,124,82,12,1.7)+'"/>';
+  s+='<path class="tr-lf3" d="'+_blob(360,214,132,84,12,2.4)+'"/>';
+  s+='<path class="tr-lf3" d="'+_blob(238,236,84,58,10,1.2)+'"/>';
+  s+='<path class="tr-lf3" d="'+_blob(486,238,86,60,10,0.9)+'"/>';
+  /* 잎 결 */
   s+='<g class="tr-leafstroke">';
-  var hatch=[[240,210,22,10],[300,300,26,8],[400,300,24,9],[470,196,22,8],[330,180,24,10],[520,262,20,7],[160,268,18,7],[420,250,20,8],[270,270,18,7],[500,320,20,7]];
+  var hatch=[[266,196,22,10],[318,300,26,8],[402,300,24,9],[470,206,22,8],[330,176,24,10],[502,268,20,7],[196,262,18,7],[420,252,20,8],[286,266,18,7],[452,318,18,7],[360,240,20,8],[240,320,18,6],[486,320,16,6]];
   for(i=0;i<hatch.length;i++){
     var h=hatch[i];
     s+='<path d="M'+h[0]+' '+h[1]+'q'+h[2]+' '+(-h[3])+' '+(h[2]*2)+' 0"/>';
   }
   s+='</g>';
+  /* 수관 가장자리 잎 */
+  s+='<g class="tr-edges">';
+  s+=_leafSprig(118,258,-30,0.9)+_leafSprig(602,262,208,0.9)+_leafSprig(200,140,-52,0.8);
+  s+=_leafSprig(516,132,236,0.8)+_leafSprig(360,104,120,0.7);
+  s+='</g>';
 
   /* 새 둥지 */
-  s+='<g class="tr-nest"><path d="M468 236c8 20 18 28 34 28s26-8 34-28z" class="tr-nestfill"/>';
-  s+='<path class="tr-leafstroke" d="M470 240q16 10 32 0M474 248q14 8 28 0"/>';
-  s+='<ellipse cx="492" cy="238" rx="9" ry="7"/><ellipse cx="512" cy="238" rx="9" ry="7"/>';
+  s+='<g class="tr-nest"><path class="tr-nestfill" d="M444 300c6 22 20 32 40 32s34-10 40-32z"/>';
+  s+='<path class="tr-leafstroke" d="M448 306q18 12 36 0M452 316q16 9 32 0"/>';
+  s+='<ellipse cx="472" cy="302" rx="10" ry="8"/><ellipse cx="494" cy="302" rx="10" ry="8"/>';
   s+='</g>';
 
-  /* 줄기 */
-  s+='<path class="tr-wood" d="M314 1048c-5-70 3-140 8-210 4-58 2-122 12-176 5-28 16-40 26-40s21 12 26 40c10 54 8 118 12 176 5 70 13 140 8 210-32 12-60 12-92 0z"/>';
-  s+='<g class="tr-bark">';
-  s+='<path d="M334 1040c-3-90 6-170 6-250 0-60-2-120 4-160"/>';
-  s+='<path d="M360 1046c-2-100 2-180 2-260 0-60-2-110 0-150"/>';
-  s+='<path d="M386 1038c3-90-4-170-2-250 1-60 4-110 0-150"/>';
-  s+='<path d="M340 960q10 8 20 0M372 900q9 7 17 0M344 820q9 7 18 0M374 760q9 7 16 0M346 690q9 7 17 0"/>';
-  s+='</g>';
-  s+='<ellipse class="tr-knot" cx="352" cy="1002" rx="9" ry="13"/>';
-
-  /* 가지: 학년 자리마다 */
-  var br=[[966,-1],[890,1],[810,-1],[730,1],[648,-1],[566,1]];
-  s+='<g class="tr-branch">';
-  for(i=0;i<br.length;i++){
-    var y=br[i][0], dir=br[i][1], tx=360+dir*76;
-    s+='<path d="M'+(360+dir*8)+' '+y+'C'+(360+dir*30)+' '+(y-4)+' '+(360+dir*52)+' '+(y-2)+' '+tx+' '+y+'"/>';
-    s+='<path class="tr-twig" d="M'+(360+dir*40)+' '+(y-2)+'C'+(360+dir*54)+' '+(y-16)+' '+(360+dir*58)+' '+(y-24)+' '+(360+dir*56)+' '+(y-34)+'"/>';
-  }
-  /* 위쪽 갈래 (중·고등) */
-  s+='<path d="M354 476C322 456 300 436 292 412"/>';
-  s+='<path d="M366 476C398 456 420 436 428 412"/>';
-  s+='</g>';
-  /* 가지 끝 잎 */
-  s+='<g class="tr-tip">';
-  var tips=[[286,966],[286,810],[286,648],[286,412],[434,890],[434,730],[434,566],[428,412]];
-  for(i=0;i<tips.length;i++){
-    var t=tips[i], sd=(i%2?1:-1);
-    s+='<path d="M'+t[0]+' '+(t[1]-14)+'c14-8 26-2 28 10-12 8-24 2-28-10z"/>';
-    s+='<path d="M'+(t[0]-4)+' '+(t[1]+6)+'c-14 6-24 0-24-10 8-6 18-2 24 10z"/>';
-  }
-  s+='</g>';
-
-  /* 열매 (완료 수만큼 채워짐) */
+  /* 열매 */
   s+='<g id="crownFruit" class="tr-fruit">';
-  var fruit=[[300,222],[352,204],[402,226],[322,264],[374,258],[426,270],[272,292],[332,302],[394,306],[452,300],[500,266],[232,256],[470,212],[280,182]];
+  var fruit=[[300,224],[352,206],[404,228],[322,266],[376,260],[428,272],[272,294],[334,304],[396,308],[456,300],[500,268],[236,258],[468,214],[282,186]];
   for(i=0;i<fruit.length;i++){
-    s+='<circle cx="'+fruit[i][0]+'" cy="'+fruit[i][1]+'" r="8.6"/>';
+    s+='<circle cx="'+fruit[i][0]+'" cy="'+fruit[i][1]+'" r="10"/>';
   }
   s+='</g>';
   s+='<g class="tr-fruitstem">';
   for(i=0;i<fruit.length;i++){
-    s+='<path d="M'+fruit[i][0]+' '+(fruit[i][1]-8)+'v-5"/>';
+    s+='<path d="M'+fruit[i][0]+' '+(fruit[i][1]-10)+'q2-5 5-7"/>';
   }
   s+='</g>';
 
-  /* 뿌리 */
-  s+='<g class="tr-root">';
-  s+='<path d="M330 1050c-14 24-40 38-72 52-20 9-32 16-40 26"/>';
-  s+='<path d="M390 1050c14 24 42 38 74 52 20 8 30 15 38 25"/>';
-  s+='<path d="M360 1052c-2 26-4 46-6 66"/>';
-  s+='<path d="M344 1064c-10 16-22 24-34 30M376 1064c10 14 20 22 32 28"/>';
-  s+='<path d="M232 1128c-8 3-16 4-24 2M488 1126c9 2 17 3 25 1"/>';
-  s+='</g>';
-
-  /* 땅 · 풀밭 */
-  s+='<path class="tr-ground" d="M14 1044c60-10 118-4 176-2 62 2 120-6 182-2 62 4 120-4 180-2 54 2 100 0 154-6"/>';
-  s+='<path class="tr-ground2" d="M0 1070c70-8 130-2 196 0 66 2 132-4 196-2 64 2 130-2 196-4"/>';
+  /* 풀 · 꽃 · 버섯 · 돌 */
+  s+='<path class="tr-ground" d="M8 1058c70-10 128-4 190-2 66 2 128-6 192-4 64 2 128-4 190-2 50 1 92 0 152-6"/>';
   s+='<g class="tr-grass">';
-  var gx=[40,86,130,196,246,300,420,470,530,586,646,690];
+  var gx=[36,84,128,190,236,286,430,478,528,584,640,692];
   for(i=0;i<gx.length;i++){
     var x=gx[i];
-    s+='<path d="M'+x+' 1064c1-8 2-12 5-16M'+(x+4)+' 1064c0-7 2-11 4-14M'+(x-4)+' 1064c-1-7-3-10-5-13"/>';
+    s+='<path d="M'+x+' 1056c1-9 2-13 6-17M'+(x+5)+' 1056c0-8 2-12 4-15M'+(x-5)+' 1056c-1-8-3-11-6-14"/>';
   }
   s+='</g>';
-  /* 꽃 · 버섯 · 돌 */
-  var fl=[118,206,566,660];
+  var fl=[112,204,556,662];
   s+='<g class="tr-flower">';
   for(i=0;i<fl.length;i++){
-    s+='<path d="M'+fl[i]+' 1058v-12"/><circle cx="'+fl[i]+'" cy="1042" r="4.6"/><circle cx="'+(fl[i]-6)+'" cy="1044" r="3.6"/><circle cx="'+(fl[i]+6)+'" cy="1044" r="3.6"/>';
+    s+='<path d="M'+fl[i]+' 1052v-14"/><circle cx="'+fl[i]+'" cy="1034" r="5"/><circle cx="'+(fl[i]-7)+'" cy="1036" r="4"/><circle cx="'+(fl[i]+7)+'" cy="1036" r="4"/><circle cx="'+fl[i]+'" cy="1030" r="3.4"/>';
   }
   s+='</g>';
-  s+='<g class="tr-mush"><path d="M70 1058c0-8 7-13 15-13s15 5 15 13z"/><path d="M82 1058v10h6v-10"/></g>';
-  s+='<g class="tr-stone"><ellipse cx="628" cy="1060" rx="10" ry="6"/><ellipse cx="602" cy="1064" rx="6" ry="4"/></g>';
+  s+='<g class="tr-mush"><path d="M62 1052c0-9 8-15 17-15s17 6 17 15z"/><path d="M74 1052v11h8v-11"/></g>';
+  s+='<g class="tr-mush"><path d="M672 1046c0-6 5-10 11-10s11 4 11 10z"/><path d="M680 1046v8h6v-8"/></g>';
+  s+='<g class="tr-stone"><ellipse cx="616" cy="1054" rx="11" ry="6"/><ellipse cx="592" cy="1058" rx="6" ry="4"/></g>';
+  /* 달팽이 */
+  s+='<g class="tr-snail"><circle cx="150" cy="1050" r="8"/><path d="M150 1050a4 4 0 1 0 0-1"/><path d="M158 1056c6 0 8-2 9-6"/></g>';
+
   /* 손글씨 표시 */
-  s+='<text class="tr-note" x="96" y="1112">뿌리 = 유아</text>';
-  s+='<text class="tr-note" x="612" y="1112" text-anchor="end">줄기 = 초1~6</text>';
+  s+='<text class="tr-note" x="52" y="1108">뿌리 = 유아</text>';
+  s+='<text class="tr-note" x="668" y="1108" text-anchor="end">줄기 = 초1~6</text>';
   return s;
 }
 /* ============ 무료 꿀사이트 · 검증 자료 · 유튜버 ============ */
