@@ -328,7 +328,13 @@
   }
   .mapscroll img{display:block;width:1080px;max-width:none;height:auto}
   @media (min-width:1150px){ .mapscroll img{width:100%} }
-  .mc-hint{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);margin:7px 0 0;text-align:center;letter-spacing:.01em}
+  .mc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 0}
+  .mc-hint{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);margin:0;letter-spacing:.01em;min-width:0}
+  .zbtn{
+    appearance:none;flex:0 0 auto;border:1px solid var(--rule-2);background:var(--paper-2);color:var(--ink-soft);
+    font-family:var(--font-body);font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:4px;cursor:pointer;
+  }
+  .mapscroll.fit img{width:100%}
   .mc-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;min-width:0}
   .dlbtn{
     appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);
@@ -380,7 +386,11 @@
     </summary>
     <div class="mc-body">
       <div class="mapscroll" id="mapscroll"><img src="macro-onepage-map.png" alt="거시경제 1장 정리판: ① 4대 지표 → ② 전달 경로 → ③ 내 자산 3곳 → ④ 3인 거시 프레임" id="mapimg"></div>
-      <p class="mc-hint">← 좌우로 밀면 전체가 보입니다 · 1600 × 900</p>
+      <p class="mc-hint" id="mchint">← 좌우로 밀면 전체가 보입니다 · 1600 × 900</p>
+      <div class="mc-bar">
+        <span class="mc-hint">가로형 원본 · 인스타용 4:5</span>
+        <button class="zbtn" id="zoom" type="button">전체 보기</button>
+      </div>
       <div class="mc-btns">
         <button class="dlbtn solid" data-img="macro-onepage-map.png" data-name="거시경제-1장-정리판.png" type="button">가로형 PNG 저장</button>
         <button class="dlbtn" data-img="macro-onepage-insta.png" data-name="거시경제-1장-정리판-인스타.png" type="button">인스타용 4:5 저장</button>
@@ -815,6 +825,18 @@
 </script>
 
 <script>
+(function(){
+  var z = document.getElementById('zoom');
+  var sc = document.getElementById('mapscroll');
+  var hint = document.getElementById('mchint');
+  if (!z || !sc) return;
+  z.addEventListener('click', function(){
+    var fit = sc.classList.toggle('fit');
+    z.textContent = fit ? '크게 보기' : '전체 보기';
+    if (hint) hint.textContent = fit ? '전체 보기 · 글자가 작아 저장용 원본을 권합니다' : '← 좌우로 밀면 전체가 보입니다 · 1600 × 900';
+  });
+})();
+
 (function(){
   var btns = document.querySelectorAll('.dlbtn');
   [].forEach.call(btns, function(b){
