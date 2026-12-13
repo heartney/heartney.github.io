@@ -818,11 +818,14 @@
 (function(){
   var btns = document.querySelectorAll('.dlbtn');
   [].forEach.call(btns, function(b){
+    var label = b.textContent;
     b.addEventListener('click', function(){
       if (b.disabled) return;
       var name = b.getAttribute('data-name');
       var img = new Image();
       b.disabled = true;
+      b.textContent = '저장 중…';
+      function done(){ setTimeout(function(){ b.textContent = label; b.disabled = false; }, 1600); }
       img.onload = function(){
         try{
           var c = document.createElement('canvas');
@@ -835,11 +838,12 @@
             a.href = url; a.download = name;
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(function(){ URL.revokeObjectURL(url); }, 6000);
-            b.disabled = false;
+            b.textContent = '저장했습니다 ✓';
+            done();
           }, 'image/png');
         }catch(e){ fail(); }
       };
-      function fail(){ b.textContent = '이미지를 길게 눌러 저장하세요'; b.disabled = false; }
+      function fail(){ b.textContent = '이미지를 길게 눌러 저장해 주세요'; done(); }
       img.onerror = fail;
       img.src = b.getAttribute('data-img');
     });
