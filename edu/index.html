@@ -3701,20 +3701,19 @@ ART.shapes2d=function(){
 };
 ART.tenmake=function(p){
   var a=(p&&p.args&&p.args.a)||8, b=(p&&p.args&&p.args.b)||4, s='', i;
-  var x0=48,y0=44,cw=34;
+  var x0=28,y0=38,cw=33;
   for(i=0;i<10;i++){
     var c=i%5, r=Math.floor(i/5), x=x0+c*cw, y=y0+r*34;
-    s+='<rect class="'+(i<a?'f-white':(i<10?'f-cream':'f-white'))+'" x="'+x+'" y="'+y+'" width="30" height="30" rx="5"/>';
+    s+='<rect class="'+(i<a?'f-white':'f-cream')+'" x="'+x+'" y="'+y+'" width="30" height="30" rx="5"/>';
     if(i<a) s+=_apple(x+15,y+16,9);
   }
-  for(i=0;i<2;i++) s+='<path class="thin" d="M'+(x0+cw*5+2+i*14)+' '+(y0+6)+'v'+(b>=2?52:34)+'"/>';
-  s+='<path class="thin" d="M'+(x0+cw*5+2)+' '+(y0+16)+'h'+(b*14+2)+'"/>';
-  s+=_label(120,124,'먼저 10을 만들어요',11);
-  s+='<text x="252" y="84" text-anchor="middle" style="font-size:22px">'+a+' + '+b+'</text>';
-  s+='<rect class="f-cream" x="206" y="104" width="92" height="44" rx="8"/>';
-  s+=_label(252,132,'(   )',16);
-  s+=_label(170,160,'10이 되고 남은 수를 더해요',11);
-  s+='<path class="thin" d="M60 172h216"/>';
+  s+=_label(110,126,'먼저 10을 만들어요',11);
+  s+='<text x="258" y="58" text-anchor="middle" style="font-size:20px">'+a+' + '+b+'</text>';
+  for(i=0;i<b;i++) s+=_apple(212+i*24,92,9);
+  s+='<rect class="f-cream" x="206" y="116" width="104" height="40" rx="8"/>';
+  s+=_label(258,142,'(   )',16);
+  s+=_label(170,178,'10이 되고 남은 수를 더해요',11);
+  s+='<path class="thin" d="M56 190h230"/>';
   return _svg(s,'10칸 틀에 담긴 사과 '+a+'개와 더할 사과 '+b+'개');
 };
 ART.clockpattern=function(p){
