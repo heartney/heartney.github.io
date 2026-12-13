@@ -661,6 +661,7 @@
   .art .paper{fill:#FFFDF7;stroke:rgba(58,50,39,.35);stroke-width:2}
   .art path,.art circle,.art ellipse,.art rect,.art line,.art polyline,.art polygon{stroke:#3A3227;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .art .thin{stroke-width:1.5}
+  .art .thick{stroke-width:3.6}
   .art text{font-family:'Jua','Pretendard',sans-serif;fill:#3A3227;stroke:none;font-weight:400}
   .art [fill="#3A3227"]{fill:#3A3227;stroke:none}
   .art [stroke="none"]{stroke:none}
@@ -3081,12 +3082,29 @@ ART.syll=function(){
   return _svg(s,'고에 ㅁ을 더하면 곰, 글자를 만드는 그림');
 };
 ART.forest=function(){
-  var s=_hill(150,'f-leaf')+_sun(290,44,20)+_cloud(70,42,.7);
-  s+=_tree(70,168,1.15)+_tree(140,170,.8);
-  s+=_kid(196,170,52,{cloth:'f-coral'});
-  s+='<g>'+'<circle class="f-wood" cx="254" cy="136" r="24"/><circle cx="240" cy="118" r="9"/><circle cx="268" cy="118" r="9"/><circle cx="246" cy="132" r="2" fill="#3A3227"/><circle cx="262" cy="132" r="2" fill="#3A3227"/><path class="thin" d="M248 144q6 5 12 0"/></g>';
-  s+='<path class="thin" d="M196 148c-8-6-8-12 0-16 8 4 8 10 0 16z" />';
-  s+=_grass(30,182)+_grass(300,182)+_grass(170,186);
+  var s=_hill(150,'f-leaf')+_sun(292,44,19)+_cloud(66,42,.7);
+  s+=_tree(64,168,1.15)+_tree(132,172,.78);
+  /* 강아지 */
+  s+='<g><ellipse class="f-cream" cx="196" cy="150" rx="18" ry="13"/>';
+  s+='<circle class="f-cream" cx="176" cy="132" r="11"/>';
+  s+='<path class="f-wood" d="M168 124l-4-9 9 3z"/><path class="f-wood" d="M184 124l4-9-9 3z"/>';
+  s+='<circle cx="172" cy="131" r="1.7" fill="#3A3227"/><circle cx="181" cy="131" r="1.7" fill="#3A3227"/>';
+  s+='<ellipse cx="176" cy="138" rx="3.6" ry="2.6" fill="#3A3227" stroke="none"/>';
+  s+='<path class="thin" d="M196 162v9M208 162v9M187 162v9M215 162v9"/>';
+  s+='<path d="M214 144c7-3 11-8 11-14"/>';
+  s+='</g>';
+  /* 곰 (몸통까지) */
+  s+='<g><ellipse class="f-wood" cx="262" cy="150" rx="23" ry="20"/>';
+  s+='<circle class="f-wood" cx="262" cy="118" r="15"/>';
+  s+='<circle class="f-wood" cx="251" cy="105" r="6"/><circle class="f-wood" cx="273" cy="105" r="6"/>';
+  s+='<circle cx="256" cy="116" r="1.8" fill="#3A3227"/><circle cx="268" cy="116" r="1.8" fill="#3A3227"/>';
+  s+='<ellipse class="f-cream" cx="262" cy="124" rx="6" ry="4.4"/><ellipse cx="262" cy="122" rx="2.4" ry="1.8" fill="#3A3227" stroke="none"/>';
+  s+='<path class="thin" d="M258 128q4 3 8 0"/>';
+  s+='<path d="M246 140c-8-4-12-10-12-18"/>';
+  s+='<path class="thin" d="M250 168v8M274 168v8"/>';
+  s+='</g>';
+  s+='<path class="thin" d="M196 128c-8-6-8-12 0-16 8 4 8 10 0 16z"/>';
+  s+=_grass(26,182)+_grass(310,182)+_grass(160,188);
   return _svg(s,'숲에서 강아지와 곰이 만나 인사하는 그림');
 };
 ART.town=function(){
@@ -3290,14 +3308,14 @@ ART.flag=function(){
   s+='<circle class="f-white" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
   s+='<path class="f-coral" d="M'+cx+' '+(cy-r)+'a'+r+' '+r+' 0 0 1 0 '+(r*2)+'a'+(r/2)+' '+(r/2)+' 0 0 0 0 -'+r+'a'+(r/2)+' '+(r/2)+' 0 0 1 0 -'+r+'z"/>';
   s+='<path class="f-blue" d="M'+cx+' '+(cy+r)+'a'+r+' '+r+' 0 0 1 0 -'+(r*2)+'a'+(r/2)+' '+(r/2)+' 0 0 0 0 '+r+'a'+(r/2)+' '+(r/2)+' 0 0 1 0 '+r+'z"/>';
-  s+='<circle class="f-white" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#3A3227"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#3A3227"/>';
   s+='</g>';
   function gw(x,y,rot,split){
     var g='<g transform="translate('+x+','+y+') rotate('+rot+')">';
     for(var i=0;i<3;i++){
       var yy=-8+i*8;
-      if(split) g+='<path d="M-14 '+yy+'h10M4 '+yy+'h10"/>';
-      else g+='<path d="M-14 '+yy+'h28"/>';
+      if(split) g+='<path class="thick" d="M-14 '+yy+'h10M4 '+yy+'h10"/>';
+      else g+='<path class="thick" d="M-14 '+yy+'h28"/>';
     }
     return g+'</g>';
   }
