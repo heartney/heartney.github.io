@@ -71,7 +71,7 @@
 
   /* header */
   header.top{padding:30px 0 8px;text-align:center}
-  img.mark{display:block;margin:0 auto 12px;width:58px;height:auto;filter:drop-shadow(0 8px 16px rgba(238,75,119,.14))}
+  img.mark{display:block;margin:0 auto 12px;width:58px;height:auto;mix-blend-mode:multiply;filter:drop-shadow(0 8px 16px rgba(238,75,119,.14))}
   .stamp{
     display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
     background:var(--ac-soft);color:var(--ac);font-size:12.5px;font-weight:700;
@@ -86,10 +86,10 @@
   .badge b{color:var(--ink)}
 
   /* section */
-  .sec-head{display:flex;align-items:baseline;gap:9px;margin:34px 0 12px;padding:0 2px}
-  .sec-head h2{font-size:15.5px;font-weight:800;margin:0;letter-spacing:-0.01em}
+  .sec-head{display:flex;align-items:baseline;gap:9px;margin:34px 0 12px;padding:0 2px;flex-wrap:wrap}
+  .sec-head h2{font-size:15px;font-weight:800;margin:0;letter-spacing:-0.02em;flex:1 1 auto;min-width:0}
   .sec-head .num{font-size:11.5px;font-weight:800;color:var(--ac);border:1px solid rgba(138,59,74,.22);background:var(--ac-soft);border-radius:6px;padding:2px 7px}
-  .sec-head .note{margin-left:auto;font-size:12px;color:var(--ink-3);text-align:right}
+  .sec-head .note{font-size:11.5px;color:var(--ink-3);white-space:nowrap;margin-left:auto}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 16px}
 
@@ -203,15 +203,15 @@
     <div class="badges">
       <span class="badge"><b>5</b>개 항목</span>
       <span class="badge">평수 <b>3</b>구간</span>
-      <span class="badge">하자 체크 <b>33</b>항목</span>
+      <span class="badge">하자 체크 <b>37</b>항목</span>
       <span class="badge">회원가입 <b>0</b>초</span>
     </div>
   </header>
 
   <div class="sec-head">
     <span class="num">01</span>
-    <h2>입주 시공비 정찰 범위 계산기</h2>
-    <span class="note">2026.12.14 공개가 기준</span>
+    <h2>입주 시공비 정찰 계산기</h2>
+    <span class="note">2026.12 기준</span>
   </div>
 
   <section class="card" id="calc">
@@ -259,8 +259,8 @@
 
   <div class="sec-head">
     <span class="num">02</span>
-    <h2>사전점검 하자 체크리스트</h2>
-    <span class="note">방별로 터치 · 자동 저장</span>
+    <h2>하자 체크리스트</h2>
+    <span class="note">터치하면 저장</span>
   </div>
 
   <section>
@@ -268,7 +268,7 @@
     <div class="card">
       <div class="cbar">
         <div class="track"><i id="bar"></i></div>
-        <div class="pct" id="pct">0 / 33</div>
+        <div class="pct" id="pct">0 / 37</div>
       </div>
       <div class="ck-head">
         <h3 id="roomTitle">현관</h3>
@@ -285,8 +285,8 @@
 
   <div class="sec-head">
     <span class="num">03</span>
-    <h2>입주박람회·공구 눈탱이 방지 5계명</h2>
-    <span class="note">계약서 쓰기 전 5분</span>
+    <h2>눈탱이 방지 5계명</h2>
+    <span class="note">계약 전 5분</span>
   </div>
 
   <section class="laws">
@@ -437,9 +437,9 @@
     });
     var big = document.getElementById("totalBig");
     if (n === 0){ big.innerHTML = "항목을 골라 주세요"; }
-    else { big.innerHTML = wonShort(lo) + " <span>~</span> " + wonShort(hi + ahi) + "<span>원</span>"; }
-    document.getElementById("sumNoAir").textContent = (lo? wonShort(lo)+"~"+wonShort(hi) : "–");
-    document.getElementById("sumAir").textContent = (picked.air ? "포함" : "제외");
+    else { big.innerHTML = wonShort(lo + alo) + " <span>~</span> " + wonShort(hi + ahi) + "<span>원</span>"; }
+    document.getElementById("sumNoAir").textContent = (lo ? wonShort(lo)+"~"+wonShort(hi) : "–");
+    document.getElementById("sumAir").textContent = (picked.air ? wonShort(alo)+"~"+wonShort(ahi) : "제외");
   }
 
   document.querySelectorAll("#sizes .size").forEach(function(b){
