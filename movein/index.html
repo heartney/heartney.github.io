@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF5">
+<meta name="color-scheme" content="light only">
+<title>신축 입주 시공비 정찰 계산기 · 사전점검·입주청소·줄눈·탄성코트·시스템에어컨</title>
+<meta name="description" content="24·34·40평대 신축 아파트 입주 시공비를 항목별 정찰 범위로 바로 확인. 사전점검 하자 체크리스트와 입주박람회·공동구매 눈탱이 방지 5계명까지. 로그인 없이 무료.">
+<meta name="author" content="하트니">
+<link rel="canonical" href="https://heartney.github.io/movein/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하트니 입주 클리닉">
+<meta property="og:title" content="신축 입주 시공비 정찰 계산기 · 정찰 범위로 먼저 확인">
+<meta property="og:description" content="사전점검 · 입주청소 · 줄눈 · 탄성코트 · 시스템에어컨. 2026년 12월 공개 가격표 기준 정찰 범위와 하자 체크리스트.">
+<meta property="og:url" content="https://heartney.github.io/movein/">
+<meta property="og:image" content="https://heartney.github.io/brand/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heartney 하트니 로고">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="신축 입주 시공비 정찰 계산기">
+<meta name="twitter:description" content="24·34·40평대 입주 시공비 정찰 범위 + 하자 체크리스트. 로그인 없이 무료.">
+<meta name="twitter:image" content="https://heartney.github.io/brand/og-image.png?v=3">
+<link rel="icon" href="/brand/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=3">
+<style>
+  :root{
+    color-scheme: light only;
+    --paper:#FFFCF5;
+    --paper-2:#FBF5E9;
+    --card:#FFFFFF;
+    --ink:#1A1714;
+    --ink-2:#57504A;
+    --ink-3:#8E8780;
+    --line:rgba(26,23,20,.10);
+    --line-2:rgba(26,23,20,.20);
+    --ac:#8A3B4A;
+    --ac-2:#B9526A;
+    --ac-soft:#FBEDF0;
+    --rose:#EE4B77;
+    --ok:#1F7A5C;
+    --ok-soft:#E4F3EC;
+    --warn:#B4791A;
+    --warn-soft:#FBF0D9;
+    --shadow:0 1px 0 rgba(26,23,20,.03), 0 12px 28px -18px rgba(26,23,20,.35);
+    --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    background:
+      radial-gradient(1100px 420px at 50% -200px, #FDEFF2 0%, rgba(253,239,242,0) 72%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15.5px;
+    line-height:1.62;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,p,ul,li,figure{margin:0}
+  ul{list-style:none;padding:0}
+  button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px 56px}
+
+  /* header */
+  header.top{padding:30px 0 8px;text-align:center}
+  img.mark{display:block;margin:0 auto 12px;width:58px;height:auto;filter:drop-shadow(0 8px 16px rgba(238,75,119,.14))}
+  .stamp{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+    background:var(--ac-soft);color:var(--ac);font-size:12.5px;font-weight:700;
+    border:1px solid rgba(138,59,74,.16);
+  }
+  .stamp .dot{width:6px;height:6px;border-radius:50%;background:var(--rose)}
+  h1.brand{font-family:var(--serif);font-size:clamp(26px,6.6vw,36px);line-height:1.28;margin:15px 0 10px;letter-spacing:-0.03em;font-weight:800;word-break:keep-all}
+  h1.brand em{font-style:normal;color:var(--ac)}
+  .sub{color:var(--ink-2);font-size:14.5px;line-height:1.68;margin:0 auto;max-width:520px;word-break:keep-all}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 0}
+  .badge{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .badge b{color:var(--ink)}
+
+  /* section */
+  .sec-head{display:flex;align-items:baseline;gap:9px;margin:34px 0 12px;padding:0 2px}
+  .sec-head h2{font-size:15.5px;font-weight:800;margin:0;letter-spacing:-0.01em}
+  .sec-head .num{font-size:11.5px;font-weight:800;color:var(--ac);border:1px solid rgba(138,59,74,.22);background:var(--ac-soft);border-radius:6px;padding:2px 7px}
+  .sec-head .note{margin-left:auto;font-size:12px;color:var(--ink-3);text-align:right}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px 16px}
+
+  /* calculator */
+  .size-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .size{position:relative;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);padding:11px 6px;text-align:center;transition:.14s}
+  .size strong{display:block;font-size:15px;font-weight:800;letter-spacing:-0.02em}
+  .size span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .size.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 10px 22px -14px rgba(138,59,74,.9)}
+  .size.on span{color:rgba(255,255,255,.8)}
+  .pick-label{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.04em;margin:0 0 8px;padding-left:2px}
+  .items{margin-top:16px;display:grid;gap:7px}
+  .item{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fff;transition:.14s}
+  .item .box{width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:12px;color:#fff;transition:.14s}
+  .item.on{border-color:rgba(138,59,74,.32);background:linear-gradient(180deg,#FFFDFD,#FFF8F9)}
+  .item.on .box{background:var(--ac);border-color:var(--ac)}
+  .item .nm{flex:1;min-width:0;font-size:14.5px;font-weight:700}
+  .item .nm small{display:block;font-weight:500;font-size:11.5px;color:var(--ink-3);margin-top:1px;letter-spacing:0}
+  .item .amt{font-size:12.5px;font-weight:800;color:var(--ac);white-space:nowrap}
+
+  .total{margin-top:16px;border-radius:16px;padding:16px;background:linear-gradient(160deg,#2A1B1F 0%,#442229 100%);color:#fff}
+  .total .lbl{font-size:12px;font-weight:700;color:rgba(255,255,255,.62);letter-spacing:.02em}
+  .total .big{font-size:clamp(24px,7vw,31px);font-weight:800;letter-spacing:-0.03em;margin:4px 0 2px;line-height:1.2}
+  .total .big span{font-size:15px;font-weight:700;color:rgba(255,255,255,.66)}
+  .total .split{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:rgba(255,255,255,.78)}
+  .total .split b{color:#fff;font-weight:800}
+
+  .fine{margin-top:13px;font-size:12px;color:var(--ink-3);line-height:1.7;word-break:keep-all}
+  .fine b{color:var(--ink-2)}
+
+  .alert{margin-top:14px;display:flex;gap:10px;background:var(--warn-soft);border:1px solid rgba(180,121,26,.2);border-radius:13px;padding:12px 13px;font-size:12.5px;color:#6B4A0F;line-height:1.65;word-break:keep-all}
+  .alert .ic{flex:0 0 auto;font-size:15px;line-height:1.3}
+
+  table.src{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;color:var(--ink-2)}
+  table.src th,table.src td{border-top:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top}
+  table.src th{color:var(--ink-3);font-weight:700;white-space:nowrap}
+  table.src td:last-child{text-align:right;white-space:nowrap;font-weight:700;color:var(--ink)}
+  details.more{margin-top:12px}
+  details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ac);list-style:none}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:" ＋";font-weight:700}
+  details.more[open] summary::after{content:" －"}
+
+  /* checklist */
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin:0 -18px 12px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tab .n{font-size:11px;font-weight:700;color:var(--ink-3);margin-left:4px}
+  .tab.on .n{color:rgba(255,255,255,.62)}
+  .cbar{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .track{flex:1;height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line)}
+  .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac-2),var(--rose));transition:width .25s}
+  .cbar .pct{font-size:12.5px;font-weight:800;color:var(--ac);min-width:74px;text-align:right}
+  .ck{display:flex;align-items:flex-start;gap:10px;padding:11px 2px;border-top:1px solid var(--line)}
+  .ck:first-child{border-top:0}
+  .ck .dot{flex:0 0 20px;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:11px;color:#fff}
+  .ck.on .dot{background:var(--ok);border-color:var(--ok)}
+  .ck .t{flex:1;font-size:14px;line-height:1.55;word-break:keep-all}
+  .ck .t small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .ck.on .t{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(26,23,20,.25)}
+  .ck.on .t small{text-decoration:none;color:var(--ink-3)}
+  .ck-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .ck-head h3{font-size:14.5px;font-weight:800}
+  .ck-head .hint{font-size:11.5px;color:var(--ink-3)}
+  .btn-reset{margin-top:14px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;font-weight:700;color:var(--ink-2);background:var(--paper-2)}
+
+  /* laws */
+  .laws{counter-reset:law;display:grid;gap:10px}
+  .law{position:relative;display:flex;gap:12px;padding:14px 14px 14px 13px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow)}
+  .law .no{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(150deg,var(--ac-2),var(--rose))}
+  .law b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-0.02em;word-break:keep-all}
+  .law p{font-size:13px;color:var(--ink-2);line-height:1.65;margin-top:4px;word-break:keep-all}
+  .law p em{font-style:normal;background:#FFF8B2;padding:0 2px;border-radius:3px}
+
+  /* CTA */
+  .cta{margin-top:10px;border-radius:18px;padding:20px 17px;background:linear-gradient(160deg,#FFF4F6 0%,#FFFCF7 60%);border:1px solid rgba(238,75,119,.22);box-shadow:var(--shadow)}
+  .cta .kicker{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ac);background:#fff;border:1px solid rgba(238,75,119,.24);border-radius:999px;padding:4px 10px}
+  .cta h3{font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:-0.02em;margin:10px 0 8px;word-break:keep-all}
+  .cta p{font-size:13.5px;color:var(--ink-2);line-height:1.68;word-break:keep-all}
+  .cta ul{margin:12px 0 0;display:grid;gap:5px}
+  .cta li{font-size:13px;color:var(--ink-2);padding-left:16px;position:relative;word-break:keep-all}
+  .cta li::before{content:"·";position:absolute;left:4px;color:var(--rose);font-weight:800}
+  a.mail{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;background:var(--ac);color:#fff;font-weight:800;font-size:15px;border-radius:13px;padding:14px;box-shadow:0 14px 26px -16px rgba(138,59,74,.9)}
+  a.mail:active{transform:scale(.995)}
+  .mail-sub{margin-top:9px;text-align:center;font-size:12px;color:var(--ink-3)}
+  .mail-sub a{border-bottom:1px solid var(--line-2);color:var(--ink-2);font-weight:600}
+
+  /* footer */
+  .foot{margin-top:32px;padding:18px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.75;text-align:center}
+  .disclaimer{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.7;text-align:left}
+  .top-link{display:inline-block;margin-top:14px;font-size:12px;color:var(--ink-3)}
+  @media (max-width:380px){
+    .item .amt{font-size:11.5px}
+    .size strong{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img class="mark" src="/brand/heartney-symbol-transparent.png?v=3" alt="Heartney 하트니" width="58" height="52">
+    <div class="stamp"><span class="dot"></span>로그인 없이 바로 쓰는 무료 도구</div>
+    <h1 class="brand">신축 입주 시공비<br><em>정찰 범위</em>로 먼저 확인</h1>
+    <p class="sub">
+      사전점검, 입주청소, 줄눈, 탄성코트, 시스템에어컨까지.<br>
+      업체마다 공개한 2026년 12월 가격표를 모아 <b>평수별 범위</b>로 만들었습니다.<br>
+      견적을 받기 전에, 이 숫자부터 보고 가세요.
+    </p>
+    <div class="badges">
+      <span class="badge"><b>5</b>개 항목</span>
+      <span class="badge">평수 <b>3</b>구간</span>
+      <span class="badge">하자 체크 <b>33</b>항목</span>
+      <span class="badge">회원가입 <b>0</b>초</span>
+    </div>
+  </header>
+
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>입주 시공비 정찰 범위 계산기</h2>
+    <span class="note">2026.12.14 공개가 기준</span>
+  </div>
+
+  <section class="card" id="calc">
+    <p class="pick-label">공급평수</p>
+    <div class="size-row" id="sizes">
+      <button class="size on" data-size="24"><strong>24평</strong><span>59㎡ · 25평형</span></button>
+      <button class="size" data-size="34"><strong>34평</strong><span>84㎡ · 34평형</span></button>
+      <button class="size" data-size="40"><strong>40평+</strong><span>100㎡ · 40평대</span></button>
+    </div>
+
+    <p class="pick-label" style="margin-top:18px">넣을 항목 (눌러서 빼고 더하세요)</p>
+    <div class="items" id="items"></div>
+
+    <div class="total" id="totalBox">
+      <div class="lbl">선택한 항목 합계 (정찰 범위)</div>
+      <div class="big" id="totalBig">–</div>
+      <div class="split">
+        <div>시공 4항목 <b id="sumNoAir">–</b></div>
+        <div>에어컨 <b id="sumAir">–</b></div>
+      </div>
+    </div>
+
+    <p class="fine">
+      금액은 <b>부가세 포함 공개가 기준</b>이고, 실제 견적은 확장 여부·베란다 수·오염도·자재 등급으로 달라집니다.
+      같은 항목인데 이 범위의 <b>1.5배를 넘는 견적</b>이 오면, 싸게 하겠다는 말보다 <b>무엇을 빼고 견적했는지</b>를 먼저 물어보세요.
+    </p>
+
+    <div class="alert">
+      <span class="ic">⚠︎</span>
+      <div>에어컨은 <b>기기값이 금액의 대부분</b>이라 업체 마진이 얇습니다. 그래서 “에어컨까지 20% 수수료”를 붙이는 중개는 현실에서 거의 없습니다. 중개 수수료가 붙는 자리는 <b>줄눈·탄성코트·새집증후군</b> 같은 시공 항목입니다.</div>
+    </div>
+
+    <details class="more">
+      <summary>이 금액은 어디서 나왔나 (출처 보기)</summary>
+      <table class="src">
+        <tr><th>사전점검</th><td>홈체크 34평 259,000·인투더하우스 188,000·반달 230,000</td><td>18.8~25.9만</td></tr>
+        <tr><th>입주청소</th><td>클린앤제이 34평 374,000·반달 평당 12,000·JL하우스 평당 11,000</td><td>37.4~47.0만</td></tr>
+        <tr><th>줄눈</th><td>JL하우스 욕실1곳 120,000+현관 50,000 / BIN A패키지 350,000</td><td>30~50만</td></tr>
+        <tr><th>탄성코트</th><td>JL하우스 3개소 400,000 / BIN 400,000 / 업계 34평 55~80만</td><td>40~70만</td></tr>
+        <tr><th>에어컨 4대</th><td>원에어 삼성 490만·자이언트 500만·BIN 530만 (LG 550~620만)</td><td>490~620만</td></tr>
+      </table>
+      <p class="fine">조사 기준일 2026년 12월 14일, 각 업체가 홈페이지에 공개한 2026년 요금표를 그대로 옮겼습니다. 공동구매가·단독가가 섞여 있어 <b>낮은 값은 공동구매, 높은 값은 단독</b>로 보시면 됩니다.</p>
+    </details>
+  </section>
+
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>사전점검 하자 체크리스트</h2>
+    <span class="note">방별로 터치 · 자동 저장</span>
+  </div>
+
+  <section>
+    <div class="tabs" id="tabs"></div>
+    <div class="card">
+      <div class="cbar">
+        <div class="track"><i id="bar"></i></div>
+        <div class="pct" id="pct">0 / 33</div>
+      </div>
+      <div class="ck-head">
+        <h3 id="roomTitle">현관</h3>
+        <span class="hint">발견하면 사진 먼저</span>
+      </div>
+      <div id="checks"></div>
+      <button class="btn-reset" id="resetCk">이 방 체크 지우기</button>
+    </div>
+    <p class="fine">
+      하자는 <b>발견 즉시 사진 + 위치(동·호·방)</b>를 남겨야 접수됩니다. 접수는 시공사 앱이나 입주지원센터로 하고,
+      사전점검 기간이 끝나면 <b>일반 하자보수</b>로 넘어가 처리 기간이 길어집니다.
+    </p>
+  </section>
+
+  <div class="sec-head">
+    <span class="num">03</span>
+    <h2>입주박람회·공구 눈탱이 방지 5계명</h2>
+    <span class="note">계약서 쓰기 전 5분</span>
+  </div>
+
+  <section class="laws">
+    <div class="law">
+      <div class="no">1</div>
+      <div>
+        <b>박람회장 가격표는 ‘할인가’지 ‘시장가’가 아니다</b>
+        <p>부스에서 받은 견적은 <em>그 자리에서 계약할 때의 가격</em>입니다. 나와서 24시간만 비교해도 같은 범위에 30% 낮은 견적이 나옵니다. 예약금을 걸었다면 <b>철회·환불 조건을 계약서에 적어 달라</b>고 그 자리에서 요구하세요.</p>
+      </div>
+    </div>
+    <div class="law">
+      <div class="no">2</div>
+      <div>
+        <b>“오늘만 이 가격”은 조건이 아니라 영업 문구다</b>
+        <p>비교표에 최소 세 줄을 같은 형식으로 적으세요. ① <em>범위</em>(욕실 몇 곳, 베란다 몇 개소) ② <em>자재 등급</em>(폴리우레아/케라폭시, 바이오세라믹/에어로젤) ③ <em>A/S 기간과 재시공 기준</em>. 이 세 줄이 비어 있으면 그 견적은 비교 대상이 아닙니다.</p>
+      </div>
+    </div>
+    <div class="law">
+      <div class="no">3</div>
+      <div>
+        <b>공구가는 ‘세대 수’가 조건이다</b>
+        <p>단지 공동구매는 <em>최소 참여 세대·마감일·미달 시 가격 인상</em> 조항이 붙습니다. 카페 공지 원문을 캡처해 두고, “미달되면 얼마인지”를 문자로 받아 두세요. 구두 약속은 남지 않습니다.</p>
+      </div>
+    </div>
+    <div class="law">
+      <div class="no">4</div>
+      <div>
+        <b>줄눈은 “백시멘트 완전 제거”인지 물어라</b>
+        <p>표면만 갈아내고 덧바르면 1년 안에 들뜨고 변색됩니다. 시공 <em>전·후 사진</em>을 받고, 백시멘트 제거 방식과 <em>폴리우레아인지 케라폭시인지</em>를 계약서에 적으세요. 이 한 줄로 가격 차이가 설명됩니다.</p>
+      </div>
+    </div>
+    <div class="law">
+      <div class="no">5</div>
+      <div>
+        <b>돈은 ‘검수 후’에 낸다</b>
+        <p>완료 사진과 현장 확인 뒤 잔금. 계좌이체 영수증, <em>현금영수증·세금계산서 발행 여부</em>를 미리 정하세요. 입금 계좌 예금주가 상호와 다르면 계약 상대를 다시 확인해야 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <span class="num">04</span>
+    <h2>같은 조건 3곳, 정찰 비교 견적</h2>
+    <span class="note">이메일 한 통</span>
+  </div>
+
+  <section class="cta">
+    <span class="kicker">정찰 비교 견적</span>
+    <h3>내 단지·평형으로<br>세 곳 견적을 같은 표에 놓아 드립니다</h3>
+    <p>
+      위 계산기에서 나온 범위를 기준으로, 같은 범위·같은 자재 등급으로 받은 견적만 나란히 정리합니다.
+      어디가 싸고 어디가 빠졌는지 숫자로 보이게 만들어 드립니다.
+    </p>
+    <ul>
+      <li>단지 · 평형 · 입주(사전점검) 예정일만 적어 보내시면 됩니다</li>
+      <li>원하는 항목만 골라도 됩니다 (청소만, 줄눈만, 에어컨만)</li>
+      <li>비용은 없습니다. 견적 비교표와 확인 질문지만 받아 가세요</li>
+    </ul>
+    <a class="mail" id="mailBtn" href="mailto:doraemon028@naver.com">견적 비교 요청하기</a>
+    <p class="mail-sub">또는 <a href="mailto:doraemon028@naver.com">doraemon028@naver.com</a> 으로 바로 보내기</p>
+  </section>
+
+  <div class="foot">
+    <div>하트니 입주 클리닉 · 신축 입주 준비 도구</div>
+    <div class="disclaimer">
+      이 페이지의 금액은 2026년 12월 14일 기준으로 업체가 공개한 가격표와 공개 견적 사례를 정리한 <b>참고 범위</b>이며,
+      특정 업체의 확정 견적이나 최저가 보장이 아닙니다. 현장 조건(확장·베란다 수·오염도·자재·층수)에 따라 달라지고,
+      계약과 판단의 책임은 이용자에게 있습니다. 하자 판정과 보수 책임은 시공사와 관계 법령 기준을 따릅니다.
+    </div>
+    <a class="top-link" href="https://heartney.github.io/">© 2026 하트니 도구 연구소</a>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 01 계산기 데이터 ───────────────────────────────── */
+  var PRICE = {
+    "24": {
+      label: "24평 (전용 59㎡)",
+      inspect: {n:"사전점검", s:"육안+장비, 보고서 포함", min:158000, max:259000},
+      clean:   {n:"입주청소", s:"신축 공실 · 공급평수 기준", min:264000, max:380000},
+      grout:   {n:"줄눈", s:"욕실 2 + 현관 · 폴리우레아", min:200000, max:350000},
+      coat:    {n:"탄성코트", s:"베란다·세탁실·대피 3개소", min:350000, max:550000},
+      air:     {n:"시스템에어컨 3대", s:"거실+방2 · 기기+설치", min:4100000, max:4900000}
+    },
+    "34": {
+      label: "34평 (전용 84㎡)",
+      inspect: {n:"사전점검", s:"육안+장비, 보고서 포함", min:188000, max:259000},
+      clean:   {n:"입주청소", s:"신축 공실 · 공급평수 기준", min:374000, max:470000},
+      grout:   {n:"줄눈", s:"욕실 2 + 현관 · 폴리우레아", min:300000, max:500000},
+      coat:    {n:"탄성코트", s:"베란다·세탁실·대피 3개소", min:400000, max:700000},
+      air:     {n:"시스템에어컨 4대", s:"거실+방3 · 기기+설치", min:4900000, max:6200000}
+    },
+    "40": {
+      label: "40평+ (전용 100㎡)",
+      inspect: {n:"사전점검", s:"육안+장비, 보고서 포함", min:208000, max:320000},
+      clean:   {n:"입주청소", s:"신축 공실 · 공급평수 기준", min:440000, max:620000},
+      grout:   {n:"줄눈", s:"욕실 2 + 현관 · 폴리우레아", min:400000, max:600000},
+      coat:    {n:"탄성코트", s:"베란다·세탁실·대피 3개소", min:500000, max:850000},
+      air:     {n:"시스템에어컨 5대", s:"거실+방4 · 기기+설치", min:6500000, max:7900000}
+    }
+  };
+  var KEYS = ["inspect","clean","grout","coat","air"];
+  var picked = {inspect:true, clean:true, grout:true, coat:true, air:true};
+  var size = "24";
+
+  function won(v){
+    var m = v/10000;
+    var s = (m >= 100) ? Math.round(m) : Math.round(m*10)/10;
+    return s.toLocaleString("ko-KR") + "만";
+  }
+  function wonShort(v){
+    if (v >= 100000000) return (v/100000000).toFixed(1).replace(/\.0$/,"") + "억";
+    return won(v);
+  }
+  function rangeText(a,b){ return wonShort(a) + " ~ " + wonShort(b) + "원"; }
+
+  var itemsEl = document.getElementById("items");
+  function renderItems(){
+    var d = PRICE[size];
+    itemsEl.innerHTML = KEYS.map(function(k){
+      var it = d[k];
+      return '<button class="item'+(picked[k]?" on":"")+'" data-k="'+k+'">'
+        + '<span class="box">'+(picked[k]?"✓":"")+'</span>'
+        + '<span class="nm">'+it.n+'<small>'+it.s+'</small></span>'
+        + '<span class="amt">'+won(it.min)+'~'+won(it.max)+'</span>'
+        + '</button>';
+    }).join("");
+    itemsEl.querySelectorAll(".item").forEach(function(b){
+      b.addEventListener("click", function(){
+        var k = b.dataset.k;
+        picked[k] = !picked[k];
+        renderItems(); renderTotal();
+      });
+    });
+  }
+
+  function renderTotal(){
+    var d = PRICE[size], lo = 0, hi = 0, alo = 0, ahi = 0, n = 0;
+    KEYS.forEach(function(k){
+      if (!picked[k]) return;
+      n++;
+      if (k === "air"){ alo += d.air.min; ahi += d.air.max; }
+      else { lo += d[k].min; hi += d[k].max; }
+    });
+    var big = document.getElementById("totalBig");
+    if (n === 0){ big.innerHTML = "항목을 골라 주세요"; }
+    else { big.innerHTML = wonShort(lo) + " <span>~</span> " + wonShort(hi + ahi) + "<span>원</span>"; }
+    document.getElementById("sumNoAir").textContent = (lo? wonShort(lo)+"~"+wonShort(hi) : "–");
+    document.getElementById("sumAir").textContent = (picked.air ? "포함" : "제외");
+  }
+
+  document.querySelectorAll("#sizes .size").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#sizes .size").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      size = b.dataset.size;
+      renderItems(); renderTotal();
+    });
+  });
+
+  /* ── 02 체크리스트 ──────────────────────────────────── */
+  var ROOMS = [
+    {id:"entry", name:"현관", items:[
+      ["도어 개폐·잠금·유격","닫힘 각도, 자동잠금, 손잡이 흔들림"],
+      ["도어락 지문·번호 작동","등록 후 실제 열림까지"],
+      ["신발장 문·서랍·내부 마감","경첩 유격, 안쪽 시트지 들뜸"],
+      ["현관 바닥 타일 들뜸","타진봉으로 네 귀퉁이 두드리기"],
+      ["몰딩·걸레받이 들뜸·틈","문 옆·모서리 위주"],
+      ["현관 조명·센서등","점등, 센서 반응"]
+    ]},
+    {id:"living", name:"거실", items:[
+      ["벽지 들뜸·오염·이음새","창 주변·모서리·콘센트 주변"],
+      ["마루 들뜸·찍힘·단차","걸어 보며 소리·흔들림"],
+      ["바닥 수평(레이저 기준)","문틀과 마루 사이 들뜸"],
+      ["콘센트 접지·전압","접지 테스터로 확인"],
+      ["중문 개폐·수평·잠금","자동 닫힘 포함"],
+      ["조명 스위치·분전반","차단기 라벨, 누전차단기 시험"],
+      ["창호 기밀·개폐·잠금","고층은 기밀성 특히"]
+    ]},
+    {id:"kitchen", name:"주방", items:[
+      ["싱크대 상판 이음새","벌어짐, 코킹 상태"],
+      ["수전·배수 누수·배수 속도","급수 3분, 배수 넘침 여부"],
+      ["후드 작동·소음·배기","최대 세기에서 진동"],
+      ["붙박이장·서랍 수평·레일","문 높이 단차"],
+      ["타일 들뜸·백시멘트 상태","상판 아래·가스대 주변"],
+      ["식기세척기·정수기 배관 자리","마감 캡, 누수 흔적"]
+    ]},
+    {id:"bath", name:"욕실", items:[
+      ["타일 줄눈 균일·코킹","줄눈 폭, 실리콘 눌림"],
+      ["바닥 배수구 경사·속도","물 2L 부어 확인"],
+      ["수전·샤워기 수압·누수","온수까지"],
+      ["환풍기 작동·소음","역풍 방지 댐퍼"],
+      ["액세서리 수평·고정","수건걸이·휴지걸이 흔들림"],
+      ["젠다이·거울 실리콘 마감","물 고임, 곰팡이 시작점"],
+      ["타일 들뜸(벽)","샤워부스·욕조 주변"]
+    ]},
+    {id:"balcony", name:"발코니·세탁실", items:[
+      ["창호 기밀·개폐·방충망","잠금장치, 방충망 찢김"],
+      ["대피공간 문·사다리","개폐, 잠금 해제"],
+      ["결로·단열 흔적","열화상으로 모서리 확인"],
+      ["세탁기 급수·배수·전원","배수구 역류"],
+      ["바닥 방수·배수 경사","물 고임"],
+      ["실외기실 배관·전원","에어컨 배관 자리 마감"]
+    ]},
+    {id:"etc", name:"공용·기타", items:[
+      ["엘리베이터·계단 마감","승강기 소음, 계단 논슬립"],
+      ["주차장·입주지원센터 동선","주차 등록 절차"],
+      ["우편함·택배함 작동","비밀번호 설정"],
+      ["공기질(라돈·포름알데히드)","측정 수치 보고서 기재"],
+      ["연수기·정수 필터 상태","교체 시기"]
+    ]}
+  ];
+  var TOTAL = ROOMS.reduce(function(a,r){ return a + r.items.length; }, 0);
+  var KEY = "heartney_movein_ck_v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ state = {}; }
+  var curRoom = ROOMS[0].id;
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function isOn(id, i){ return !!(state[id] && state[id].indexOf(i) > -1); }
+  function toggle(id, i){
+    state[id] = state[id] || [];
+    var p = state[id].indexOf(i);
+    if (p > -1) state[id].splice(p,1); else state[id].push(i);
+    save();
+  }
+
+  var tabsEl = document.getElementById("tabs");
+  function renderTabs(){
+    tabsEl.innerHTML = ROOMS.map(function(r){
+      var done = (state[r.id] || []).length;
+      return '<button class="tab'+(r.id === curRoom ? " on" : "")+'" data-r="'+r.id+'">'
+        + r.name + '<span class="n">'+done+'/'+r.items.length+'</span></button>';
+    }).join("");
+    tabsEl.querySelectorAll(".tab").forEach(function(b){
+      b.addEventListener("click", function(){ curRoom = b.dataset.r; renderTabs(); renderRoom(); });
+    });
+  }
+
+  function renderRoom(){
+    var room = ROOMS.filter(function(r){ return r.id === curRoom; })[0];
+    document.getElementById("roomTitle").textContent = room.name;
+    document.getElementById("checks").innerHTML = room.items.map(function(it, i){
+      var on = isOn(room.id, i);
+      return '<button class="ck'+(on ? " on" : "")+'" data-i="'+i+'">'
+        + '<span class="dot">'+(on ? "✓" : "")+'</span>'
+        + '<span class="t">'+it[0]+'<small>'+it[1]+'</small></span></button>';
+    }).join("");
+    document.getElementById("checks").querySelectorAll(".ck").forEach(function(b){
+      b.addEventListener("click", function(){
+        toggle(room.id, parseInt(b.dataset.i, 10));
+        renderRoom(); renderTabs(); renderBar();
+      });
+    });
+  }
+
+  function renderBar(){
+    var done = 0;
+    ROOMS.forEach(function(r){ done += (state[r.id] || []).length; });
+    document.getElementById("bar").style.width = Math.round(done / TOTAL * 100) + "%";
+    document.getElementById("pct").textContent = done + " / " + TOTAL;
+  }
+
+  document.getElementById("resetCk").addEventListener("click", function(){
+    state[curRoom] = [];
+    save(); renderRoom(); renderTabs(); renderBar();
+  });
+
+  /* ── 04 메일 본문 자동 작성 ─────────────────────────── */
+  var mailBtn = document.getElementById("mailBtn");
+  function buildMail(){
+    var d = PRICE[size];
+    var lines = [];
+    lines.push("안녕하세요. 입주 시공 정찰 비교 견적을 요청합니다.");
+    lines.push("");
+    lines.push("1) 단지명 / 동·호:");
+    lines.push("2) 공급평수: " + d.label);
+    lines.push("3) 입주예정일 또는 사전점검일:");
+    lines.push("4) 원하는 항목: " + (KEYS.filter(function(k){return picked[k];}).map(function(k){return d[k].n;}).join(", ") || "상담 후 결정"));
+    lines.push("5) 확장 여부 / 남은 베란다 수:");
+    lines.push("6) 연락 가능한 시간:");
+    lines.push("");
+    lines.push("계산기에서 확인한 정찰 범위는 아래와 같습니다.");
+    KEYS.forEach(function(k){
+      if (!picked[k]) return;
+      lines.push("- " + d[k].n + ": " + rangeText(d[k].min, d[k].max));
+    });
+    lines.push("");
+    lines.push("같은 범위·같은 자재 등급으로 3곳 견적을 비교할 수 있게 정리해 주시면 감사하겠습니다.");
+    return lines;
+  }
+  function syncMail(){
+    var subject = "[입주 시공 견적] " + PRICE[size].label + " · 단지명 기재";
+    var body = buildMail().join("\n");
+    mailBtn.href = "mailto:doraemon028@naver.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  /* ── init ──────────────────────────────────────────── */
+  renderItems(); renderTotal(); renderTabs(); renderRoom(); renderBar(); syncMail();
+  itemsEl.addEventListener("click", syncMail);
+  document.querySelectorAll("#sizes .size").forEach(function(b){ b.addEventListener("click", syncMail); });
+})();
+</script>
+</body>
+</html>
