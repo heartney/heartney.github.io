@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F6F1E6">
 <meta name="color-scheme" content="light only">
-<title>관계 위험도 체크리스트 · 부부 이혼부터 직장 퇴사까지 1분</title>
-<meta name="description" content="부부 가상 이혼, 연인 손절, 직장 퇴사까지. 관계별로 10문항만 체크하면 위험도 %와 유형, 대화 처방전 3줄이 바로 나옵니다. 단톡방에 돌려보는 현실 디테일 문항, 로그인 없이 무료.">
+<title>관계 위험도 체크리스트 · 부부 이혼부터 직장 퇴사까지 2분</title>
+<meta name="description" content="부부 가상 이혼, 연인 손절, 직장 퇴사까지. 관계별로 12문항만 체크하면 위험도 %와 유형, 대화 처방전 3줄이 바로 나옵니다. 단톡방에 돌려보는 현실 디테일 문항, 로그인 없이 무료.">
 <meta name="author" content="하트니">
 <link rel="canonical" href="https://heartney.github.io/checklist/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하트니 관계 위험도 연구소">
 <meta property="og:title" content="관계 위험도 체크리스트 · 30초 자기점검">
-<meta property="og:description" content="부부 이혼 · 연인 손절 · 직장 퇴사. 10문항 체크하면 위험도 %와 유형, 대화 처방전이 나옵니다.">
+<meta property="og:description" content="부부 이혼 · 연인 손절 · 직장 퇴사. 12문항 체크하면 위험도 %와 유형, 대화 처방전이 나옵니다.">
 <meta property="og:url" content="https://heartney.github.io/checklist/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="관계 위험도 체크리스트">
@@ -251,6 +251,37 @@
   .invbox.off .ibh{color:#B5342C}
   .invbox .ibd{margin-top:5px;font-size:12.5px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
 
+  /* ── 둘의 온도차 ──────────────────── */
+  .glede{margin-top:9px;font-size:12.5px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+  .gaprow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;align-items:center}
+  .gaprow input{
+    width:100%;height:44px;border-radius:10px;border:1px solid var(--line-2);background:var(--paper);
+    padding:0 12px;font-size:14px;font-weight:700;color:var(--ink);font-family:inherit;
+    -moz-appearance:textfield;
+  }
+  .gaprow input::-webkit-outer-spin-button,.gaprow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .gaprow input::placeholder{color:var(--ink-4);font-weight:600}
+  .gaprow .btn{width:auto;height:44px;padding:0 16px;box-shadow:none;font-size:14px}
+  .gapbox{margin-top:12px;padding:13px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+  .gapbox .gv{font-size:12.5px;font-weight:800;color:var(--ink-3)}
+  .gapbox .gd{margin-top:3px;font-size:26px;font-weight:900;letter-spacing:-0.03em;color:var(--ac)}
+  .gapbox .gl{margin-top:6px;font-size:13px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+  .gapbox .gn{margin-top:7px;font-size:12px;font-weight:700;color:var(--ink-3);line-height:1.6}
+  .gapbtn{margin-top:9px}
+
+  /* ── 유료 처방전 카드 ─────────────── */
+  .paidcard{
+    display:block;margin-top:16px;padding:14px;border-radius:12px;
+    border:1px solid var(--ac-line);background:var(--ac-soft);
+  }
+  .paidcard .pc-tag{
+    display:inline-block;font-size:10px;font-weight:900;letter-spacing:.06em;
+    color:#fff;background:var(--ac);border-radius:5px;padding:2px 7px;
+  }
+  .paidcard strong{display:block;margin-top:9px;font-size:14.5px;font-weight:800;line-height:1.45;letter-spacing:-0.01em;word-break:keep-all}
+  .paidcard .pc-sub{display:block;margin-top:5px;font-size:12px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+  .paidcard .pc-go{display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--ac)}
+
   .sec{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
   .sec h3{
     display:flex;align-items:center;gap:7px;
@@ -421,7 +452,7 @@ var SHEETS = [
     intro: {
       hook: "우리 부부, 남은 건\n<em>정</em>인가 <em>습관</em>인가",
       lede: "이건 이혼 상담이 아니라 단톡방용입니다. 진짜 이혼하는 부부는 이런 거 안 봅니다. 아직 긴가민가해서 새벽에 혼자 검색해 본 사람이 맞는 자리예요.",
-      chips: ["10문항", "1분", "기록 안 남음", "결과 바로"]
+      chips: ["12문항", "2분", "기록 안 남음", "결과 바로"]
     },
     qhead: "솔직하게, 몇 개나 찔리나요",
     questions: [
@@ -430,8 +461,10 @@ var SHEETS = [
       { t: "로또 1등 시나리오에 '배우자한테 말 안 함'이 들어 있다.", w: 1 },
       { t: "숨소리, 쩝쩝거리는 소리, 젓가락 부딪히는 소리 중 하나는 요즘 진짜 못 듣겠다.", w: 2 },
       { t: "배우자가 아프다고 하면 '어디 아파'보다 '저녁은?'이 먼저 나온다.", w: 2 },
-      { t: "배우자 폰이 울리면, 누가 보낸 건지 궁금하기보다 짜증이 먼저 올라온다.", w: 2 },
-      { t: "주말에 둘만 집에 있으면, 분리수거를 두 번에 나눠 내러 나간다.", w: 2 },
+      { t: "생활비·육아 분담 얘기만 나오면 '또 그 얘기' 싶고, 결론은 늘 제자리다.", w: 2 },
+      { t: "시댁·처가 단톡방은 알림을 꺼 뒀고, 읽고도 답을 안 한 게 몇 번이다.", w: 2 },
+      { t: "배우자 카톡 답장이 두 시간 걸려도 예전처럼 서운하지 않다.", w: 1 },
+      { t: "주말에 각자 일정 정하고, 하루 종일 서로 안 건드리면 편하다.", w: 1 },
       { t: "배우자 흉은 친정·시댁보다 친구 단톡방이나 익명 게시판에 더 길게 쓴다.", w: 2 },
       { t: "배우자가 모르는 돈이 있고, 그게 걸리면 큰일 난다고 생각한다.", w: 3 },
       { t: "싸우다 '내가 왜 이 사람이랑'까지 말이 올라왔다가, 한숨으로 끝낸 적 있다.", w: 3 }
@@ -502,8 +535,8 @@ var SHEETS = [
     accentLine: "#F3D3DC",
     intro: {
       hook: "이 사람이랑\n<em>올해</em>도 사귈까",
-      lede: "헤어질 결심은 한 번에 오지 않습니다. '오늘은 그냥 귀찮은 날'이 3주째 이어졌다면, 그게 이미 답입니다. 10개 중 몇 개나 해당되는지 보세요.",
-      chips: ["10문항", "1분", "기록 안 남음", "결과 바로"]
+      lede: "헤어질 결심은 한 번에 오지 않습니다. '오늘은 그냥 귀찮은 날'이 3주째 이어졌다면, 그게 이미 답입니다. 12개 중 몇 개나 해당되는지 보세요.",
+      chips: ["12문항", "2분", "기록 안 남음", "결과 바로"]
     },
     qhead: "요즘 내 연애, 몇 개나 찔리나요",
     questions: [
@@ -513,16 +546,24 @@ var SHEETS = [
       { t: "맛있는 거 먹자고 하면, 설렘보다 돈·시간 계산이 먼저 난다.", w: 2 },
       { t: "길에서 괜찮은 사람을 보면 '나 아직 시장에서 먹히나' 계산부터 한다.", w: 1 },
       { t: "서운해도 말하면 30분 더 얘기해야 해서, 그냥 '응 알았어' 하고 닫는다.", w: 2 },
-      { t: "친구들 앞에서 이 사람 칭찬은 안 하고, 하소연만 늘었다.", w: 2 },
       { t: "결혼이나 내년 계획 얘기가 나오면, 화제를 자연스럽게 돌린다.", w: 3 },
       { t: "맞춤법, 젓가락질, 옷 취향 중 하나가 요즘 유난히 눈에 거슬린다.", w: 1 },
-      { t: "'헤어지자'를 내가 말하면 나쁜 사람이 될 것 같아서, 상대가 먼저 지치길 기다린다.", w: 3 }
+      { t: "'헤어지자'를 내가 말하면 나쁜 사람이 될 것 같아서, 상대가 먼저 지치길 기다린다.", w: 3 },
+      { t: "답장이 늦어도 화가 안 나고, 그 시간에 내 일이 굴러가서 좋다.", w: 1 },
+      { t: "전 연인 얘기가 나오면 '그때는 안 이랬는데' 하고 비교하게 된다.", w: 2 },
+      { t: "상대 친구·회사 사람들 만나는 약속은 이유를 만들어 미룬다.", w: 2 }
     ],
     last: {
       t: "이 사람이 다치는 꿈을 꾸고 식은땀을 흘린 적이, 최근 석 달 안에 있다.",
       w: 3,
       on: "싫어하는 게 아니라 지친 겁니다. 지친 마음은 쉬면 돌아옵니다. 미움은 안 돌아오지만요.",
       off: "최근 석 달, 이 사람이 다쳐도 담담할 것 같다면. 그게 지금 온도입니다. 설렘이 없는 건 괜찮아도, 걱정이 없는 건 다릅니다."
+    },
+    paid: {
+      tag: "1,000P 처방전",
+      title: "상대 성향별 속마음 + 복붙 카톡 멘트 25선",
+      sub: "권태기·읽씹·약속 상황별 멘트, 상대 5유형별 공략과 보내기 전 3초 체크",
+      url: "https://www.postype.com/@heartney20/post/23860855?utm_source=heartney_web&utm_medium=cta&utm_campaign=checklist_2&utm_content=result_paid"
     },
     bands: [
       {
@@ -584,7 +625,7 @@ var SHEETS = [
     intro: {
       hook: "이 회사,\n<em>내년</em>에도 다닐까",
       lede: "사람을 그만두게 하는 건 업무량이 아니라, 회사 근처에 도착했을 때 드는 그 기분입니다. 아침에 몸이 먼저 아는 걸, 이제 숫자로 확인해 보세요.",
-      chips: ["10문항", "1분", "기록 안 남음", "결과 바로"]
+      chips: ["12문항", "2분", "기록 안 남음", "결과 바로"]
     },
     qhead: "요즘 출근, 몇 개나 찔리나요",
     questions: [
@@ -597,7 +638,9 @@ var SHEETS = [
       { t: "회식에서 잔에 입만 대는 척하고, 안주만 먹는다.", w: 1 },
       { t: "내 성과가 남의 것처럼 정리되는 걸 보고, 밤에 이불을 발로 찼다.", w: 2 },
       { t: "연차 쓸 때 이유를 지어내느라, 하루 전날 밤을 다 쓴다.", w: 1 },
-      { t: "휴대폰 메모에 사직서 초안이 있다. 세 번은 고쳤다.", w: 2 }
+      { t: "휴대폰 메모에 사직서 초안이 있다. 세 번은 고쳤다.", w: 2 },
+      { t: "회사 사람 단톡보다 퇴사한 사람들 단톡이 더 재밌고, 거기서 회사 얘기를 푼다.", w: 2 },
+      { t: "주말에 회사 사람 얼굴이 꿈에 나와서 깬 적이 있다.", w: 2 }
     ],
     last: {
       t: "다른 데서 같은 돈을 준대도, 여기 남을 이유를 하나는 말할 수 있다.",
@@ -867,6 +910,25 @@ var SHEETS = [
         '<p>' + esc(pair[1]) + '</p></div></li>';
     }).join("");
 
+    var paidBlock = "";
+    if (s.paid){
+      paidBlock = '<a class="paidcard" href="' + s.paid.url + '" target="_blank" rel="noopener" data-act="paid">' +
+        '<span class="pc-tag">' + esc(s.paid.tag) + '</span>' +
+        '<strong>' + esc(s.paid.title) + '</strong>' +
+        '<span class="pc-sub">' + esc(s.paid.sub) + '</span>' +
+        '<span class="pc-go">포스타입에서 열람하기 →</span>' +
+      '</a>';
+    }
+
+    var gapBlock = '<div class="sec"><h3>둘의 온도차<small>같은 검사, 두 사람</small></h3>' +
+      '<p class="glede">이 검사를 상대도 하면, 숫자 두 개로 이 관계가 보입니다. 상대가 낸 결과(%)만 넣어 보세요.</p>' +
+      '<div class="gaprow"><input id="gpct" type="number" inputmode="numeric" min="0" max="100" placeholder="상대 결과 %" aria-label="상대 결과 퍼센트">' +
+        '<button class="btn" data-act="gap">비교</button></div>' +
+      '<div id="gapbox" hidden></div>' +
+      '<button class="btn ghost gapbtn" data-act="send">상대에게 검사 링크 보내기</button>' +
+      '<p class="micro" style="text-align:left">상대는 링크로 같은 검사를 하고, 나온 숫자만 알려 주면 됩니다.</p>' +
+    '</div>';
+
     return '<div class="view">' +
       '<div class="tagline">' + s.no + '호 · ' + esc(s.tab) + '</div>' +
       '<div class="vlabel">위험도</div>' +
@@ -890,6 +952,9 @@ var SHEETS = [
         '</div>' +
         (band.foot ? '<p class="notefoot">' + esc(band.foot) + '</p>' : '') +
       '</div>' +
+
+      paidBlock +
+      gapBlock +
 
       '<div class="share"><h3 style="font-size:12px;font-weight:800;letter-spacing:.02em">공유 카드 만들기</h3>' +
         '<div class="share-btns">' +
@@ -1030,7 +1095,7 @@ var SHEETS = [
     x.strokeStyle = "rgba(23,20,16,0.14)"; x.lineWidth = 1.4;
     x.beginPath(); x.moveTo(M, 1214); x.lineTo(W - M, 1214); x.stroke();
     x.fillStyle = "#8F8776"; x.font = F(600, 24);
-    x.fillText("10문항 중 " + r.checked + "개 찔림" + (r.inv ? " · 마지막 한 칸 남음" : " · 마지막 한 칸 비어 있음"), M, 1258);
+    x.fillText(s.questions.length + "문항 중 " + r.checked + "개 찔림" + (r.inv ? " · 마지막 한 칸 남음" : " · 마지막 한 칸 비어 있음"), M, 1258);
     x.fillStyle = "#171410"; x.font = F(800, 27);
     x.fillText("heartney.github.io/checklist", M, 1300);
     x.textAlign = "right";
@@ -1124,6 +1189,46 @@ var SHEETS = [
     safeHit("link_" + s.no);
   }
 
+  /* ── 둘의 온도차 ── */
+  function showGap(i){
+    var inp = document.getElementById("gpct");
+    var box = document.getElementById("gapbox");
+    if (!inp || !box) return;
+    var raw = String(inp.value).trim();
+    var v = parseInt(raw, 10);
+    if (raw === "" || isNaN(v) || v < 0 || v > 100){
+      toast("0~100 사이 숫자를 넣어 주세요");
+      try{ inp.focus(); }catch(e){}
+      return;
+    }
+    var mine = calc(i).pct, diff = Math.abs(mine - v), line, note;
+    if (diff <= 7) line = "거의 같은 온도입니다. 지금은 다툴 일이 아니라, 이 온도를 기록해 둘 때입니다.";
+    else if (diff <= 20) line = "한 사람이 반 발짝 앞서 있습니다. 이 정도 차이는 대화 한 번이면 좁혀집니다.";
+    else if (diff <= 40) line = "한 명은 '좀 이상하다'를 느끼고, 한 명은 '원래 그렇다'고 답할 차이입니다.";
+    else line = "같은 집에 살아도 다른 영화를 보고 있습니다. 이 정도면 숫자보다 대화가 먼저입니다.";
+    if (mine > v) note = "먼저 말을 꺼내야 하는 쪽은 나입니다.";
+    else if (mine < v) note = "상대는 나보다 더 신호를 보내고 있었을 수 있습니다. 답은 이미 상대 쪽에 있습니다.";
+    else note = "오늘은 두 사람이 정확히 같은 자리에 있습니다. 이 숫자를 기억해 두세요.";
+    box.className = "gapbox";
+    box.innerHTML = '<div class="gv">나 ' + mine + '% · 상대 ' + v + '%</div>' +
+      '<div class="gd">' + diff + '도 차이</div>' +
+      '<p class="gl">' + esc(line) + '</p>' +
+      '<p class="gn">' + esc(note) + '</p>';
+    box.hidden = false;
+    safeHit("gap_" + SHEETS[i].no);
+  }
+  function sendToPartner(i){
+    var r = calc(i), s = SHEETS[i];
+    var url = location.origin + location.pathname + "#" + s.no;
+    var text = "나 관계 위험도 " + r.pct + "% · " + r.band.name + " 나왔어. 너도 해봐";
+    var fallback = function(){ copyText(text + "\n" + url, "복사했어요. 붙여넣기만 하세요"); };
+    try{
+      if (navigator.share) navigator.share({ title: "관계 위험도 체크리스트", text: text, url: url }).catch(function(){});
+      else fallback();
+    }catch(e){ fallback(); }
+    safeHit("send_" + s.no);
+  }
+
   /* ── 이벤트 ── */
   sheetsEl.addEventListener("click", function(e){
     var b = e.target.closest(".sheet");
@@ -1182,6 +1287,9 @@ var SHEETS = [
       if (act.dataset.act === "save") saveCard();
       else if (act.dataset.act === "share") shareCard();
       else if (act.dataset.act === "copylink") copyLink();
+      else if (act.dataset.act === "gap") showGap(cur);
+      else if (act.dataset.act === "send") sendToPartner(cur);
+      else if (act.dataset.act === "paid") safeHit("paid_" + SHEETS[cur].no);
       return;
     }
 
@@ -1239,7 +1347,7 @@ var SHEETS = [
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"관계 위험도 체크리스트","url":"https://heartney.github.io/checklist/","description":"부부 가상 이혼, 연인 손절, 직장 퇴사 위험도를 10문항으로 체크하는 관계 위험도 자기점검 도구.","inLanguage":"ko","author":{"@type":"Person","name":"하트니"},"isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"WebPage","name":"관계 위험도 체크리스트","url":"https://heartney.github.io/checklist/","description":"부부 가상 이혼, 연인 손절, 직장 퇴사 위험도를 12문항으로 체크하는 관계 위험도 자기점검 도구.","inLanguage":"ko","author":{"@type":"Person","name":"하트니"},"isAccessibleForFree":true}
 </script>
 </body>
 </html>
