@@ -576,7 +576,7 @@ select:focus{outline:2px solid var(--acc-b);outline-offset:1px}
     <div class="card paid" id="paidcard">
       <div class="pt2">포스타입 · 1,000P</div>
       <h3>2027 정미년,<br>달마다 뭘 해야 하는지까지</h3>
-      <p class="pd">이 앱은 <b>밀 달·조심할 달까지만</b> 무료로 보여드립니다. 유료 리포트는 일간 10종 × 12개월 120칸에 달마다 할 일을 적어 두었습니다.</p>
+      <p class="pd">이 앱은 달마다 <b>한 줄까지</b> 무료로 보여드립니다. 유료 리포트는 일간 10종 × 12개월 120칸에 그달 할 일과 피할 일을 문장으로 적어 두었습니다.</p>
       <div class="bullets">
         <div>일간 10종 × 2027년 12개월, 120칸 캘린더</div>
         <div>일간별 재물 기회달 · 주의달 · 이직 이동달</div>
@@ -1349,7 +1349,7 @@ const DIAG={
   hall:{title:'원국을 먼저 보겠습니다',
    lead:'일간 {stemH}({stem}), 오행으로는 {elH}({el})이시고, 다섯 기운 가운데 {domJ} {domN}개로 가장 두껍습니다. 이 구조를 명리에서는 {gname} 과다라 부릅니다. 월지 {mBrH}({mBrK})에 앉아 있어 조직 안에서 인정받는 방식이 이미 몸에 배어 있고, 그래서 지금의 답답함은 실력이 아니라 <b>자리의 문제</b>일 가능성이 큽니다.',
    facts:[['지금 운','{yy26}년 {tg26}의 해입니다. {tg26w} 2027년({yy27}) {tg27}의 해는 {tg27w}'],
-          ['대운','지금은 {daeunH} 대운, {daeunTG} 구간({daeunFrom}~{daeunTo}세)입니다. {daeunLine}'],
+          ['대운','지금은 {daeunH} 대운({daeunFrom}~{daeunTo}세), {daeunTG} 구간입니다. 이 10년은 {daeunLine}입니다.'],
           ['문','열리는 달은 <b>{best2}</b>, 닫히는 달은 <b>{worst}</b>입니다. 같은 사직서도 어느 달에 내느냐로 결과가 갈립니다.']],
    plan:['{best1}까지 지금 자리에서 성과 한 건을 문서로 남기십시오. 이직도 수주도 그 문서로 말합니다.',
          '{worst}에는 서명·계약·퇴사 통보를 미루십시오. 그 달의 충은 되돌리기 어렵습니다.',
@@ -1487,6 +1487,9 @@ const ACT={
 };
 
 /* ---------------- 5. 기타 콘텐츠 ---------------- */
+const DALINE={'비견':'내 힘으로 서는 10년','겁재':'나눠야 크는 10년','식신':'만들어 내는 10년','상관':'바꾸고 고치는 10년',
+ '편재':'판을 넓히는 10년','정재':'모으고 지키는 10년','편관':'압박 속에 자리가 바뀌는 10년','정관':'자리가 굳어지는 10년',
+ '편인':'깊이 파는 10년','정인':'배움과 도움의 10년'};
 const TGS={'비견':'내 이름 걸고 나설 자리가 생겨','겁재':'경쟁자가 눈에 밟혀','식신':'좋아하는 일이 평가받아',
  '상관':'기존 방식이 답답해져','편재':'바깥판이 넓어져','정재':'실적이 숫자로 남아','편관':'책임이 커지고 자리가 흔들려',
  '정관':'자리가 정리돼','편인':'새로 파고들 게 생겨','정인':'배움이 자리를 만들어'};
@@ -1650,7 +1653,7 @@ function buildF(r,worry,months){
     tg26:t26.tg, tg27:t27.tg, tg26w:TG[t26.tg].w, tg27w:TG[t27.tg].w,
     tg26s:TGS[t26.tg]||'',
     daeunH:d?STEM_H[d.st]+BR_H[d.br]:'유년', daeunTG:d?stemTG(r.dayStem,d.st):'대운 전',
-    daeunFrom:d?d.from:0, daeunTo:d?d.to:0, daeunLine:d?TG[stemTG(r.dayStem,d.st)].w:'아직 대운이 들어오기 전입니다.',
+    daeunFrom:d?d.from:0, daeunTo:d?d.to:0, daeunLine:d?DALINE[stemTG(r.dayStem,d.st)]:'아직 대운이 들어오기 전',
     best1:(up[0]||fallback[0]).year+'년 '+(up[0]||fallback[0]).m+'월',
     best2:fmtM(((upChrono.length?upChrono:fallback.slice().sort((a,b)=>a.year-b.year||a.m-b.m))).slice(0,2)),
     worst:(care[0]||fallback[fallback.length-1]).year+'년 '+(care[0]||fallback[fallback.length-1]).m+'월',
