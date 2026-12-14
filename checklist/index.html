@@ -74,16 +74,16 @@
     background:linear-gradient(to bottom,var(--paper) 74%,rgba(246,241,230,0));
   }
   .sheets{
-    display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;
+    display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;
     padding:0 1px;margin-bottom:-1px;position:relative;z-index:2;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
   .sheets::-webkit-scrollbar{display:none}
   .sheet{
-    flex:0 0 auto;display:flex;align-items:center;gap:6px;
-    padding:8px 11px 9px;border:1px solid var(--line);border-bottom:1px solid var(--line-2);
+    flex:0 0 auto;display:flex;align-items:center;gap:5px;
+    padding:8px 9px 9px;border:1px solid var(--line);border-bottom:1px solid var(--line-2);
     border-radius:9px 9px 0 0;background:var(--paper-2);color:var(--ink-3);
-    font-size:12.5px;font-weight:700;letter-spacing:-0.02em;
+    font-size:12px;font-weight:700;letter-spacing:-0.02em;
     transition:background .15s ease,color .15s ease;
   }
   .sheet .no{
@@ -778,7 +778,7 @@ var SHEETS = [
       '<h2 class="vname">' + esc(band.name) + '</h2>' +
       '<p class="vhead">' + esc(band.head) + '</p>' +
 
-      '<div class="sec"><h3>가장 무거운 신호<small>3개까지</small></h3>' + heavy + '</div>' +
+      '<div class="sec"><h3>가장 무거운 신호<small>무게 순</small></h3>' + heavy + '</div>' +
 
       '<div class="sec"><h3>대화 처방전 3줄</h3><ul class="rx">' + rx + '</ul>' +
         '<div class="linecard"><div class="lb">오늘 그대로 쓸 한 문장</div>' +
@@ -849,10 +849,6 @@ var SHEETS = [
     // 상단 라벨
     x.fillStyle = "#8F8776"; x.font = F(700, 24);
     x.fillText("하트니 관계 위험도 연구소", M, 96);
-    x.textAlign = "right";
-    x.fillStyle = "#B5AD9B"; x.font = F(700, 24);
-    x.fillText("@heartney20", W - M, 96);
-    x.textAlign = "left";
 
     // 1호 칩
     var chip = s.no + "호 · " + s.tab;
@@ -864,54 +860,64 @@ var SHEETS = [
     roundRect(x, M, 138, cw, 52, 10); x.stroke();
     x.fillStyle = s.accent; x.fillText(chip, M + 20, 174);
 
-    // 위험도 숫자
+    // 위험도 라벨 + 단계 스탬프
     x.fillStyle = "#8F8776"; x.font = F(800, 30);
-    x.fillText("위험도", M, 292);
+    x.fillText("위험도", M, 300);
 
+    x.font = F(800, 29);
+    var mtw = x.measureText(band.meter).width + 42;
+    var px0 = W - M - mtw;
+    x.fillStyle = band.color + "18";
+    roundRect(x, px0, 264, mtw, 50, 8); x.fill();
+    x.strokeStyle = band.color + "55"; x.lineWidth = 1.4;
+    roundRect(x, px0, 264, mtw, 50, 8); x.stroke();
+    x.fillStyle = band.color; x.textAlign = "center";
+    x.fillText(band.meter, px0 + mtw / 2, 298); x.textAlign = "left";
+
+    // 위험도 숫자
     var num = String(r.pct);
-    x.font = F(900, 220);
+    x.font = F(900, 210);
     var nw = x.measureText(num).width;
     x.fillStyle = band.color;
-    x.fillText(num, M - 6, 500);
-    x.font = F(800, 84);
-    x.fillText("%", M - 6 + nw + 8, 500);
-    x.font = F(800, 34);
-    x.fillStyle = "#8F8776";
-    x.fillText(band.meter, M + nw + 84, 408);
+    x.fillText(num, M - 6, 512);
+    x.font = F(800, 78);
+    x.fillText("%", M - 6 + nw + 8, 512);
 
     // 세그먼트 미터
-    var segY = 546, segW = 40, gap = 8, segH = 26;
+    var segY = 566, segW = 40, gap = 8, segH = 26;
     var on = Math.round(r.pct / 5);
     for (var k = 0; k < 20; k++){
       x.fillStyle = k < on ? band.color : "rgba(23,20,16,0.085)";
       roundRect(x, M + k * (segW + gap), segY, segW, segH, 3); x.fill();
     }
     x.fillStyle = "#B5AD9B"; x.font = F(700, 20);
-    x.fillText("안정 0", M, segY + 58);
-    x.textAlign = "right"; x.fillText("100 위험", W - M, segY + 58); x.textAlign = "left";
+    x.fillText("안정 0", M, segY + 60);
+    x.textAlign = "right"; x.fillText("100 위험", W - M, segY + 60); x.textAlign = "left";
 
-    // 유형명
-    x.fillStyle = "#171410"; x.font = F(800, 72);
-    var lines = wrapText(x, band.name, W - M * 2, 2);
-    var ty = 720;
-    lines.forEach(function(ln){ x.fillText(ln, M, ty); ty += 86; });
+    // 유형명 (길면 한 단계 작게)
+    var nameSize = 72, nameLines;
+    x.font = F(800, nameSize);
+    nameLines = wrapText(x, band.name, W - M * 2, 2);
+    if (nameLines.length > 1){ nameSize = 58; x.font = F(800, nameSize); nameLines = wrapText(x, band.name, W - M * 2, 2); }
+    var ty = 726;
+    x.fillStyle = "#171410";
+    nameLines.forEach(function(ln){ x.fillText(ln, M, ty); ty += nameSize + 14; });
 
     // 한 줄 요약
-    x.fillStyle = "#57503F"; x.font = F(600, 35);
-    var sline = wrapText(x, band.share, W - M * 2 - 20, 2);
-    var sy = ty + 4;
-    sline.forEach(function(ln){ x.fillText(ln, M, sy); sy += 50; });
+    x.fillStyle = "#57503F"; x.font = F(600, 34);
+    var sy = ty + 12;
+    wrapText(x, band.share, W - M * 2 - 10, 2).forEach(function(ln){ x.fillText(ln, M, sy); sy += 48; });
 
-    // 처방 3줄 (제목만)
-    var ry = 990;
-    x.fillStyle = "#8F8776"; x.font = F(800, 22);
-    x.fillText("대화 처방전", M, ry - 26);
+    // 대화 처방전 (제목만)
+    var rxTitle = sy + 46;
+    x.fillStyle = "#8F8776"; x.font = F(800, 21);
+    x.fillText("대화 처방전", M, rxTitle);
     band.rx.forEach(function(pair, n){
-      var yy = ry + n * 70;
+      var yy = rxTitle + 66 + n * 74;
       x.fillStyle = band.color;
-      x.beginPath(); x.arc(M + 15, yy - 9, 15, 0, Math.PI * 2); x.fill();
-      x.fillStyle = "#FFFDF8"; x.font = F(900, 20); x.textAlign = "center";
-      x.fillText(String(n + 1), M + 15, yy - 2); x.textAlign = "left";
+      x.beginPath(); x.arc(M + 15, yy - 10, 15, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#FFFDF8"; x.font = F(900, 19); x.textAlign = "center";
+      x.fillText(String(n + 1), M + 15, yy - 3); x.textAlign = "left";
       x.fillStyle = "#171410"; x.font = F(700, 31);
       var tl = wrapText(x, pair[0], W - M * 2 - 52, 1)[0];
       x.fillText(tl, M + 46, yy);

@@ -1108,6 +1108,49 @@
     background:rgba(255,253,247,.9);border:1px dashed rgba(78,124,54,.45);color:#3D6A26;
     font-family:var(--hand);font-weight:700;font-size:10.8px}
   .free-legend span.lk{border-color:rgba(58,47,33,.28);border-style:solid;color:var(--ink3)}
+
+  /* ---------- v7 · 무료 꿀사이트 연령·학년별 ---------- */
+  .agefilters{display:flex;gap:6px;overflow-x:auto;padding:13px 0 3px;scrollbar-width:none}
+  .agefilters::-webkit-scrollbar{display:none}
+  .agechip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1.8px solid var(--ink);background:#fff;
+    border-radius:99px;padding:5px 11px;font-family:var(--hand);font-weight:700;font-size:12.5px;cursor:pointer;
+    white-space:nowrap;box-shadow:1.5px 1.5px 0 rgba(27,27,27,.07)}
+  .agechip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+  .agegroup{margin-top:22px}
+  .agehead{display:flex;align-items:center;gap:10px;padding-bottom:7px;border-bottom:2px solid rgba(58,47,33,.22)}
+  .agehead .ah-ico{width:38px;height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    font-size:20px;border-radius:12px 8px 13px 9px;border:1.5px solid rgba(58,47,33,.32);background:#FFF8E7}
+  .agehead.baby .ah-ico{background:#FDEBCF}
+  .agehead.low .ah-ico{background:#E6F4D2}
+  .agehead.high .ah-ico{background:#DFEDFA}
+  .agehead.mid .ah-ico{background:#EEE5F9}
+  .agehead .ah-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .agehead .ah-tx b{font-family:var(--title);font-weight:900;font-size:19px;line-height:1.15;letter-spacing:-.01em}
+  .agehead .ah-tx small{font-family:var(--hand);font-weight:600;font-size:11.5px;color:var(--ink2);line-height:1.2}
+  .agehead .ah-n{margin-left:auto;font-family:var(--num);font-size:12.5px;color:var(--ink3);white-space:nowrap}
+  .agedesc{margin:7px 0 0;font-size:12.6px;color:var(--ink2);line-height:1.55}
+  .fage{display:inline-flex;align-items:center;gap:4px;font-family:var(--title);font-weight:900;font-size:11.3px;line-height:1.3;
+    padding:2px 8px;border-radius:99px;border:1.3px solid rgba(58,47,33,.28);white-space:nowrap;letter-spacing:-.01em}
+  .fage.baby{background:#FDE7C9;color:#7A4A17;border-color:rgba(180,121,30,.42)}
+  .fage.low{background:#DCF0C2;color:#3D6A26;border-color:rgba(78,124,54,.42)}
+  .fage.high{background:#D6E8FA;color:#1F4E6B;border-color:rgba(31,111,178,.34)}
+  .fage.mid{background:#EADFF8;color:#5A3A80;border-color:rgba(106,76,147,.34)}
+  .fage .fdot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;flex:0 0 auto}
+  .fsubj{display:inline-flex;align-items:center;font-family:var(--hand);font-weight:700;font-size:10.8px;line-height:1.3;
+    padding:2px 8px;border-radius:99px;background:#F5F1E5;border:1px solid rgba(58,47,33,.18);color:var(--ink2);white-space:nowrap}
+  .fagebar{grid-column:1/3;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .fcross{margin-top:10px;padding:9px 10px 10px;border:1.3px dashed rgba(58,47,33,.24);border-radius:12px 9px 13px 10px;background:rgba(255,253,247,.7)}
+  .fcross-t{display:block;font-family:var(--hand);font-weight:700;font-size:10.8px;color:var(--ink3);margin-bottom:6px;letter-spacing:.02em}
+  .fmini{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:7px;
+    padding:5px 7px;border-radius:8px;text-decoration:none;background:#fff;border:1px solid rgba(58,47,33,.14);margin-top:4px}
+  .fmini:active{background:#FFFDF3}
+  .fmini .fage{font-size:10.2px;padding:1px 7px}
+  .fmini .fm-n{font-family:var(--title);font-weight:800;font-size:12.6px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmini .fm-s{font-family:var(--hand);font-weight:600;font-size:10.4px;color:var(--ink3);white-space:nowrap}
+  .fmini .fm-go{font-family:var(--num);font-size:11px;color:var(--ink3)}
+  @media (min-width:700px){ .fmini{grid-template-columns:auto minmax(0,1fr) auto auto} }
+  .agelegend{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .agelegend .fage{font-size:10.6px}
 </style>
 </head>
 <body>
@@ -1180,6 +1223,7 @@
         <a class="chip" href="#/free">🎁 무료 꿀사이트 32곳</a>
         <a class="chip" href="#/b">🌱 유아 뿌리부터</a>
         <a class="chip" href="#/g1">✏️ 초1 58단원</a>
+        <a class="chip" href="#/forest">🌿 내 숲 도감</a>
       </div>
     </div>
 
@@ -4286,6 +4330,37 @@ var SITES = [
  {k:"adiga", n:"대입정보포털 '어디가'", org:"한국대학교육협의회", cat:"career", login:"free", url:"https://www.adiga.kr",
   path:["대학·학과","전형정보"], d:"전국 대학·학과·전형 정보. 성적분석만 로그인이 필요해요."}
 ];
+
+/* v7 · 사이트별 실제 이용 연령·과목 (2026-12-14 각 기관 안내 확인) */
+var AGE_BANDS=[
+ {k:"baby", ico:"🧸", n:"유아",      rng:"4~7세 · 미취학",            desc:"소리·놀이·그림책으로 영어와 수를 처음 만나는 시기"},
+ {k:"low",  ico:"🎒", n:"초등 저학년", rng:"8~10세 · 초1~3",          desc:"한글·수·파닉스가 교과서로 들어오는 시기"},
+ {k:"high", ico:"📚", n:"초등 고학년", rng:"11~13세 · 초4~6",         desc:"개념·자료·진로를 스스로 찾아보는 시기"},
+ {k:"mid",  ico:"🎓", n:"중등 이상",  rng:"14~18세 · 중1~3·고1~3",    desc:"내신·수능·진로로 공부의 폭이 넓어지는 시기"}
+];
+var SITE_META={
+ ebscho:   {age:"8~13세 · 초1~6",     bands:["low","high"],    subj:"전 과목"},
+ edunet:   {age:"8~18세 · 초1~고3",   bands:["low","high","mid"], subj:"전 과목"},
+ ebsmid:   {age:"14~16세 · 중1~3",    bands:["mid"],           subj:"전 과목"},
+ ebsi:     {age:"17~19세 · 고1~3",    bands:["mid"],           subj:"전 과목"},
+ ib:       {age:"3~19세 · PYP·MYP·DP",bands:["high","mid"],    subj:"탐구·IB"},
+ ebse:     {age:"5~13세 · 유아~초6",   bands:["baby","low","high"], subj:"영어"},
+ starfall: {age:"4~11세 · 유아~초5",   bands:["baby","low"],    subj:"영어"},
+ oxfordowl:{age:"3~11세 · 유아~초5",   bands:["baby","low","high"], subj:"영어·독서"},
+ littlefox:{age:"5~18세 · 유아~고3",   bands:["baby","low","high"], subj:"영어"},
+ pbskids:  {age:"2~8세 · 유아~초2",    bands:["baby","low"],    subj:"영어·놀이"},
+ ebsmath:  {age:"8~18세 · 초1~고3",    bands:["high","mid"],    subj:"수학"},
+ korean:   {age:"8세+ · 초1~성인",     bands:["low","high","mid"], subj:"국어"},
+ nlcy:     {age:"0~18세 · 유아~고3",   bands:["baby","low","high","mid"], subj:"독서"},
+ kosis:    {age:"11~18세 · 초4~고3",   bands:["high","mid"],    subj:"사회·통계"},
+ bok:      {age:"5~13세 · 유아~초6",   bands:["low","high"],    subj:"경제"},
+ bokedu:   {age:"10~13세 · 초3~6",     bands:["high"],          subj:"경제"},
+ eiec:     {age:"14~18세 · 중1~고3",   bands:["mid"],           subj:"경제"},
+ kstartup: {age:"17세+ · 고1~성인",    bands:["mid"],           subj:"창업"},
+ career:   {age:"8~18세 · 초1~고3",    bands:["high","mid"],    subj:"진로"},
+ adiga:    {age:"17~19세 · 고3·졸업생",bands:["mid"],           subj:"진로·입시"}
+};
+function bandOf(k){ var m=SITE_META[k]; return m&&m.bands&&m.bands[0]?m.bands[0]:"low"; }
 
 /* 과목 → 사이트 */
 var SUBJ_SITES = {
