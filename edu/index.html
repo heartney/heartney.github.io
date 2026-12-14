@@ -6239,13 +6239,20 @@ function copyCoach(){
     if(btn){ btn.classList.add("done"); btn.textContent="✓ 복사했어요"; }
     if(msg) msg.textContent="카톡 대화방에 붙여넣으면 돼요";
   }
+  function reveal(){
+    if(raw){ raw.value=txt; raw.style.display="block"; raw.rows=7; try{ raw.focus(); raw.select(); }catch(e){} }
+    if(msg) msg.textContent="아래 글을 길게 눌러 복사해 주세요";
+    if(btn) btn.textContent="📋 복사 다시 시도";
+  }
   function fallback(){
     if(raw){
-      raw.value=txt; raw.style.display="block"; raw.focus(); raw.select();
-      try{ document.execCommand("copy"); raw.style.display="none"; ok(); return; }catch(e){}
+      raw.value=txt; raw.style.display="block";
+      try{
+        raw.focus(); raw.select();
+        if(document.execCommand("copy")){ raw.style.display="none"; ok(); return; }
+      }catch(e){}
     }
-    if(msg) msg.textContent="아래 글을 길게 눌러 복사해 주세요";
-    if(btn){ btn.textContent="📋 다시 시도"; }
+    reveal();
   }
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -6379,7 +6386,7 @@ function renderFree(){
   var freeN=SITES.filter(function(s){return s.login==="free";}).length;
   var html='<div class="hero"><div class="kicker"><i></i>one page · free by age</div>'+
     '<h1>학년별로 고른<br><span class="hl mg">무료 사이트 '+SITES.length+'곳</span></h1>'+
-    '<p class="lede">아이 학년을 먼저 고르면 지금 필요한 곳만 남습니다. 사이트마다 <b>이용 나이·학년</b>과 <b>과목</b>, <b>로그인 필요 여부</b>, <b>3초 경로</b>를 붙였어요. '+freeN+'곳은 로그인 없이 바로 열립니다. 2026-12-14 각 기관 안내로 확인했습니다.</p>'+
+    '<p class="lede">아이 학년을 먼저 고르면 지금 필요한 곳만 남습니다. 사이트마다 <b>권장 이용 나이·학년</b>과 <b>과목</b>, <b>로그인 필요 여부</b>, <b>3초 경로</b>를 붙였어요. '+freeN+'곳은 로그인 없이 바로 열립니다. 2026-12-14 각 기관 안내로 확인했습니다.</p>'+
     '<div class="agelegend">'+AGE_BANDS.map(function(b){return '<span class="fage '+b.k+'">'+b.ico+' '+esc(b.rng)+'</span>';}).join("")+'</div>'+
     '</div>'+
     '<div class="agefilters">'+[{k:"all",ico:"🌳",n:"전체"}].concat(AGE_BANDS).map(function(b){
@@ -6387,13 +6394,7 @@ function renderFree(){
     }).join("")+'</div><div id="freeList"></div>';
   viewFree.innerHTML=html;
   renderFreeList();
-  viewFree.addEventListener("click",function(e){
-    var f=e.target.closest("[data-filter]"); if(!f) return;
-    freeFilter=f.getAttribute("data-filter");
-    [].forEach.call(viewFree.querySelectorAll(".agechip"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-filter")===freeFilter?"true":"false"); });
-    renderFreeList();
-    window.scrollTo(0,0);
-  });
+  window.scrollTo(0,0);
 }
 function renderFreeList(){
   var box=document.getElementById("freeList"); if(!box) return;
@@ -6413,7 +6414,8 @@ function renderFreeList(){
   });
   html+='<section class="fgroup"><h3>💡 이렇게 쓰면 3초</h3><div class="grade-note" style="margin-top:6px">'+
     '① 아이 학년 칩을 누른다 → ② <b>나이 배지</b>가 맞는 카드를 고른다 → ③ <b>경로 칩</b>을 따라 메뉴를 두세 번 누른다 → ④ 광고·로그인 없이 바로 재생. '+
-    '<b>SR 테스트</b>처럼 학원·유료 구독으로만 되는 진단은 무료 목록에서 뺐어요. 대신 <b>Oxford Owl 단계(Stage)</b>나 <b>리틀팍스 무료 레벨</b>로 읽기 수준을 무료로 가늠할 수 있어요.</div></section>';
+    '<b>SR 테스트</b>처럼 학원·유료 구독으로만 되는 진단은 무료 목록에서 뺐어요. 대신 <b>Oxford Owl 단계(Stage)</b>나 <b>리틀팍스 무료 레벨</b>로 읽기 수준을 무료로 가늠할 수 있어요.'+
+    '<div style="margin-top:7px;padding-top:7px;border-top:1px dashed rgba(58,47,33,.2)">권장 나이는 각 기관의 대상 학년·콘텐츠 수준을 기준으로 정리했어요. 같은 학년에서도 아이 수준에 따라 한 단계 위·아래를 골라 주세요.</div></div></section>';
   html+='<section class="fgroup"><h3>🎓 길잡이 선생님 15명 <span class="cnt">무료 영상만 · 2026-12-13 검증</span></h3>'+
     '<div class="grade-note" style="margin-top:4px">한국 교과과정 그대로, 하브루타·IB·사고력·비판적 사고·회복탄력성에 맞는 분만 골랐습니다. 선행·암기·유료 과정 홍보 채널은 뺐어요. <b>영상 길이와 대상 학년</b>을 함께 봐 주세요.</div>'+
     '<div class="tgrid" style="margin-top:8px">'+TEACHERS.map(function(t){return teacherCard(t, (t.gmin>=3?"초3부터":""));}).join("")+'</div></section>';
@@ -6489,6 +6491,14 @@ document.addEventListener("click",function(e){
     else if(a==="parent-close"){
       var pg2=document.getElementById("parentGuide"); if(pg2) pg2.hidden=true;
     }
+    return;
+  }
+  var af=e.target.closest(".agechip[data-filter]");
+  if(af){
+    freeFilter=af.getAttribute("data-filter");
+    [].forEach.call(document.querySelectorAll(".agechip"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-filter")===freeFilter?"true":"false"); });
+    renderFreeList();
+    var fl=document.getElementById("freeList"); if(fl) fl.scrollIntoView({behavior:"smooth",block:"start"});
     return;
   }
   if(e.target.closest("[data-close]")) closeModals();
