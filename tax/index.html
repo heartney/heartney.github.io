@@ -907,6 +907,9 @@
     b.addEventListener('click',function(){ setMode(b.getAttribute('data-mode-btn'),true); });
   });
   setMode(location.hash==='#biz'?'biz':'ye',false);
+  document.addEventListener('DOMContentLoaded',function(){
+    setMode(location.hash==='#biz'?'biz':'ye',false); calc();
+  });
   calc();
 })();
 </script>
