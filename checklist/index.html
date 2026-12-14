@@ -168,10 +168,10 @@
   .track i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .26s ease}
   .qlist{display:grid;gap:7px}
   .q{
-    width:100%;display:grid;grid-template-columns:20px 1fr auto;gap:11px;align-items:start;
-    text-align:left;padding:13px 12px;
+    width:100%;display:grid;grid-template-columns:20px 1fr;gap:11px;align-items:start;
+    text-align:left;padding:12px 13px;
     background:var(--paper);border:1px solid var(--line);border-radius:11px;
-    font-size:14.5px;line-height:1.55;font-weight:600;color:var(--ink);
+    font-size:14.5px;line-height:1.58;font-weight:600;color:var(--ink);
     transition:background .14s ease,border-color .14s ease;
   }
   .q .box{
@@ -180,14 +180,14 @@
   }
   .q .box svg{width:12px;height:12px;opacity:0;transition:opacity .12s ease}
   .q .w{
-    font-size:9px;letter-spacing:1.2px;line-height:20px;color:var(--ink-4);white-space:nowrap;
-    font-variant-numeric:tabular-nums;
+    display:inline-block;margin-left:5px;vertical-align:1px;
+    font-size:8.5px;letter-spacing:1.1px;color:var(--ink-4);white-space:nowrap;
   }
   .q:active{background:#EFE9DC}
   .q[aria-pressed="true"]{background:var(--ac-soft);border-color:var(--ac-line)}
   .q[aria-pressed="true"] .box{background:var(--ac);border-color:var(--ac)}
   .q[aria-pressed="true"] .box svg{opacity:1}
-  .q[aria-pressed="true"] .w{color:var(--ac);font-weight:900;letter-spacing:0}
+  .q[aria-pressed="true"] .w{color:var(--ac);font-weight:900;letter-spacing:0;font-size:10.5px}
   .qcta{
     position:sticky;bottom:8px;z-index:5;margin-top:16px;padding:12px 0 2px;
     background:linear-gradient(to top,var(--card) 62%,rgba(255,253,248,0));
@@ -303,6 +303,13 @@
     transition:opacity .2s ease,transform .2s ease;white-space:nowrap;max-width:88vw;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .sheets{
+      -webkit-mask-image:linear-gradient(to right,#000 88%,rgba(0,0,0,0) 100%);
+      mask-image:linear-gradient(to right,#000 88%,rgba(0,0,0,0) 100%);
+    }
+  }
 
   @media (min-width:640px){
     .app{padding:0 20px 48px}
@@ -735,8 +742,9 @@ var SHEETS = [
     var rows = s.questions.map(function(q, k){
       return '<button class="q" data-k="' + k + '" aria-pressed="' + (state[cur].sel[k] ? "true" : "false") + '">' +
         '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.6L19 7"/></svg></span>' +
-        '<span class="qt">' + esc(q.t) + '</span>' +
-        '<span class="w" data-w="' + q.w + '">' + (state[cur].sel[k] ? "+" + q.w : new Array(q.w + 1).join("●") + new Array(4 - q.w).join("○")) + '</span>' +
+        '<span class="qt">' + esc(q.t) +
+          '<span class="w" data-w="' + q.w + '">' + (state[cur].sel[k] ? "+" + q.w : new Array(q.w + 1).join("●") + new Array(4 - q.w).join("○")) + '</span>' +
+        '</span>' +
       '</button>';
     }).join("");
     return '<div class="view">' +
