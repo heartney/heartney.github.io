@@ -8,7 +8,6 @@
 <title>한장사주 · 고민부터 보는 사주</title>
 <meta name="description" content="이직·사업, 돈 새는 구멍, 짝·궁합, 아이 기질 — 고민을 먼저 고르고 철학관·점집·현실코치 세 가지 말투로 같은 사주를 다르게 풉니다. 갑자~계해 60갑자와 24절기 절입을 보정한 만세력 계산, 2026~2027 월별 밀 달·조심할 달까지.">
 <meta name="author" content="하트니">
-<link rel="canonical" href="https://heartney.github.io/saju/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하트니 생활·재테크 도구 연구소">
 <meta property="og:title" content="한장사주 · 고민부터 고르는 AI 사주">
@@ -334,6 +333,8 @@ select:focus{outline:2px solid var(--acc-b);outline-offset:1px}
 .shareops{display:flex;gap:7px;margin-top:9px}
 .shareops .btn{flex:1}
 .sharehint{margin-top:7px;font-size:10.5px;color:var(--ink3);text-align:center;line-height:1.5}
+.linebox{margin-top:9px;border:1px dashed var(--line);border-radius:10px;background:#FFFDF9;padding:10px 11px;
+  font-size:12.4px;line-height:1.62;color:var(--ink);user-select:text;-webkit-user-select:text;word-break:keep-all}
 
 /* ---------- 결과 : 유료 ---------- */
 .paid{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFFDF9,#FFF6EC);border-color:#EFE0CB}
@@ -565,9 +566,10 @@ select:focus{outline:2px solid var(--acc-b);outline-offset:1px}
         <div class="canvasbox"><canvas id="shareCanvas" width="1080" height="1350"></canvas></div>
         <div class="shareops">
           <button class="btn accent sm" id="saveimg">PNG 저장</button>
-          <button class="btn ghost sm" id="copyline">문구 복사</button>
+          <button class="btn ghost sm" id="copyline">문구 보기</button>
         </div>
         <div class="sharehint">아이폰은 저장을 누른 뒤 <b>공유 시트 → 이미지 저장</b>을 선택하세요.</div>
+        <div class="linebox" id="linebox" hidden></div>
       </div>
     </div>
 
@@ -593,7 +595,7 @@ select:focus{outline:2px solid var(--acc-b);outline-offset:1px}
     <div class="wide foot">
       <div>만세력 계산 — 갑자~계해 60갑자 · 24절기 절입(태양황경) 보정 · 23시 이후 조자시 처리 · 음력은 한국천문연구원 음양력 데이터로 변환</div>
       <div class="cap">이 페이지는 <b>재미와 자기이해를 위한 참고 콘텐츠</b>입니다. 의료·법률·투자·진로 결정의 근거로 쓰지 마세요. 결과는 입력한 생년월일로 계산한 것이며 미래를 보장하지 않습니다.</div>
-      <div class="cap">문의 <a href="mailto:doraemon028@naver.com">doraemon028@naver.com</a> · 만든 사람 하트니 · @heartney20</div>
+      <div class="cap">문의 doraemon028@naver.com · 만든 사람 하트니 · @heartney20</div>
     </div>
   </div>
 </section>
@@ -2033,17 +2035,9 @@ function savePNG(){
 }
 function copyLine(){
   const txt=plain($('punch').textContent)+' — 한장사주 @heartney20';
-  const done=()=>toast('문구를 복사했어요 · 카톡에 붙여 보세요');
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(done).catch(fallback);
-  } else fallback();
-  function fallback(){
-    try{
-      const ta=document.createElement('textarea');
-      ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
-    }catch(e){ toast('복사가 막혀 있어요'); }
-  }
+  const box=$('linebox');
+  box.textContent=txt; box.hidden=false;
+  toast('아래 문구를 길게 눌러 복사하세요');
 }
 
 /* ---------------- 1초 궁합 ---------------- */
@@ -2183,26 +2177,6 @@ function init(){
 }
 window.__v3={S:S,lunarToSolar:lunarToSolar,buildMonths:buildMonths,buildF:buildF,monthPillars:monthPillars,computeSaju:computeSaju,drawShare:drawShare};
 init();
-})();
-</script>
-<script>
-(function(){
-  function key(a){
-    if(a.dataset && a.dataset.cta) return a.dataset.cta;
-    try{
-      var u=new URL(a.href, location.href);
-      if(!/^heartney\.github\.io$/.test(u.hostname)) return '';
-      var c=u.searchParams.get('utm_campaign'), t=u.searchParams.get('utm_content');
-      if(!c) return '';
-      return 'utm_'+c+(t?'_'+t:'');
-    }catch(e){ return ''; }
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if(!a) return;
-    var k=key(a); if(!k) return;
-    try{ fetch('https://abacus.jasoncameron.dev/hit/heartney_cta/'+encodeURIComponent(k),{keepalive:true,mode:'cors'}).catch(function(){}); }catch(_){}
-  },true);
 })();
 </script>
 </body>

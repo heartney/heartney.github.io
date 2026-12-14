@@ -732,7 +732,7 @@ var SHEETS = [
           ["기록과 상담", "노무 상담 1350. 신고는 별도 절차이고, 기록이 있으면 선택지가 생깁니다."]
         ],
         line: "당장 그만두자는 게 아니라, 언제까지는 있겠다는 얘기를 하고 싶습니다.",
-        line2026: "퇴사하겠습니다.. 아니 월세 생각하니 출근하겠습니다.. 죄송합니다 계속 고민 중입니다.."
+        line2026: "퇴사하겠습니다.. 아니 월세 생각하니 출근하겠습니다.. 죄송합니다 계속 고민 중입니다..",
         foot: "노무 상담 1350(고용노동부). 신고·진정은 별도 절차이며, 이 페이지는 법률 안내가 아닙니다."
       }
     ]
@@ -1132,18 +1132,18 @@ var SHEETS = [
 
     // 위험도
     x.fillStyle = "#8F8776"; x.font = F(800, 30);
-    x.fillText("위험도", M, 322);
+    x.fillText("위험도", M, 318);
 
     var num = String(r.pct);
     x.font = F(900, 156);
     var nw = x.measureText(num).width;
     x.fillStyle = band.color;
-    x.fillText(num, M - 4, 462);
+    x.fillText(num, M - 4, 458);
     x.font = F(800, 58);
-    x.fillText("%", M - 4 + nw + 8, 462);
+    x.fillText("%", M - 4 + nw + 8, 458);
 
     // 세그먼트 미터
-    var gap = 8, segW = (W - M * 2 - gap * 19) / 20, segY = 496, segH = 24;
+    var gap = 8, segW = (W - M * 2 - gap * 19) / 20, segY = 492, segH = 24;
     var on = Math.round(r.pct / 5);
     for (var k = 0; k < 20; k++){
       x.fillStyle = k < on ? band.color : "rgba(23,20,16,0.085)";
@@ -1154,29 +1154,29 @@ var SHEETS = [
     x.textAlign = "right"; x.fillText("100 위험", W - M, segY + 42); x.textAlign = "left";
 
     // 예민함 지수 스트립
-    var sy0 = 566, shh = 128;
+    var sy0 = 548, shh = 132;
     x.fillStyle = "rgba(23,20,16,0.030)";
     roundRect(x, M, sy0, W - M * 2, shh, 16); x.fill();
     x.strokeStyle = "rgba(23,20,16,0.11)"; x.lineWidth = 1.4;
     roundRect(x, M, sy0, W - M * 2, shh, 16); x.stroke();
     x.fillStyle = "#8F8776"; x.font = F(800, 21);
-    x.fillText("예민함 지수", M + 30, sy0 + 38);
-    x.fillStyle = "#171410"; x.font = F(900, 56);
+    x.fillText("예민함 지수", M + 30, sy0 + 32);
+    x.fillStyle = "#171410"; x.font = F(900, 54);
     var snum = String(r.sens);
-    x.fillText(snum, M + 30, sy0 + 98);
+    x.fillText(snum, M + 30, sy0 + 92);
     var snw = x.measureText(snum).width;
     x.font = F(800, 26); x.fillStyle = "#57503F";
-    x.fillText("점", M + 30 + snw + 6, sy0 + 98);
+    x.fillText("점", M + 30 + snw + 6, sy0 + 92);
     x.textAlign = "right"; x.fillStyle = s.accent; x.font = F(900, 34);
-    x.fillText(r.sensBand.name, W - M - 30, sy0 + 60);
+    x.fillText(r.sensBand.name, W - M - 30, sy0 + 30);
     x.textAlign = "left";
-    var barY = sy0 + 112, barW = W - M * 2 - 60;
+    var barY = sy0 + 110, barW = W - M * 2 - 60;
     x.fillStyle = "rgba(23,20,16,0.08)"; roundRect(x, M + 30, barY, barW, 9, 5); x.fill();
     x.fillStyle = band.color;
     roundRect(x, M + 30, barY, Math.max(12, barW * r.sens / 100), 9, 5); x.fill();
 
     // 유형명 (길면 한 단계 작게)
-    var y = 748, nameSize = 66, nameLines;
+    var y = 756, nameSize = 66, nameLines;
     x.font = F(800, nameSize);
     nameLines = wrapText(x, band.name, W - M * 2, 2);
     if (nameLines.length > 1){
@@ -1270,7 +1270,7 @@ var SHEETS = [
   }
   function shareCard(){
     var c = buildCard(cur), r = calc(cur), s = SHEETS[cur];
-    var text = "관계 위험도 " + r.pct + "% · " + r.band.name + " (" + s.no + "호 " + s.tab + ")";
+    var text = "[" + (r.band.code || "") + "] 관계 위험도 " + r.pct + "% · 예민함 " + r.sens + "점 · " + r.band.name + " (" + s.no + "호 " + s.tab + ")";
     var url = location.origin + location.pathname + "#" + s.no;
     try{
       c.toBlob(function(blob){
@@ -1336,7 +1336,7 @@ var SHEETS = [
   function sendToPartner(i){
     var r = calc(i), s = SHEETS[i];
     var url = location.origin + location.pathname + "#" + s.no;
-    var text = "나 관계 위험도 " + r.pct + "% · " + r.band.name + " 나왔어. 너도 해봐";
+    var text = "나 관계 위험도 " + r.pct + "% · 예민함 " + r.sens + "점 · " + (r.band.code || "") + "(" + r.band.name + ") 나왔어. 너도 해봐";
     var fallback = function(){ copyText(text + "\n" + url, "복사했어요. 붙여넣기만 하세요"); };
     try{
       if (navigator.share) navigator.share({ title: "관계 위험도 체크리스트", text: text, url: url }).catch(function(){});
