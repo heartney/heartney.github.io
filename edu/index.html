@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v6 2026-12-14 · 2·3단 방사형 SVG 마인드맵(중앙 원 → 색깔 베지어 가지 → 2차 잔가지) · 화이트 카드/파스텔 섹터 · 줌·팬 · 44px 터치영역 -->
+<!-- v7 2026-12-14 · 숲 성장 배지·내 숲 도감 · 무료 3단원/소장판 경계 · 부모 1줄 코칭 · 꿀사이트 학년별 / v6 방사형 SVG 마인드맵 유지 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -955,7 +955,8 @@
   .grow-pop{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:72;
     width:min(370px,calc(100vw - 24px));transform:translate(-50%,140%);opacity:0;
     transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .35s ease;pointer-events:none}
-  .grow-pop.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .grow-pop.show{transform:translate(-50%,0);opacity:1}
+  .grow-pop .gp-x{pointer-events:auto}
   .gp-card{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:9px;align-items:center;
     background:linear-gradient(178deg,#FFFDF7,#FBF5E4);border:2.2px solid var(--ink);
     border-radius:17px 11px 18px 12px;padding:10px 11px;
@@ -6531,6 +6532,7 @@ window.addEventListener("resize",function(){
 });
 
 function route(){
+  closeModals();
   var p=path();
   if(p.length===0||p[0]==="") renderTree();
   else if(p[0]==="free") renderFree();
