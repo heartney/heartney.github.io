@@ -99,6 +99,11 @@
   .sheet[aria-selected="true"] .no{background:var(--ac);color:#fff}
   .sheet.soon{opacity:.62;border-style:dashed;border-bottom-style:solid}
   .sheet.soon .no{background:transparent;border:1px dashed var(--line-2);color:var(--ink-3)}
+  .sheet.soon[aria-selected="true"]{
+    opacity:1;border-style:solid;border-color:var(--line-2);
+    border-bottom-color:var(--card);border-top-color:var(--ac);
+  }
+  .sheet.soon[aria-selected="true"] .no{background:var(--ac);border-color:var(--ac);color:#fff}
 
   /* ── 패널 ──────────────────────────── */
   .panel{
