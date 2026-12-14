@@ -1833,7 +1833,7 @@ function renderDiag(){
   $('dtitle').textContent=d.title;
   $('dlead').innerHTML=tpl(d.lead,F);
   $('dfacts').innerHTML=d.facts.map(f=>'<div class="fact"><div class="fl">'+f[0]+'</div><div class="ft">'+tpl(f[1],F)+'</div></div>').join('');
-  $('dwhy').innerHTML='<b>왜 이렇게 나왔나</b> — '+whyLine(F,S.r);
+  $('dwhy').innerHTML='<b>왜 이렇게 나왔나</b> · '+whyLine(F,S.r);
   $('dplanh').textContent=P.planh;
   $('dplanl').innerHTML=d.plan.map((x,i)=>'<li><i>'+(i+1)+'</i><span>'+tpl(x,F)+'</span></li>').join('');
 }

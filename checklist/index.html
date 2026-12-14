@@ -214,7 +214,7 @@
     display:inline-block;margin-top:18px;padding:4px 9px;border-radius:6px;border:1px solid;
     font-size:11px;font-weight:800;letter-spacing:-0.01em;
   }
-  .vname{margin-top:10px;font-size:25px;font-weight:800;letter-spacing:-0.025em;line-height:1.32}
+  .vname{margin-top:10px;font-size:25px;font-weight:800;letter-spacing:-0.025em;line-height:1.32;word-break:keep-all;text-wrap:balance}
   .vhead{margin-top:9px;font-size:14.5px;line-height:1.82;color:var(--ink-2);word-break:keep-all}
   .vshare{
     margin-top:14px;padding-left:12px;border-left:2px solid var(--ac);
@@ -811,6 +811,10 @@ var SHEETS = [
   function esc(t){
     return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
+  /* 유형명의 ' · '는 앞말과 붙여 두어, 줄이 바뀔 때 가운뎃점이 줄머리로 떨어지지 않게 한다 */
+  function escName(t){
+    return esc(t).replace(/ \u00B7 /g, "\u00A0\u00B7 ");
+  }
 
   /* ── 계산 ── */
   var SENS_BANDS = [
@@ -1009,7 +1013,7 @@ var SHEETS = [
       '</div>' +
       '<div class="vtag" style="color:' + band.color + ';background:' + band.color + '14;border-color:' + band.color + '38">' +
         band.meter + ' · ' + r.checked + '/' + s.questions.length + '개 찔림</div>' +
-      '<h2 class="vname">' + esc(band.name) + '</h2>' +
+      '<h2 class="vname">' + escName(band.name) + '</h2>' +
       '<p class="vshare">' + esc(band.share) + '</p>' +
       '<p class="vhead">' + esc(band.head) + '</p>' +
 
@@ -1176,21 +1180,29 @@ var SHEETS = [
     roundRect(x, M + 30, barY, Math.max(12, barW * r.sens / 100), 9, 5); x.fill();
 
     // 유형명 (길면 한 단계 작게)
-    var y = 756, nameSize = 66, nameLines;
+    var nameSize = 66, nameLines;
     x.font = F(800, nameSize);
-    nameLines = wrapText(x, band.name, W - M * 2, 2);
+    nameLines = wrapText(x, band.name, W - M * 2, 2, true);
     if (nameLines.length > 1){
       nameSize = 56; x.font = F(800, nameSize);
-      nameLines = wrapText(x, band.name, W - M * 2, 2);
+      nameLines = wrapText(x, band.name, W - M * 2, 2, true);
     }
-    x.fillStyle = "#171410";
     var lh = Math.round(nameSize * 1.16);
+    x.font = F(600, 33);
+    var shareLines = wrapText(x, band.share, W - M * 2 - 10, 2);
+
+    // 아래 블록이 짧으면 조금 내려서 균형을 맞춘다
+    var blockH = nameLines.length * lh + shareLines.length * 46 + 212;
+    var pad = Math.max(0, Math.min(46, (1200 - (756 + blockH)) / 2));
+    var y = 756 + pad;
+
+    x.fillStyle = "#171410"; x.font = F(800, nameSize);
     nameLines.forEach(function(ln){ x.fillText(ln, M, y); y += lh; });
 
     // 한 줄 팩폭
     x.fillStyle = "#57503F"; x.font = F(600, 33);
     var sy = y + 4;
-    wrapText(x, band.share, W - M * 2 - 10, 2).forEach(function(ln){ x.fillText(ln, M, sy); sy += 46; });
+    shareLines.forEach(function(ln){ x.fillText(ln, M, sy); sy += 46; });
 
     // 대화 처방전 (제목만)
     var rxTitle = sy + 24;
@@ -1231,25 +1243,56 @@ var SHEETS = [
     x.arcTo(px, py, px + w, py, r);
     x.closePath();
   }
-  function wrapText(ctx, text, maxW, maxLines){
-    var out = [], line = "";
+  function splitTwo(ctx, text, maxW){
+    /* 두 줄로 나눌 때, 공백·가운뎃점·말줄임표 뒤에서 가장 균형 잡힌 지점을 고른다. */
+    var cands = [], i;
+    for (i = 1; i < text.length - 1; i++){
+      var c = text[i], p = text[i - 1];
+      if (c === " " || c === "·" || (c === "." && p === ".")) cands.push(i + 1);
+    }
+    var best = null;
+    for (var k = 0; k < cands.length; k++){
+      var a = text.slice(0, cands[k]).trim(), b = text.slice(cands[k]).trim();
+      if (!a || !b) continue;
+      var wa = ctx.measureText(a).width, wb = ctx.measureText(b).width;
+      if (wa <= maxW && wb <= maxW){
+        var sc = Math.abs(wa - wb);
+        if (!best || sc < best.sc) best = { sc: sc, a: a, b: b };
+      }
+    }
+    return best ? [best.a, best.b] : null;
+  }
+  function wrapText(ctx, text, maxW, maxLines, balanced){
+    /* 띄어쓰기에서 끊는 한국어 줄바꿈. 자리가 없으면 글자 단위로 끊고, 줄이 넘치면 말줄임. */
+    if (ctx.measureText(text).width <= maxW) return [text];
+    if (maxLines === 2 && balanced){
+      var two = splitTwo(ctx, text, maxW);
+      if (two) return two;
+    }
+    var lines = [], line = "", truncated = false;
     for (var i = 0; i < text.length; i++){
       var ch = text[i];
-      if (ctx.measureText(line + ch).width > maxW && line){
-        out.push(line);
-        if (out.length >= maxLines){
-          var last = out[maxLines - 1];
-          while (ctx.measureText(last + "…").width > maxW && last.length > 1) last = last.slice(0, -1);
-          out[maxLines - 1] = last + "…";
-          return out;
+      if (line && ctx.measureText(line + ch).width > maxW){
+        if (lines.length >= maxLines - 1){ truncated = true; break; }
+        var cut = line.lastIndexOf(" ");
+        if (cut > 2 && cut > line.length * 0.35){
+          lines.push(line.slice(0, cut));
+          line = line.slice(cut + 1) + ch;
+        } else {
+          lines.push(line);
+          line = (ch === " ") ? "" : ch;
         }
-        line = ch;
       } else {
         line += ch;
       }
     }
-    if (line) out.push(line);
-    return out.slice(0, maxLines);
+    if (line && lines.length < maxLines) lines.push(line.replace(/\s+$/, ""));
+    if (truncated && lines.length){
+      var last = lines[lines.length - 1];
+      while (last.length > 1 && ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+      lines[lines.length - 1] = last + "…";
+    }
+    return lines;
   }
 
   /* ── 공유 동작 ── */
