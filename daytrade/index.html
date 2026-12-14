@@ -94,6 +94,10 @@
   .lead .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .chip{font-size:11px;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 10px;color:rgba(247,244,234,.85);white-space:nowrap}
   .chip b{color:#FFE58C;font-family:var(--mono)}
+  @media (max-width:600px){
+    .lead .foot{gap:6px}
+    .lead .foot .chip{white-space:normal;font-size:10.5px;line-height:1.55;padding:4px 9px;max-width:100%}
+  }
 
   /* sections */
   .sec{margin:40px 0 0}
