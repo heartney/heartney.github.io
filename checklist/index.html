@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F6F1E6">
 <meta name="color-scheme" content="light only">
-<title>관계 위험도 체크리스트 · 부부 이혼부터 직장 빌런까지 30초</title>
-<meta name="description" content="부부 가상 이혼, 연인 손절, 직장 빌런까지. 관계별로 10문항만 체크하면 위험도 %와 유형, 대화 처방전 3줄이 바로 나옵니다. 로그인 없이 무료, 1호부터 시트처럼 계속 늘어납니다.">
+<title>관계 위험도 체크리스트 · 부부 이혼부터 직장 퇴사까지 1분</title>
+<meta name="description" content="부부 가상 이혼, 연인 손절, 직장 퇴사까지. 관계별로 10문항만 체크하면 위험도 %와 유형, 대화 처방전 3줄이 바로 나옵니다. 단톡방에 돌려보는 현실 디테일 문항, 로그인 없이 무료.">
 <meta name="author" content="하트니">
 <link rel="canonical" href="https://heartney.github.io/checklist/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하트니 관계 위험도 연구소">
 <meta property="og:title" content="관계 위험도 체크리스트 · 30초 자기점검">
-<meta property="og:description" content="부부 이혼 · 연인 손절 · 직장 빌런. 10문항 체크하면 위험도 %와 유형, 대화 처방전이 나옵니다.">
+<meta property="og:description" content="부부 이혼 · 연인 손절 · 직장 퇴사. 10문항 체크하면 위험도 %와 유형, 대화 처방전이 나옵니다.">
 <meta property="og:url" content="https://heartney.github.io/checklist/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="관계 위험도 체크리스트">
@@ -216,6 +216,40 @@
   }
   .vname{margin-top:10px;font-size:25px;font-weight:800;letter-spacing:-0.025em;line-height:1.32}
   .vhead{margin-top:9px;font-size:14.5px;line-height:1.82;color:var(--ink-2);word-break:keep-all}
+  .vshare{
+    margin-top:14px;padding-left:12px;border-left:2px solid var(--ac);
+    font-size:15px;font-weight:800;line-height:1.58;letter-spacing:-0.01em;color:var(--ink);word-break:keep-all;
+  }
+
+  /* ── 마지막 한 칸 (반대 신호) ────────── */
+  .lastwrap{
+    margin-top:18px;padding:12px 12px 13px;
+    border:1px dashed rgba(46,125,91,.40);border-radius:12px;background:rgba(46,125,91,.055);
+  }
+  .lq-label{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:900;letter-spacing:.09em;color:#2E7D5B;
+  }
+  .lq-label:before{content:"";width:4px;height:4px;border-radius:50%;background:#2E7D5B}
+  .lastwrap .q{margin-top:9px;background:rgba(255,253,248,.72);border-color:rgba(46,125,91,.24)}
+  .lastwrap .q:active{background:rgba(46,125,91,.10)}
+  .lastwrap .q[aria-pressed="true"]{background:rgba(46,125,91,.13);border-color:rgba(46,125,91,.46)}
+  .lastwrap .q[aria-pressed="true"] .box{background:#2E7D5B;border-color:#2E7D5B}
+  .lastwrap .q[aria-pressed="true"] .w{color:#2E7D5B}
+  .lq-note{margin-top:9px;font-size:11px;line-height:1.58;color:var(--ink-3);word-break:keep-all}
+  .lq-note b{color:#2E7D5B;font-weight:900}
+
+  .invbox{
+    margin-top:16px;padding:13px 13px 14px;
+    border:1px dashed rgba(46,125,91,.42);border-radius:12px;background:rgba(46,125,91,.06);
+  }
+  .invbox.off{border-color:rgba(23,20,16,.20);background:var(--paper)}
+  .invbox .ibl{font-size:10px;font-weight:900;letter-spacing:.09em;color:#2E7D5B}
+  .invbox.off .ibl{color:var(--ink-3)}
+  .invbox .ibq{margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+  .invbox .ibh{display:block;margin-top:10px;font-size:13.5px;font-weight:900;letter-spacing:-0.01em;color:#2E7D5B}
+  .invbox.off .ibh{color:#B5342C}
+  .invbox .ibd{margin-top:5px;font-size:12.5px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
 
   .sec{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
   .sec h3{
@@ -385,66 +419,73 @@ var SHEETS = [
     accentSoft: "#F9EDEF",
     accentLine: "#EAD2D7",
     intro: {
-      hook: "부부 사이,\n지금 몇 <em>%</em>일까",
-      lede: "이혼은 마지막 싸움에서 결정되지 않습니다. 그 전 몇 달 동안 아무 일도 없었던 것처럼 조용히 식어 있었을 뿐이죠. 아래 10개 중 요즘 우리 부부 이야기를 체크해 보세요.",
-      chips: ["10문항", "30초", "결과 바로", "가중치 반영"]
+      hook: "우리 부부,\n남은 건 <em>정</em>인가 <em>습관</em>인가",
+      lede: "이건 이혼 상담이 아니라 단톡방용입니다. 진짜 이혼하는 부부는 이런 거 안 봅니다. 아직 긴가민가해서 새벽에 혼자 검색해 본 사람이 맞는 자리예요.",
+      chips: ["10문항", "1분", "기록 안 남음", "결과 바로"]
     },
+    qhead: "솔직하게, 몇 개나 찔리나요",
     questions: [
-      { t: "싸우다 \"이혼\"이라는 말이 실제로 입 밖에 나온 적이 있다.", w: 3 },
-      { t: "둘이 밥을 먹어도 대화가 3분을 못 넘는다.", w: 2 },
-      { t: "배우자가 요즘 어디에 시간을 쓰는지 한 달째 모른다.", w: 2 },
-      { t: "이혼하면 집·돈·아이가 어떻게 될지 구체적으로 따져 본 적이 있다.", w: 3 },
-      { t: "싸운 뒤 화해를 안 한다. 며칠 지나면 아무 일 없던 것처럼 넘어간다.", w: 2 },
-      { t: "배우자에게 하는 말보다 친구에게 하는 하소연이 더 길다.", w: 1 },
-      { t: "같이 쓰는 돈인데, 상대가 모르는 지출이 있다.", w: 2 },
-      { t: "시댁·처가 이야기만 나와도 표정이 먼저 굳는다.", w: 1 },
-      { t: "스킨십이 3개월째 없다. 없어도 아쉽지 않다.", w: 2 },
-      { t: "\"이 사람이 아니어도 됐을 텐데\" 하는 생각이 든다.", w: 3 }
+      { t: "퇴근하고 주차장에 차 대고 시동 끈 뒤, 10분 넘게 아무것도 안 하고 앉아 있다가 올라간다.", w: 1 },
+      { t: "배우자가 '오늘 야근'이라고 하면, 답장은 아쉬운데 속으론 0.1초 '나이스' 한다.", w: 2 },
+      { t: "로또 1등 시나리오에 '배우자한테 말 안 함'이 들어 있다.", w: 1 },
+      { t: "숨소리, 쩝쩝거리는 소리, 젓가락 부딪히는 소리 중 하나는 요즘 진짜 못 듣겠다.", w: 2 },
+      { t: "배우자가 아프다고 하면 '어디 아파'보다 '저녁은?'이 먼저 나온다.", w: 2 },
+      { t: "배우자 폰이 울리면, 누가 보낸 건지 궁금하기보다 짜증이 먼저 올라온다.", w: 2 },
+      { t: "주말에 둘만 집에 있으면, 분리수거를 두 번에 나눠 내러 나간다.", w: 2 },
+      { t: "배우자 흉은 친정·시댁보다 친구 단톡방이나 익명 게시판에 더 길게 쓴다.", w: 2 },
+      { t: "배우자가 모르는 돈이 있고, 그게 걸리면 큰일 난다고 생각한다.", w: 3 },
+      { t: "싸우다 '내가 왜 이 사람이랑'까지 말이 올라왔다가, 한숨으로 끝낸 적 있다.", w: 3 }
     ],
+    last: {
+      t: "우리 잘 나가던 시절 얘기가 나오면, 아직 3초 안에 하나는 떠오른다.",
+      w: 3,
+      on: "위험도와 별개로, 기억이 남아 있다는 뜻입니다. 이 한 칸이 있는 부부는 대개 대화로 돌아옵니다. 돌아갈 때는 '그때 그 얘기'부터 꺼내세요.",
+      off: "이 한 칸이 비어 있다면, 숫자보다 이게 진짜 신호입니다. 좋았던 때가 기억나지 않는 관계는 고칠 대상이 아니라 정리할 대상에 가깝습니다."
+    },
     bands: [
       {
-        max: 19, meter: "안정", name: "무던한 동지형", color: "#2E7D5B",
-        head: "지금은 부부라기보다 오래 함께 산 동지에 가깝습니다. 나쁜 상태가 아니에요. 다만 이 온도가 3년쯤 이어지면 2단계로 조용히 넘어갑니다. 넘어갈 때는 아무 소리도 나지 않습니다.",
-        share: "싸우지 않는 게 아니라, 편해진 겁니다.",
+        max: 24, meter: "안정", name: "쩝쩝 소리도 괜찮은 부부", color: "#2E7D5B",
+        head: "지금은 정상 범위입니다. 싸우지 않는 게 아니라, 아직 서로가 귀찮지 않은 겁니다. 참고로 3번(로또)은 전 국민이 체크합니다. 그건 빼고 다시 세 보세요.",
+        share: "쩝쩝 소리가 아직 귀엽습니다.",
         rx: [
-          ["고맙다는 말을 하루 한 번", "무엇을 해줘서가 아니라, 있어 줘서. 이 구분이 오래된 부부를 살립니다."],
-          ["주 1회, 애 없이 2시간", "집 안이면 안 됩니다. 나가야 대화가 됩니다."],
-          ["서운한 건 그날 안에", "하루 넘기면 참은 게 아니라 쌓인 겁니다."]
+          ["고맙다는 말, 하루 한 번", "무엇을 해줘서가 아니라 같이 있어 줘서. 이 구분이 오래된 부부를 살립니다."],
+          ["일주일에 한 번, 집 밖에서 두 시간", "집 안에서는 대화가 안 됩니다. 나가야 사람이 됩니다."],
+          ["서운한 건 그날 안에", "하루 넘기면 참은 게 아니라 적립된 겁니다."]
         ],
-        line: "요즘 네가 제일 짜증나는 게 뭐야? 나는 그게 궁금해."
+        line: "오늘 하루 어땠어? 그냥 궁금해서."
       },
       {
-        max: 44, meter: "주의", name: "생활인 부부형", color: "#B87A16",
-        head: "생활은 잘 굴러갑니다. 청구서, 학원, 주말 계획까지. 그런데 두 사람 사이 이야기는 어디로 갔을까요. 이 단계가 가장 흔하고, 가장 안 보입니다.",
-        share: "생활은 잘 굴러가는데, 대화가 끊겼습니다.",
+        max: 49, meter: "주의", name: "주차장 10분형", color: "#B87A16",
+        head: "집에 들어가는 발이 조금 무거워졌습니다. 이 단계는 대개 '말 안 해도 알겠지'에서 시작됩니다. 문제는, 알겠지가 대개 모른다는 거죠. 여기서 3년이 조용히 지나갑니다.",
+        share: "집 앞에서 10분, 그게 시작입니다.",
         rx: [
-          ["질문을 좁히기", "\"요즘 힘든 거 있어?\"는 대개 \"없어\"로 끝납니다. \"요즘 제일 짜증 나는 일이 뭐야?\"가 낫습니다."],
-          ["해결하지 말고 5분만 듣기", "조언은 요청받았을 때만. 대부분은 말하고 나면 스스로 정리됩니다."],
-          ["이번 주에 한 번, 집 밖에서", "아이·집안일·돈은 금지 구역으로 두고 30분만."]
+          ["차에서 내릴 때 한 마디", "그 10분 동안 무슨 생각 했는지, 농담처럼 꺼내 보세요. 진짜 답이 나옵니다."],
+          ["'힘들어?' 대신 '짜증나는 거 있어?'", "힘들다는 '없어'로 끝납니다. 짜증은 구체적으로 나옵니다."],
+          ["주말 하루는 각자", "붙어 있는 게 화목은 아닙니다. 떨어져 있어도 괜찮아야 오래 갑니다."]
         ],
-        line: "오늘 얘기 좀 하자. 고치자는 거 아니고, 그냥 궁금해서."
+        line: "요즘 나한테 짜증나는 거 하나만 말해줘. 안 혼내."
       },
       {
-        max: 69, meter: "경고", name: "냉전 예비군형", color: "#CF5A22",
-        head: "싸우지 않는 게 아니라 피하는 중입니다. 회피가 길어지면 감정은 줄고 명분만 남습니다. 그때부터는 대화가 아니라 재판이 됩니다.",
-        share: "피하는 중입니다. 화해가 아니라 회피입니다.",
+        max: 74, meter: "경고", name: "로또 1등 도주 예비군", color: "#CF5A22",
+        head: "지금 이 관계를 붙잡고 있는 건 애정이 아니라 '당장 바꿀 게 없어서'입니다. 이 구간은 조용합니다. 싸우지도 않고, 그냥 하루하루 지나갑니다. 대개 여기서 5년이 갑니다.",
+        share: "로또 되면 조용히 튈 계획이 있습니다.",
         rx: [
-          ["화해 말고 정리", "누가 맞는지는 빼고, 다음에 같은 일이 생기면 어떻게 할지 한 줄만 정하세요."],
-          ["미안하다 대신 행동 짚기", "\"그때 내가 ○○해서 네가 ○○했겠구나.\" 짐작을 말로 꺼내면 방어가 풀립니다."],
-          ["두 번쯤은 점검 상담", "결론을 내러 가는 자리가 아닙니다. 두 사람이 같은 이야기를 하는지 확인하는 자리예요."]
+          ["결론 말고 조건 하나", "'그만하자'보다 '이게 안 되면 못 하겠다'를 먼저 말하세요. 하나만."],
+          ["밤 11시 이후 대화 금지", "그 시간에 오가는 말은 대부분 협박이 됩니다."],
+          ["혼자 사흘", "집을 비우고 혼자 지내 보세요. 보고 싶은지, 편한지가 답입니다."]
         ],
-        line: "싸우자는 게 아니고, 이 상태로 1년 더 가면 어떨지 이야기하고 싶어."
+        line: "우리 지금 상태로 1년 더 가면 어떨 것 같아? 나는 좀 무서워."
       },
       {
-        max: 100, meter: "위험", name: "냉전 직전 시한폭탄형", color: "#B5342C",
-        head: "마음속에서는 이미 한 번 이혼했습니다. 남은 건 말할 타이밍이고, 그 타이밍을 놓치면 사건이 대신 말해 줍니다. 지금은 감정이 아니라 순서의 문제입니다.",
-        share: "이미 마음속에서 한 번 이혼했습니다.",
+        max: 100, meter: "위험", name: "식탁에서 남남", color: "#B5342C",
+        head: "마음은 이미 정리됐고, 남은 건 말할 타이밍입니다. 이 단계에서 제일 위험한 건 다툼이 아니라 아무 일도 안 일어나는 것입니다. 가만히 있으면 사건이 대신 말해 줍니다.",
+        share: "같은 밥상, 다른 생각.",
         rx: [
-          ["결론 대신 조건 3개", "지금은 \"그만하자\"보다 \"이게 안 되면 못 하겠다\"를 말할 때입니다. 종이에 세 개만 적으세요."],
-          ["밤 11시 이후 금지", "그 시간에 오가는 말은 대부분 협박이 됩니다. 대화는 낮에, 한 번에 30분."],
-          ["감정과 계산 분리", "집·돈·아이는 따로 표로 정리하세요. 감정으로 정하면 두 번 후회합니다."]
+          ["감정과 계산 분리", "집·돈·아이는 표로, 마음은 따로. 섞으면 두 번 후회합니다."],
+          ["아이 앞에서 하지 않기", "아이는 다 압니다. 기억도 합니다. 20년 뒤에 꺼냅니다."],
+          ["전문가 한 번", "결론 내러 가는 자리가 아닙니다. 두 사람이 같은 얘기를 하는지 확인하는 자리예요."]
         ],
-        line: "결정하자는 게 아니야. 뭐가 안 되면 못 하겠는지부터 말해보고 싶어.",
+        line: "싸우자는 게 아니야. 우리가 어디서부터 어긋났는지 알고 싶어.",
         foot: "법률 상담이 필요하면 대한법률구조공단 132. 무료 지원 여부는 자격에 따라 다릅니다."
       }
     ]
@@ -460,63 +501,70 @@ var SHEETS = [
     accentSoft: "#FCEDF1",
     accentLine: "#F3D3DC",
     intro: {
-      hook: "이 사람,\n계속 만나도 <em>될까</em>",
-      lede: "이별은 한 번의 사건으로 결정되지 않습니다. 반복되는 작은 무시가 쌓여 어느 날 계산이 끝나 있는 거죠. 10개 중 요즘 내 연애에 해당하는 걸 체크해 보세요.",
-      chips: ["10문항", "30초", "결과 바로", "가중치 반영"]
+      hook: "이 사람이랑\n<em>올해</em>도 사귈까",
+      lede: "헤어질 결심은 한 번에 오지 않습니다. '오늘은 그냥 귀찮은 날'이 3주째 이어졌다면, 그게 이미 답입니다. 10개 중 몇 개나 해당되는지 보세요.",
+      chips: ["10문항", "1분", "기록 안 남음", "결과 바로"]
     },
+    qhead: "요즘 내 연애, 몇 개나 찔리나요",
     questions: [
-      { t: "내가 서운하다고 말하면 \"네가 예민한 거야\"로 돌아온다.", w: 2 },
-      { t: "연락이 없으면 불안보다 \"아, 또\" 하는 체념이 먼저 든다.", w: 3 },
-      { t: "만나자는 약속은 거의 항상 내가 잡는다.", w: 2 },
-      { t: "친구에게 이 사람 이야기를 할 때 이유를 붙여 변명하게 된다.", w: 2 },
-      { t: "1년 뒤를 그려 보면 설렘이 아니라 피곤한 장면만 떠오른다.", w: 3 },
-      { t: "미안하다는 말은 있는데 바뀌는 건 없다.", w: 2 },
-      { t: "생일·기념일을 내가 챙기지 않으면 그냥 지나간다.", w: 1 },
-      { t: "싸운 뒤 해결은 없고, 시간이 지나면 아무 일 없던 것처럼 된다.", w: 2 },
-      { t: "이 사람과의 관계를 SNS에 한 번도 올린 적이 없다. 상대가 싫어해서.", w: 1 },
-      { t: "다른 사람에게 설레는 마음을 발견했고, 그게 죄책감보다 안도였다.", w: 3 }
+      { t: "카톡 '1'이 안 없어져도 불안하지 않다. 오히려 좀 편하다.", w: 2 },
+      { t: "주말 약속이 상대 사정으로 깨지면, 아쉬움보다 '잘됐다'가 먼저 든다.", w: 2 },
+      { t: "손잡거나 뽀뽀할 때, 설렘보다 '또 해야 하네'가 스친다.", w: 2 },
+      { t: "맛있는 거 먹자고 하면, 설렘보다 돈·시간 계산이 먼저 난다.", w: 2 },
+      { t: "길에서 괜찮은 사람을 보면 '나 아직 시장에서 먹히나' 계산부터 한다.", w: 1 },
+      { t: "서운해도 말하면 30분 더 얘기해야 해서, 그냥 '응 알았어' 하고 닫는다.", w: 2 },
+      { t: "친구들 앞에서 이 사람 칭찬은 안 하고, 하소연만 늘었다.", w: 2 },
+      { t: "결혼이나 내년 계획 얘기가 나오면, 화제를 자연스럽게 돌린다.", w: 3 },
+      { t: "맞춤법, 젓가락질, 옷 취향 중 하나가 요즘 유난히 눈에 거슬린다.", w: 1 },
+      { t: "'헤어지자'를 내가 말하면 나쁜 사람이 될 것 같아서, 상대가 먼저 지치길 기다린다.", w: 3 }
     ],
+    last: {
+      t: "이 사람이 다치는 꿈을 꾸고 식은땀을 흘린 적이, 최근 석 달 안에 있다.",
+      w: 3,
+      on: "싫어하는 게 아니라 지친 겁니다. 지친 마음은 쉬면 돌아옵니다. 미움은 안 돌아오지만요.",
+      off: "최근 석 달, 이 사람이 다쳐도 담담할 것 같다면. 그게 지금 온도입니다. 설렘이 없는 건 괜찮아도, 걱정이 없는 건 다릅니다."
+    },
     bands: [
       {
-        max: 19, meter: "안정", name: "천천히 가도 되는 사이", color: "#2E7D5B",
-        head: "지금은 괜찮습니다. 문제가 있다면 이 사람이 아니라 타이밍일 수 있으니 속도를 내지 마세요. 급한 쪽이 늘 손해를 봅니다.",
-        share: "지금은 괜찮습니다. 서두르지만 마세요.",
+        max: 24, meter: "안정", name: "카톡 1이 반가운 사이", color: "#2E7D5B",
+        head: "아직 설렘이 남아 있습니다. 이 단계에서 조심할 건 상대가 아니라 속도입니다. 급한 쪽이 늘 손해를 봅니다.",
+        share: "카톡 1이 아직 반갑습니다.",
         rx: [
-          ["좋은 점 세 개를 적어 두기", "힘든 날, 그 종이가 판단을 대신합니다."],
-          ["불편한 건 한 번에 하나", "세 개를 한꺼번에 꺼내면 그건 대화가 아니라 고발입니다."],
-          ["속도는 내가 정하기", "남들보다 느려도 됩니다. 관계에 정답 시한은 없습니다."]
+          ["좋은 점 세 개, 메모에", "힘든 날엔 그 메모가 판단을 대신합니다."],
+          ["불편한 건 한 번에 하나", "세 개를 꺼내면 대화가 아니라 고발이 됩니다."],
+          ["속도는 내가 정하기", "남들보다 느려도 됩니다. 연애에 시한은 없습니다."]
         ],
         line: "나 지금 이게 좋아. 서두르진 말자."
       },
       {
-        max: 44, meter: "주의", name: "온도차 조율 구간", color: "#B87A16",
-        head: "좋은데 자꾸 내가 더 애쓰는 느낌. 그 느낌은 대개 사실입니다. 문제는 상대가 아니라, 그 차이를 말하지 않은 시간입니다.",
-        share: "내가 더 애쓰는 느낌. 그건 대개 사실입니다.",
+        max: 49, meter: "주의", name: "주말이 편해진 사이", color: "#B87A16",
+        head: "설렘이 줄어든 게 아니라 편해진 겁니다. 문제는 편함과 무관심이 생김새가 똑같다는 것. 구분법은 하나입니다. 상대가 아플 때 배가 아픈가, 귀찮은가.",
+        share: "편한 건지, 시든 건지.",
         rx: [
           ["다음 약속은 잡지 말고 기다리기", "먼저 잡는지가 답입니다. 기준은 일주일."],
-          ["설명 3개 붙이지 않기", "\"나 요즘 이게 서운해\" 한 문장이면 됩니다. 이유를 길게 달면 협상이 됩니다."],
-          ["참는 시간 재기", "2주가 넘으면 배려가 아니라 습관입니다."]
+          ["설명 세 개 붙이지 않기", "'나 요즘 이게 서운해' 한 문장이면 충분합니다."],
+          ["같은 데이트 말고 처음 가는 곳", "새로움이 설렘을 대신하진 않지만, 대화는 만들어 줍니다."]
         ],
         line: "나 요즘 네가 먼저 연락하는 날이 없어서 좀 서운해."
       },
       {
-        max: 69, meter: "경고", name: "손절 예약 대기", color: "#CF5A22",
-        head: "헤어질 이유는 충분한데 결정할 용기가 없는 상태입니다. 이 구간이 가장 오래갑니다. 1년, 2년이 여기서 사라집니다.",
-        share: "이유는 충분한데, 용기가 없습니다.",
+        max: 74, meter: "경고", name: "의무 방어전 권태기형", color: "#CF5A22",
+        head: "손잡는 게 의무가 됐습니다. 이 구간에서 사람들이 하는 착각은 '바뀌면 다시 좋아질 것'입니다. 바뀌지 않습니다. 3년 뒤에도 같은 자리에서 같은 생각을 합니다.",
+        share: "손잡는 게 숙제가 됐습니다.",
         rx: [
-          ["\"바뀌면\" 대신 \"이대로 3년\"", "지금 이 상태가 그대로 이어진다고 상상하세요. 견딜 만한가요?"],
-          ["3개월 뒤의 나로 판단", "지금보다 편한가? 그게 유일한 기준입니다."],
-          ["정리는 짧게", "이유 세 개면 충분합니다. 설득하려 들면 더 길어지고 더 아픕니다."]
+          ["'바뀌면' 대신 '이대로 3년'", "지금 이 상태가 그대로 이어진다고 상상하세요. 견딜 만한가요?"],
+          ["3개월 뒤의 나로 판단", "지금보다 편한가. 그게 유일한 기준입니다."],
+          ["정리는 짧게", "이유 세 개면 충분합니다. 설득하려 들면 길어지고 더 아픕니다."]
         ],
         line: "나는 이 관계를 그만두려고 해. 오래 생각했고, 네 탓만 하려는 것도 아니야."
       },
       {
-        max: 100, meter: "위험", name: "마음은 이미 이사 갔다", color: "#B5342C",
-        head: "지금 힘든 건 이별이 아니라 죄책감입니다. 미안함과 사랑은 다릅니다. 미안해서 붙잡으면 둘 다 더 다칩니다.",
-        share: "힘든 건 이별이 아니라 죄책감입니다.",
+        max: 100, meter: "위험", name: "상대가 먼저 지치길 기다리는 중", color: "#B5342C",
+        head: "헤어질 마음은 있는데 나쁜 사람이 되기는 싫습니다. 그래서 상대가 먼저 지치길 기다립니다. 이 시간이 제일 길고 제일 지칩니다. 상대도 알고 있습니다.",
+        share: "나쁜 사람이 되기 싫어서 기다립니다.",
         rx: [
-          ["만나서, 짧게, 한 번에", "문자로 끝내거나 늘리면 서로 더 아픕니다. 장소는 조용한 곳이면 충분합니다."],
-          ["상대 반응까지 책임지지 않기", "내 마음을 말하는 일과 상대를 치료하는 일은 다릅니다."],
+          ["먼저 말하기", "기다리면 상대가 먼저 말합니다. 그때는 이유도 명분도 내 것이 아닙니다."],
+          ["만나서, 짧게, 한 번에", "문자로 끝내면 3주 더 갑니다."],
           ["2주는 연락 끊기", "그 2주가 진짜 답을 알려줍니다. 다시 흔들리면 그때 판단하세요."]
         ],
         line: "좋았던 시간은 진짜였어. 근데 나는 여기서 멈추는 게 맞는 것 같아."
@@ -527,73 +575,80 @@ var SHEETS = [
   /* ─────────────────────────── 3호 ─────────────────────────── */
   {
     no: 3,
-    tab: "직장 빌런",
-    name: "직장 빌런 판독 체크리스트",
+    tab: "직장 퇴사",
+    name: "직장 퇴사 위험도 체크리스트",
     kicker: "03 / WORKPLACE",
     accent: "#2C5C88",
     accentSoft: "#EAF1F8",
     accentLine: "#CFDEEE",
     intro: {
-      hook: "이 사람과 일하면\n<em>내가</em> 먼저 나간다",
-      lede: "사람을 그만두게 하는 건 업무량이 아니라 사람입니다. 옆자리 그 사람, 10개 중 몇 개나 해당되나요. 한 사람만 떠올리고 체크하세요.",
-      chips: ["10문항", "30초", "결과 바로", "가중치 반영"]
+      hook: "이 회사,\n<em>내년</em>에도 다닐까",
+      lede: "사람을 그만두게 하는 건 업무량이 아니라, 회사 근처에 도착했을 때 드는 그 기분입니다. 아침에 몸이 먼저 아는 걸, 이제 숫자로 확인해 보세요.",
+      chips: ["10문항", "1분", "기록 안 남음", "결과 바로"]
     },
+    qhead: "요즘 출근, 몇 개나 찔리나요",
     questions: [
-      { t: "잘되면 자기 공이고, 안 되면 남의 탓이다.", w: 2 },
-      { t: "회의에서 내 의견이 나오면 \"그건 좀...\"으로 시작한다.", w: 3 },
-      { t: "퇴근 5분 전에 일을 던진다.", w: 2 },
-      { t: "내가 없을 때 내 이야기가 오갔다는 걸 두 번 이상 들었다.", w: 2 },
-      { t: "잘못을 물으면 \"저한테 물어보시면...\"이라며 말을 돌린다.", w: 3 },
-      { t: "사적인 부탁을 업무인 것처럼 말한다.", w: 2 },
-      { t: "내가 한 일을 상사에게 자기 말로 바꿔 브리핑한다.", w: 1 },
-      { t: "이 사람과 이야기하고 나면 이유 없이 기분이 나빠져 있다.", w: 2 },
-      { t: "이 사람 때문에 이직을 검색한 적이 있다.", w: 3 },
-      { t: "점심시간에 이 사람 이야기로 30분이 지나간다.", w: 1 }
+      { t: "일요일 저녁 7시만 넘으면 속이 더부룩하고, 월요일 아침이 미리 걱정된다.", w: 2 },
+      { t: "회사 단톡방 알림음에 심장이 먼저 반응한다. 내용은 아직 안 봤는데.", w: 2 },
+      { t: "그 사람이 말을 걸면 속으로 '또 시작이네'를 세 번 외우고 나서 대답한다.", w: 2 },
+      { t: "엘리베이터에서 마주칠까 봐 계단을 쓰거나, 화장실로 피한 적 있다.", w: 3 },
+      { t: "화장실 칸에 앉아서 채용 공고를 연다. 지원은 안 하고 목록만 본다.", w: 3 },
+      { t: "'이 돈 받고 내가 왜'가 하루에 세 번은 나온다.", w: 2 },
+      { t: "회식에서 잔에 입만 대는 척하고, 안주만 먹는다.", w: 1 },
+      { t: "내 성과가 남의 것처럼 정리되는 걸 보고, 밤에 이불을 발로 찼다.", w: 2 },
+      { t: "연차 쓸 때 이유를 지어내느라, 하루 전날 밤을 다 쓴다.", w: 1 },
+      { t: "휴대폰 메모에 사직서 초안이 있다. 세 번은 고쳤다.", w: 2 }
     ],
+    last: {
+      t: "다른 데서 같은 돈을 준대도, 여기 남을 이유를 하나는 말할 수 있다.",
+      w: 3,
+      on: "돈 때문이 아니라 사람 때문이라면, 아직 고칠 여지가 있습니다. 퇴사는 마지막 카드로 남겨 두세요.",
+      off: "남을 이유를 못 대는 상태입니다. 이건 게으름이 아니라 결론이 가까워졌다는 뜻입니다. 결론은 서두르지 말고, 대신 준비를 시작하세요."
+    },
     bands: [
       {
-        max: 19, meter: "안정", name: "그냥 동료", color: "#2E7D5B",
-        head: "성격이 다른 동료일 뿐입니다. 친해질 필요도, 미워할 필요도 없습니다. 이 정도면 회사 생활의 정상 비용이에요.",
-        share: "성격이 다른 동료일 뿐입니다.",
+        max: 24, meter: "안정", name: "월요일이 두렵지 않은 사람", color: "#2E7D5B",
+        head: "지금 회사는 견딜 만합니다. 성격 다른 사람 한 명쯤은 회사 생활의 정상 비용입니다. 이 정도면 이직 생각 없이 1년은 더 갑니다.",
+        share: "월요일이 아직 두렵지 않습니다.",
         rx: [
-          ["업무는 문서로", "구두로 받은 건 한 줄로 확인해 남기세요."],
-          ["잡담은 세 문장에서", "더 붙이면 다음엔 부탁이 됩니다."],
-          ["호의는 한 번만", "두 번째부터는 그냥 이용입니다."]
+          ["업무는 메시지로", "구두로 받은 건 한 줄로 남기세요. 그 한 줄이 나중에 나를 지킵니다."],
+          ["잡담은 세 문장", "더 붙이면 다음엔 부탁이 됩니다."],
+          ["성과는 상사 앞에서", "내가 말하지 않으면 남의 것이 됩니다."]
         ],
-        line: "확인했습니다. 진행 상황은 메일로 공유드릴게요."
+        line: "이번 건은 제가 맡는 범위부터 확인하고 싶습니다."
       },
       {
-        max: 44, meter: "주의", name: "성격 차이 정도", color: "#B87A16",
-        head: "불편하지만 견딜 만합니다. 지금 선을 그어 두면 1년 뒤가 편하고, 안 그으면 그 사람이 기준이 됩니다.",
-        share: "불편하지만 견딜 만합니다. 지금 선을 그으세요.",
+        max: 49, meter: "주의", name: "일요일 저녁 배 아픈 사람", color: "#B87A16",
+        head: "몸이 먼저 반응하기 시작했습니다. 이건 게으름이 아니라 신호입니다. 지금 선을 그어 두면 1년 뒤가 편하고, 안 그으면 그 사람이 기준이 됩니다.",
+        share: "일요일 저녁, 배가 아픕니다.",
         rx: [
-          ["구두로 받고 메일로 확인", "\"방금 말씀하신 것, 이렇게 이해했습니다.\" 이 한 줄이 나중에 증거가 됩니다."],
-          ["감정 예측하지 않기", "기분이 어떻게 될지 맞히려 들면 소모만 큽니다. 사실만 주고받으세요."],
-          ["평가는 상사가 한다", "이 사람의 평가는 내 평가가 아닙니다. 성과는 상사에게 직접 보이세요."]
+          ["구두 지시는 메일로 확인", "'방금 말씀하신 것, 이렇게 이해했습니다' 한 줄이면 됩니다."],
+          ["기분 예측하지 않기", "기분 맞히려 들면 소모만 큽니다. 사실만 주고받으세요."],
+          ["퇴근 후 30분은 회사 얘기 금지", "그 30분이 회복 시간입니다. 없으면 다음 날이 더 무겁습니다."]
         ],
-        line: "이번 건은 제가 맡는 범위가 어디까지인지 먼저 확인하고 싶습니다."
+        line: "이번 건은 제가 판단할 범위가 아니라서, 기준을 문서로 받고 싶습니다."
       },
       {
-        max: 69, meter: "경고", name: "선 긋고 일하기", color: "#CF5A22",
-        head: "이미 업무가 아니라 감정 소모입니다. 관계를 고치려 하지 말고 거리만 정확히 두세요. 고치는 건 상대의 몫입니다.",
-        share: "업무가 아니라 감정 소모입니다.",
+        max: 74, meter: "경고", name: "화장실에서 채용 공고 보는 사람", color: "#CF5A22",
+        head: "이미 몸은 이직을 준비하고 있습니다. 화장실 칸에서 보는 그 목록이 답입니다. 문제는 그걸로 아무것도 안 한다는 것. 준비 없이 나가면 다음 회사에서 같은 사람을 만납니다.",
+        share: "화장실에서 채용 공고를 봅니다.",
         rx: [
-          ["모든 지시·변경은 메시지로", "말로만 하는 사람은 나중에 말을 바꿉니다."],
-          ["반박 대신 질문", "\"그 기준이 뭔가요?\"가 가장 셉니다. 감정 없이 무너뜨립니다."],
-          ["이 사람 이야기는 하루 5분", "그 시간이 실제 손실입니다. 남는 게 없습니다."]
+          ["지원은 안 해도 조건은 적기", "연봉·거리·야근. 세 개만 적으면 시장 가격이 보입니다."],
+          ["기록 세 줄", "날짜·시간·발언. 다섯 개가 모이면 그건 성격이 아니라 패턴입니다."],
+          ["사람 말고 업무로", "'이 건 때문에 일정이 이틀 밀렸습니다.' 이렇게 말해야 위가 움직입니다."]
         ],
-        line: "그 부분은 제가 판단할 수 있는 게 아니라서, 기준을 문서로 받으면 좋겠습니다."
+        line: "이 건은 구두로만 진행되어서, 제가 이해한 내용을 정리해 메일로 보내겠습니다."
       },
       {
-        max: 100, meter: "위험", name: "기록 필수 빌런", color: "#B5342C",
-        head: "지금 필요한 건 참는 게 아니라 기록입니다. 감정은 기억이 흐려지지만 기록은 흐려지지 않습니다. 이기는 사람은 목소리 큰 사람이 아니라 자료 있는 사람입니다.",
-        share: "필요한 건 참는 게 아니라 기록입니다.",
+        max: 100, meter: "위험", name: "영혼 탈곡 좀비형", color: "#B5342C",
+        head: "지금 필요한 건 참는 게 아니라 퇴사 날짜입니다. 날짜가 없으면 5년이 갑니다. 그리고 5년 뒤엔 나갈 용기도 같이 사라집니다.",
+        share: "필요한 건 인내가 아니라 퇴사 날짜입니다.",
         rx: [
-          ["날짜·시간·발언 3줄", "다섯 건이 모이면 그건 성격이 아니라 패턴입니다."],
-          ["사람 말고 업무 영향으로", "\"이 건 때문에 일정이 이틀 밀렸습니다.\" 이렇게 말해야 상사가 움직입니다."],
-          ["상담 창구를 미리 알아두기", "노무 상담 1350. 이직은 감정이 아니라 조건으로 판단하세요."]
+          ["날짜부터 정하기", "언제까지 있겠다. 그 날짜가 있어야 그 안에서 버팁니다."],
+          ["생활비 3개월", "돈이 있으면 참는 게 아니라 고를 수 있게 됩니다."],
+          ["기록과 상담", "노무 상담 1350. 신고는 별도 절차이고, 기록이 있으면 선택지가 생깁니다."]
         ],
-        line: "이 건은 구두로만 진행되어서, 제가 이해한 내용을 정리해 메일로 보내겠습니다.",
+        line: "당장 그만두자는 게 아니라, 언제까지는 있겠다는 얘기를 하고 싶습니다.",
         foot: "노무 상담 1350(고용노동부). 신고·진정은 별도 절차이며, 이 페이지는 법률 안내가 아닙니다."
       }
     ]
@@ -646,7 +701,7 @@ var SHEETS = [
   var sheetsEl = document.getElementById("sheets");
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
-  var state = SHEETS.map(function(){ return { view: "intro", sel: {} }; });
+  var state = SHEETS.map(function(){ return { view: "intro", sel: {}, inv: false }; });
   var cur = 0;
 
   /* ── 유틸 ── */
@@ -675,17 +730,19 @@ var SHEETS = [
 
   /* ── 계산 ── */
   function calc(i){
-    var s = SHEETS[i], sel = state[i].sel;
+    var s = SHEETS[i], sel = state[i].sel, inv = !!state[i].inv && !!s.last;
     var score = 0, max = 0, items = [];
     s.questions.forEach(function(q, k){
       max += q.w;
       if (sel[k]) { score += q.w; items.push({ t: q.t, w: q.w, k: k }); }
     });
+    if (inv) score -= s.last.w;
+    if (score < 0) score = 0;
     var pct = max ? Math.round(score / max * 100) : 0;
     var band = s.bands[0];
     for (var b = 0; b < s.bands.length; b++){ if (pct <= s.bands[b].max) { band = s.bands[b]; break; } }
     items.sort(function(a, b){ return b.w - a.w || a.k - b.k; });
-    return { score: score, max: max, pct: pct, band: band, items: items, checked: items.length };
+    return { score: score, max: max, pct: pct, band: band, items: items, checked: items.length, inv: inv };
   }
 
   /* ── 탭 ── */
@@ -744,21 +801,41 @@ var SHEETS = [
   }
 
   function quizHTML(s){
+    var total = s.questions.reduce(function(a, q){ return a + q.w; }, 0);
     var rows = s.questions.map(function(q, k){
-      return '<button class="q" data-k="' + k + '" aria-pressed="' + (state[cur].sel[k] ? "true" : "false") + '">' +
+      var on = !!state[cur].sel[k];
+      return '<button class="q" data-k="' + k + '" aria-pressed="' + (on ? "true" : "false") + '">' +
         '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.6L19 7"/></svg></span>' +
         '<span class="qt">' + esc(q.t) +
-          '<span class="w" data-w="' + q.w + '">' + (state[cur].sel[k] ? "+" + q.w : new Array(q.w + 1).join("●") + new Array(4 - q.w).join("○")) + '</span>' +
+          '<span class="w" data-w="' + q.w + '">' + (on ? "+" + q.w : "") + '</span>' +
         '</span>' +
       '</button>';
     }).join("");
+
+    var lastBlock = "";
+    if (s.last){
+      var drop = total ? Math.round(s.last.w / total * 100) : 0;
+      var lon = !!state[cur].inv;
+      lastBlock = '<div class="lastwrap">' +
+        '<div class="lq-label">마지막 한 칸 · 반대 신호</div>' +
+        '<button class="q" data-inv="1" aria-pressed="' + (lon ? "true" : "false") + '">' +
+          '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.6L19 7"/></svg></span>' +
+          '<span class="qt">' + esc(s.last.t) +
+            '<span class="w">' + (lon ? "−" + s.last.w : "") + '</span>' +
+          '</span>' +
+        '</button>' +
+        '<p class="lq-note">이건 위험 신호가 아닙니다. 체크하면 위험도가 <b>' + drop + '%p</b> 내려갑니다. 진짜 끝내는 사람은 이 칸을 못 채웁니다.</p>' +
+      '</div>';
+    }
+
     return '<div class="view">' +
-      '<div class="qtop"><h2>' + esc(s.tab) + ', 몇 개나 해당되나요</h2>' +
+      '<div class="qtop"><h2>' + esc(s.qhead || (s.tab + ", 몇 개나 해당되나요")) + '</h2>' +
         '<span class="qcount" id="qcount" aria-live="polite">체크 <b>0</b>/' + s.questions.length + '</span></div>' +
       '<div class="track"><i id="track"></i></div>' +
       '<div class="qlist">' + rows + '</div>' +
+      lastBlock +
       '<div class="qcta"><button class="btn" data-go="result">결과 보기</button>' +
-        '<p class="micro">체크한 개수는 점수에 반영됩니다 · ●가 많을수록 무거운 신호</p></div>' +
+        '<p class="micro">체크 즉시 점수가 쌓입니다 · 기록은 어디에도 남지 않습니다</p></div>' +
     '</div>';
   }
 
@@ -773,7 +850,17 @@ var SHEETS = [
       ? '<ul class="heavy">' + r.items.slice(0, 3).map(function(it){
           return '<li>' + esc(it.t) + '</li>';
         }).join("") + '</ul>'
-      : '<p class="none">체크한 항목이 없습니다. 지금은 신호가 거의 없는 상태예요. 이 결과를 유지하는 게 목표입니다.</p>';
+      : '<p class="none">하나도 안 찔렸습니다. 지금 이 상태를 유지하는 게 목표입니다.</p>';
+
+    var invBlock = "";
+    if (s.last){
+      invBlock = '<div class="invbox' + (r.inv ? '' : ' off') + '">' +
+        '<div class="ibl">마지막 한 칸 · ' + (r.inv ? '남아 있음' : '비어 있음') + '</div>' +
+        '<p class="ibq">' + esc(s.last.t) + '</p>' +
+        '<strong class="ibh">' + (r.inv ? '아직 남아 있습니다' : '이 칸이 비어 있습니다') + '</strong>' +
+        '<p class="ibd">' + esc(r.inv ? s.last.on : s.last.off) + '</p>' +
+      '</div>';
+    }
 
     var rx = r.band.rx.map(function(pair, i){
       return '<li><span class="n">' + (i + 1) + '</span><div><strong>' + esc(pair[0]) + '</strong>' +
@@ -787,9 +874,12 @@ var SHEETS = [
       '<div class="segs" aria-hidden="true">' + segs + '</div>' +
       '<div class="scale"><span>안정 0</span><span>100 위험</span></div>' +
       '<div class="vtag" style="color:' + band.color + ';background:' + band.color + '14;border-color:' + band.color + '38">' +
-        band.meter + ' · ' + r.checked + '/' + s.questions.length + '개 해당 · ' + r.score + '/' + r.max + '점</div>' +
+        band.meter + ' · ' + r.checked + '/' + s.questions.length + '개 찔림</div>' +
       '<h2 class="vname">' + esc(band.name) + '</h2>' +
+      '<p class="vshare">' + esc(band.share) + '</p>' +
       '<p class="vhead">' + esc(band.head) + '</p>' +
+
+      invBlock +
 
       '<div class="sec"><h3>가장 무거운 신호<small>무게 순</small></h3>' + heavy + '</div>' +
 
@@ -940,7 +1030,7 @@ var SHEETS = [
     x.strokeStyle = "rgba(23,20,16,0.14)"; x.lineWidth = 1.4;
     x.beginPath(); x.moveTo(M, 1214); x.lineTo(W - M, 1214); x.stroke();
     x.fillStyle = "#8F8776"; x.font = F(600, 24);
-    x.fillText("10문항 중 " + r.checked + "개 해당 · 총점 " + r.score + "/" + r.max, M, 1258);
+    x.fillText("10문항 중 " + r.checked + "개 찔림" + (r.inv ? " · 마지막 한 칸 남음" : " · 마지막 한 칸 비어 있음"), M, 1258);
     x.fillStyle = "#171410"; x.font = F(800, 27);
     x.fillText("heartney.github.io/checklist", M, 1300);
     x.textAlign = "right";
@@ -1081,6 +1171,7 @@ var SHEETS = [
     var reset = t.closest("[data-reset]");
     if (reset){
       state[cur].sel = {};
+      state[cur].inv = false;
       state[cur].view = "intro";
       render();
       return;
@@ -1101,6 +1192,17 @@ var SHEETS = [
       return;
     }
 
+    var invBtn = t.closest("[data-inv]");
+    if (invBtn){
+      state[cur].inv = !state[cur].inv;
+      var ion = state[cur].inv;
+      invBtn.setAttribute("aria-pressed", ion ? "true" : "false");
+      var iw = invBtn.querySelector(".w");
+      if (iw) iw.textContent = ion ? "−" + SHEETS[cur].last.w : "";
+      if (ion) buzz(8);
+      return;
+    }
+
     var q = t.closest(".q");
     if (q){
       var k = q.dataset.k;
@@ -1111,7 +1213,7 @@ var SHEETS = [
       var w = q.querySelector(".w");
       if (w){
         var wv = +w.dataset.w;
-        w.textContent = on ? "+" + wv : new Array(wv + 1).join("●") + new Array(4 - wv).join("○");
+        w.textContent = on ? "+" + wv : "";
       }
       updateQuizCount();
     }
@@ -1137,7 +1239,7 @@ var SHEETS = [
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"관계 위험도 체크리스트","url":"https://heartney.github.io/checklist/","description":"부부 가상 이혼, 연인 손절, 직장 빌런을 10문항으로 체크하는 관계 위험도 자기점검 도구.","inLanguage":"ko","author":{"@type":"Person","name":"하트니"},"isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"WebPage","name":"관계 위험도 체크리스트","url":"https://heartney.github.io/checklist/","description":"부부 가상 이혼, 연인 손절, 직장 퇴사 위험도를 10문항으로 체크하는 관계 위험도 자기점검 도구.","inLanguage":"ko","author":{"@type":"Person","name":"하트니"},"isAccessibleForFree":true}
 </script>
 </body>
 </html>
