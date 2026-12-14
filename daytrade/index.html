@@ -41,7 +41,7 @@
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; color:var(--ink); font-family:var(--font); line-height:1.6;
-    letter-spacing:-0.012em; overflow-x:hidden;
+    letter-spacing:-0.012em; overflow-x:hidden; word-break:keep-all; overflow-wrap:break-word;
     background:
       repeating-linear-gradient(0deg, transparent 0 27px, var(--grid) 27px 28px),
       repeating-linear-gradient(90deg, transparent 0 27px, var(--grid) 27px 28px),
@@ -65,7 +65,8 @@
   /* market strip */
   .strip{margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
     border:1px solid var(--rule);border-radius:4px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
-  @media (min-width:620px){ .strip{grid-template-columns:repeat(5,minmax(0,1fr))} }
+  .strip .cell:last-child{grid-column:1/-1;border-left:0}
+  @media (min-width:620px){ .strip{grid-template-columns:repeat(5,minmax(0,1fr))} .strip .cell:last-child{grid-column:auto;border-left:1px dashed var(--rule)} }
   .strip .cell{padding:10px 12px;border-left:1px dashed var(--rule);border-top:1px dashed var(--rule);min-width:0}
   .strip .cell:nth-child(-n+2){border-top:0}
   @media (min-width:620px){ .strip .cell{border-top:0} .strip .cell:first-child{border-left:0} }
