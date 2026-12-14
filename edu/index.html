@@ -4668,14 +4668,14 @@ function radSvg(L){
     var p0=[rc*Math.cos(a._phi),rc*Math.sin(a._phi)];
     var ang=Math.atan2(a.y,a.x);
     var p3=radEdge(a.x,a.y,a.w,a.h,-Math.cos(ang),-Math.sin(ang));
-    wires.push('<path class="rd-br" d="'+radArc(p0,p3,0.062,9)+'" stroke="'+ac+'" stroke-width="'+S.brW+'"/>');
+    wires.push('<path class="rd-br" d="'+radArc(p0,p3,0.075,12)+'" stroke="'+ac+'" stroke-width="'+S.brW+'"/>');
     /* 2차 잔가지 */
     a.leaves.forEach(function(lf){
       var lc=lf.color||ac;
       var dx=lf.x-a.x,dy=lf.y-a.y,dl=Math.hypot(dx,dy)||1;
       var q0=radEdge(a.x,a.y,a.w,a.h,dx/dl,dy/dl);
       var q3=radEdge(lf.x,lf.y,lf.w,lf.h,-dx/dl,-dy/dl);
-      wires.push('<path class="rd-br" d="'+radArc(q0,q3,0.058,5)+'" stroke="'+lc+'" stroke-width="'+S.brW2+'"/>');
+      wires.push('<path class="rd-br" d="'+radArc(q0,q3,0.07,9)+'" stroke="'+lc+'" stroke-width="'+S.brW2+'"/>');
     });
   });
   o.push('<g class="rd-wires">'+wires.join("")+'</g>');
