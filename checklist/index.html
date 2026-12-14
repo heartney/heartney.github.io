@@ -221,6 +221,35 @@
     font-size:15px;font-weight:800;line-height:1.58;letter-spacing:-0.01em;color:var(--ink);word-break:keep-all;
   }
 
+  /* ── 4글자 자학 코드 (SBTI식) ───────── */
+  .vtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:20px}
+  .vtop .vlabel{margin-top:3px}
+  .codebox{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+  .codebadge{
+    display:block;padding:6px 13px 7px;border-radius:8px;
+    background:var(--ink);color:#FFFDF8;
+    font-family:"Barlow Condensed",var(--sans);
+    font-size:28px;font-weight:900;line-height:1;letter-spacing:.15em;
+    transform:rotate(-2.4deg);
+    box-shadow:3px 4px 0 rgba(23,20,16,.13);
+  }
+  .codecap{font-size:9px;font-weight:900;letter-spacing:.13em;color:var(--ink-4)}
+
+  /* ── 예민함(현타) 지수 ─────────────── */
+  .sens{margin-top:18px;padding:13px 14px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--paper)}
+  .sens-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .sens-l{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--ink-3)}
+  .sens-v{font-size:21px;font-weight:900;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .sens-v span{font-size:12px;font-weight:800;margin-left:1px}
+  .sens-tier{margin-top:3px;font-size:13px;font-weight:900;letter-spacing:-0.01em;color:var(--ac)}
+  .sens-bar{height:7px;border-radius:99px;background:rgba(23,20,16,.08);overflow:hidden;margin-top:10px}
+  .sens-bar i{display:block;height:100%;border-radius:99px;width:0;transition:width .5s ease}
+  .sens-desc{margin-top:8px;font-size:11.5px;line-height:1.62;color:var(--ink-3);word-break:keep-all}
+
+  /* ── 2026 버전 한 문장 ──────────────── */
+  .l2026{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2)}
+  .l2026 p{font-size:13.5px;font-weight:700;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+
   /* ── 마지막 한 칸 (반대 신호) ────────── */
   .lastwrap{
     margin-top:18px;padding:12px 12px 13px;
@@ -477,48 +506,52 @@ var SHEETS = [
     },
     bands: [
       {
-        max: 24, meter: "안정", name: "쩝쩝 소리도 괜찮은 부부", color: "#2E7D5B",
+        max: 24, meter: "안정", code: "FINE", name: "쩝쩝 소리도 괜찮은 부부", color: "#2E7D5B",
         head: "지금은 정상 범위입니다. 싸우지 않는 게 아니라, 아직 서로가 귀찮지 않은 겁니다. 참고로 3번(로또)은 전 국민이 체크합니다. 그건 빼고 다시 세 보세요.",
-        share: "쩝쩝 소리가 아직 귀엽습니다.",
+        share: "쩝쩝 소리가 아직 귀엽습니다. 어차피 오늘도 안 싸울 거였음.",
         rx: [
           ["고맙다는 말, 하루 한 번", "무엇을 해줘서가 아니라 같이 있어 줘서. 이 구분이 오래된 부부를 살립니다."],
           ["일주일에 한 번, 집 밖에서 두 시간", "집 안에서는 대화가 안 됩니다. 나가야 사람이 됩니다."],
           ["서운한 건 그날 안에", "하루 넘기면 참은 게 아니라 적립된 겁니다."]
         ],
-        line: "오늘 하루 어땠어? 그냥 궁금해서."
+        line: "오늘 하루 어땠어? 그냥 궁금해서.",
+        line2026: "어차피 오늘도 안 싸울 거였는데, 그냥 궁금해서 물어봤어."
       },
       {
-        max: 49, meter: "주의", name: "주차장 10분형", color: "#B87A16",
+        max: 49, meter: "주의", code: "PARK", name: "집에 와졌어형 · 주차장 10분", color: "#B87A16",
         head: "집에 들어가는 발이 조금 무거워졌습니다. 이 단계는 대개 '말 안 해도 알겠지'에서 시작됩니다. 문제는, 알겠지가 대개 모른다는 거죠. 여기서 3년이 조용히 지나갑니다.",
-        share: "집 앞에서 10분, 그게 시작입니다.",
+        share: "집 앞에서 10분. 오늘도 차에서 내려지지가 않았음.",
         rx: [
           ["차에서 내릴 때 한 마디", "그 10분 동안 무슨 생각 했는지, 농담처럼 꺼내 보세요. 진짜 답이 나옵니다."],
           ["'힘들어?' 대신 '짜증나는 거 있어?'", "힘들다는 '없어'로 끝납니다. 짜증은 구체적으로 나옵니다."],
           ["주말 하루는 각자", "붙어 있는 게 화목은 아닙니다. 떨어져 있어도 괜찮아야 오래 갑니다."]
         ],
-        line: "요즘 나한테 짜증나는 거 하나만 말해줘. 안 혼내."
+        line: "요즘 나한테 짜증나는 거 하나만 말해줘. 안 혼내.",
+        line2026: "나 요즘 집에 와졌어.. 아니 와는 있는데.. 차에서 좀 있다 올라감.."
       },
       {
-        max: 74, meter: "경고", name: "로또 1등 도주 예비군", color: "#CF5A22",
+        max: 74, meter: "경고", code: "LOTT", name: "로또 1등 도주 예비군", color: "#CF5A22",
         head: "지금 이 관계를 붙잡고 있는 건 애정이 아니라 '당장 바꿀 게 없어서'입니다. 이 구간은 조용합니다. 싸우지도 않고, 그냥 하루하루 지나갑니다. 대개 여기서 5년이 갑니다.",
-        share: "로또 되면 조용히 튈 계획이 있습니다.",
+        share: "로또 되면 조용히 튈 계획. 근데 로또를 안 사서 계획만 있음.",
         rx: [
           ["결론 말고 조건 하나", "'그만하자'보다 '이게 안 되면 못 하겠다'를 먼저 말하세요. 하나만."],
           ["밤 11시 이후 대화 금지", "그 시간에 오가는 말은 대부분 협박이 됩니다."],
           ["혼자 사흘", "집을 비우고 혼자 지내 보세요. 보고 싶은지, 편한지가 답입니다."]
         ],
-        line: "우리 지금 상태로 1년 더 가면 어떨 것 같아? 나는 좀 무서워."
+        line: "우리 지금 상태로 1년 더 가면 어떨 것 같아? 나는 좀 무서워.",
+        line2026: "우리 이대로 1년 더 가면.. 음.. 뭐.. 어차피 그럴 것 같긴 한데.."
       },
       {
-        max: 100, meter: "위험", name: "식탁에서 남남", color: "#B5342C",
+        max: 100, meter: "위험", code: "GONE", name: "남남인데 식탁만 같이 씀", color: "#B5342C",
         head: "마음은 이미 정리됐고, 남은 건 말할 타이밍입니다. 이 단계에서 제일 위험한 건 다툼이 아니라 아무 일도 안 일어나는 것입니다. 가만히 있으면 사건이 대신 말해 줍니다.",
-        share: "같은 밥상, 다른 생각.",
+        share: "같은 밥상, 다른 생각. 어차피 이 대화도 오늘은 안 될 거였음.",
         rx: [
           ["감정과 계산 분리", "집·돈·아이는 표로, 마음은 따로. 섞으면 두 번 후회합니다."],
           ["아이 앞에서 하지 않기", "아이는 다 압니다. 기억도 합니다. 20년 뒤에 꺼냅니다."],
           ["전문가 한 번", "결론 내러 가는 자리가 아닙니다. 두 사람이 같은 얘기를 하는지 확인하는 자리예요."]
         ],
         line: "싸우자는 게 아니야. 우리가 어디서부터 어긋났는지 알고 싶어.",
+        line2026: "정리하자는 건 아니고.. 아니 정리하는 게 맞나.. 아무튼 오늘은 말 안 하려고 했음.",
         foot: "법률 상담이 필요하면 대한법률구조공단 132. 무료 지원 여부는 자격에 따라 다릅니다."
       }
     ]
@@ -567,48 +600,52 @@ var SHEETS = [
     },
     bands: [
       {
-        max: 24, meter: "안정", name: "카톡 1이 반가운 사이", color: "#2E7D5B",
+        max: 24, meter: "안정", code: "CHIL", name: "카톡 1이 반가운 사이", color: "#2E7D5B",
         head: "아직 설렘이 남아 있습니다. 이 단계에서 조심할 건 상대가 아니라 속도입니다. 급한 쪽이 늘 손해를 봅니다.",
-        share: "카톡 1이 아직 반갑습니다.",
+        share: "카톡 1이 아직 반갑습니다. 어차피 오늘 연락 올 거 알았음.",
         rx: [
           ["좋은 점 세 개, 메모에", "힘든 날엔 그 메모가 판단을 대신합니다."],
           ["불편한 건 한 번에 하나", "세 개를 꺼내면 대화가 아니라 고발이 됩니다."],
           ["속도는 내가 정하기", "남들보다 느려도 됩니다. 연애에 시한은 없습니다."]
         ],
-        line: "나 지금 이게 좋아. 서두르진 말자."
+        line: "나 지금 이게 좋아. 서두르진 말자.",
+        line2026: "나 지금 이게 좋아. 어차피 오늘도 네가 먼저 연락할 거 알았음."
       },
       {
-        max: 49, meter: "주의", name: "주말이 편해진 사이", color: "#B87A16",
+        max: 49, meter: "주의", code: "MUTE", name: "카톡 1이 편해졌어형", color: "#B87A16",
         head: "설렘이 줄어든 게 아니라 편해진 겁니다. 문제는 편함과 무관심이 생김새가 똑같다는 것. 구분법은 하나입니다. 상대가 아플 때 배가 아픈가, 귀찮은가.",
-        share: "편한 건지, 시든 건지.",
+        share: "카톡 1이 안 없어져도 편해졌어형. 좋은 건지 시든 건지는 나도 모르겠음.",
         rx: [
           ["다음 약속은 잡지 말고 기다리기", "먼저 잡는지가 답입니다. 기준은 일주일."],
           ["설명 세 개 붙이지 않기", "'나 요즘 이게 서운해' 한 문장이면 충분합니다."],
           ["같은 데이트 말고 처음 가는 곳", "새로움이 설렘을 대신하진 않지만, 대화는 만들어 줍니다."]
         ],
-        line: "나 요즘 네가 먼저 연락하는 날이 없어서 좀 서운해."
+        line: "나 요즘 네가 먼저 연락하는 날이 없어서 좀 서운해.",
+        line2026: "카톡 1 안 없어졌는데 굳이 말 안 했어.. 말하면 또 30분 얘기해야 되니까.. 근데 서운하긴 했음."
       },
       {
-        max: 74, meter: "경고", name: "의무 방어전 권태기형", color: "#CF5A22",
+        max: 74, meter: "경고", code: "DUTY", name: "의무방어전 · 오늘 야근해서 신나^^", color: "#CF5A22",
         head: "손잡는 게 의무가 됐습니다. 이 구간에서 사람들이 하는 착각은 '바뀌면 다시 좋아질 것'입니다. 바뀌지 않습니다. 3년 뒤에도 같은 자리에서 같은 생각을 합니다.",
-        share: "손잡는 게 숙제가 됐습니다.",
+        share: "손잡는 게 숙제가 됐습니다. 오늘 야근이라 데이트 취소돼서 신나^^",
         rx: [
           ["'바뀌면' 대신 '이대로 3년'", "지금 이 상태가 그대로 이어진다고 상상하세요. 견딜 만한가요?"],
           ["3개월 뒤의 나로 판단", "지금보다 편한가. 그게 유일한 기준입니다."],
           ["정리는 짧게", "이유 세 개면 충분합니다. 설득하려 들면 길어지고 더 아픕니다."]
         ],
-        line: "나는 이 관계를 그만두려고 해. 오래 생각했고, 네 탓만 하려는 것도 아니야."
+        line: "나는 이 관계를 그만두려고 해. 오래 생각했고, 네 탓만 하려는 것도 아니야.",
+        line2026: "오늘은 진짜 피곤해서.. 다음 주에 보자.. ^^ (이번에도 다음 주는 안 옴)"
       },
       {
-        max: 100, meter: "위험", name: "상대가 먼저 지치길 기다리는 중", color: "#B5342C",
+        max: 100, meter: "위험", code: "EXIT", name: "포기하겠습니다.. 아니 고민 중입니다형", color: "#B5342C",
         head: "헤어질 마음은 있는데 나쁜 사람이 되기는 싫습니다. 그래서 상대가 먼저 지치길 기다립니다. 이 시간이 제일 길고 제일 지칩니다. 상대도 알고 있습니다.",
-        share: "나쁜 사람이 되기 싫어서 기다립니다.",
+        share: "나쁜 사람이 되기 싫어서 기다립니다. 상대도 이미 알고 있음.",
         rx: [
           ["먼저 말하기", "기다리면 상대가 먼저 말합니다. 그때는 이유도 명분도 내 것이 아닙니다."],
           ["만나서, 짧게, 한 번에", "문자로 끝내면 3주 더 갑니다."],
           ["2주는 연락 끊기", "그 2주가 진짜 답을 알려줍니다. 다시 흔들리면 그때 판단하세요."]
         ],
-        line: "좋았던 시간은 진짜였어. 근데 나는 여기서 멈추는 게 맞는 것 같아."
+        line: "좋았던 시간은 진짜였어. 근데 나는 여기서 멈추는 게 맞는 것 같아.",
+        line2026: "헤어지자고 하면 내가 나쁜 사람 되니까.. 아니 그게 아니고.. 그냥 네가 먼저 말해줬으면.."
       }
     ]
   },
@@ -650,48 +687,52 @@ var SHEETS = [
     },
     bands: [
       {
-        max: 24, meter: "안정", name: "월요일이 두렵지 않은 사람", color: "#2E7D5B",
+        max: 24, meter: "안정", code: "WORK", name: "회사에 와졌어형", color: "#2E7D5B",
         head: "지금 회사는 견딜 만합니다. 성격 다른 사람 한 명쯤은 회사 생활의 정상 비용입니다. 이 정도면 이직 생각 없이 1년은 더 갑니다.",
-        share: "월요일이 아직 두렵지 않습니다.",
+        share: "월요일이 아직 안 두렵습니다. 회사에 와졌는데 나쁘지 않음.",
         rx: [
           ["업무는 메시지로", "구두로 받은 건 한 줄로 남기세요. 그 한 줄이 나중에 나를 지킵니다."],
           ["잡담은 세 문장", "더 붙이면 다음엔 부탁이 됩니다."],
           ["성과는 상사 앞에서", "내가 말하지 않으면 남의 것이 됩니다."]
         ],
-        line: "이번 건은 제가 맡는 범위부터 확인하고 싶습니다."
+        line: "이번 건은 제가 맡는 범위부터 확인하고 싶습니다.",
+        line2026: "이번 건은 제가 맡는 범위부터 확인하고 싶습니다.. 아니 범위만 확인하고 빠지겠습니다.."
       },
       {
-        max: 49, meter: "주의", name: "일요일 저녁 배 아픈 사람", color: "#B87A16",
+        max: 49, meter: "주의", code: "SICK", name: "위염 앤 비염 · 일요일 저녁 배 아픈 사람", color: "#B87A16",
         head: "몸이 먼저 반응하기 시작했습니다. 이건 게으름이 아니라 신호입니다. 지금 선을 그어 두면 1년 뒤가 편하고, 안 그으면 그 사람이 기준이 됩니다.",
-        share: "일요일 저녁, 배가 아픕니다.",
+        share: "일요일 저녁 7시, 배가 아픕니다. 위염 앤 비염이라 그럴 수도 있음.",
         rx: [
           ["구두 지시는 메일로 확인", "'방금 말씀하신 것, 이렇게 이해했습니다' 한 줄이면 됩니다."],
           ["기분 예측하지 않기", "기분 맞히려 들면 소모만 큽니다. 사실만 주고받으세요."],
           ["퇴근 후 30분은 회사 얘기 금지", "그 30분이 회복 시간입니다. 없으면 다음 날이 더 무겁습니다."]
         ],
-        line: "이번 건은 제가 판단할 범위가 아니라서, 기준을 문서로 받고 싶습니다."
+        line: "이번 건은 제가 판단할 범위가 아니라서, 기준을 문서로 받고 싶습니다.",
+        line2026: "이번 건은 제가 판단할 범위가 아니라서 문서로 받고 싶습니다.. 아니 그냥 문서로 주세요.."
       },
       {
-        max: 74, meter: "경고", name: "화장실에서 채용 공고 보는 사람", color: "#CF5A22",
+        max: 74, meter: "경고", code: "TABS", name: "영원할 건가 보다 · 화장실에서 채용공고", color: "#CF5A22",
         head: "이미 몸은 이직을 준비하고 있습니다. 화장실 칸에서 보는 그 목록이 답입니다. 문제는 그걸로 아무것도 안 한다는 것. 준비 없이 나가면 다음 회사에서 같은 사람을 만납니다.",
-        share: "화장실에서 채용 공고를 봅니다.",
+        share: "화장실 칸에서 채용 공고를 봅니다. 지원은 안 함. 영원할 건가 보다.",
         rx: [
           ["지원은 안 해도 조건은 적기", "연봉·거리·야근. 세 개만 적으면 시장 가격이 보입니다."],
           ["기록 세 줄", "날짜·시간·발언. 다섯 개가 모이면 그건 성격이 아니라 패턴입니다."],
           ["사람 말고 업무로", "'이 건 때문에 일정이 이틀 밀렸습니다.' 이렇게 말해야 위가 움직입니다."]
         ],
-        line: "이 건은 구두로만 진행되어서, 제가 이해한 내용을 정리해 메일로 보내겠습니다."
+        line: "이 건은 구두로만 진행되어서, 제가 이해한 내용을 정리해 메일로 보내겠습니다.",
+        line2026: "이 건은 구두로만 진행되어서.. 이해한 내용을 메일로 보내겠습니다.. 아니 보내도 되죠?"
       },
       {
-        max: 100, meter: "위험", name: "영혼 탈곡 좀비형", color: "#B5342C",
+        max: 100, meter: "위험", code: "DEAD", name: "산송장 · 퇴사할게여(내일 또 출근)", color: "#B5342C",
         head: "지금 필요한 건 참는 게 아니라 퇴사 날짜입니다. 날짜가 없으면 5년이 갑니다. 그리고 5년 뒤엔 나갈 용기도 같이 사라집니다.",
-        share: "필요한 건 인내가 아니라 퇴사 날짜입니다.",
+        share: "필요한 건 인내가 아니라 퇴사 날짜입니다. 퇴사할게여. 내일 또 출근함.",
         rx: [
           ["날짜부터 정하기", "언제까지 있겠다. 그 날짜가 있어야 그 안에서 버팁니다."],
           ["생활비 3개월", "돈이 있으면 참는 게 아니라 고를 수 있게 됩니다."],
           ["기록과 상담", "노무 상담 1350. 신고는 별도 절차이고, 기록이 있으면 선택지가 생깁니다."]
         ],
         line: "당장 그만두자는 게 아니라, 언제까지는 있겠다는 얘기를 하고 싶습니다.",
+        line2026: "퇴사하겠습니다.. 아니 월세 생각하니 출근하겠습니다.. 죄송합니다 계속 고민 중입니다.."
         foot: "노무 상담 1350(고용노동부). 신고·진정은 별도 절차이며, 이 페이지는 법률 안내가 아닙니다."
       }
     ]
@@ -772,12 +813,24 @@ var SHEETS = [
   }
 
   /* ── 계산 ── */
+  var SENS_BANDS = [
+    { max: 19,  name: "자동주행 무감각", desc: "알람 꺼두고 굴러가는 중. 지금 아무 생각이 안 나는 게 오히려 정상입니다." },
+    { max: 39,  name: "반어적 쿨병", desc: "'괜찮아'가 입버릇. 속으로는 이미 다 계산해 뒀습니다." },
+    { max: 59,  name: "겉쿨 속예민", desc: "웃으면서 넘겼는데, 그 장면은 하나도 안 잊었습니다." },
+    { max: 79,  name: "고예민 유리멘탈", desc: "한 마디에 새벽 두 시까지 각성. 몸이 먼저 반응합니다." },
+    { max: 100, name: "새벽 3시 현타", desc: "이 화면 보면서도 식은땀. 오늘 잠은 글렀습니다." }
+  ];
+  function sensBand(v){
+    for (var i = 0; i < SENS_BANDS.length; i++){ if (v <= SENS_BANDS[i].max) return SENS_BANDS[i]; }
+    return SENS_BANDS[SENS_BANDS.length - 1];
+  }
   function calc(i){
     var s = SHEETS[i], sel = state[i].sel, inv = !!state[i].inv && !!s.last;
-    var score = 0, max = 0, items = [];
+    var score = 0, max = 0, items = [], hiAll = 0, hiOn = 0;
     s.questions.forEach(function(q, k){
       max += q.w;
-      if (sel[k]) { score += q.w; items.push({ t: q.t, w: q.w, k: k }); }
+      if (q.w >= 2) hiAll++;
+      if (sel[k]) { score += q.w; items.push({ t: q.t, w: q.w, k: k }); if (q.w >= 2) hiOn++; }
     });
     if (inv) score -= s.last.w;
     if (score < 0) score = 0;
@@ -785,7 +838,15 @@ var SHEETS = [
     var band = s.bands[0];
     for (var b = 0; b < s.bands.length; b++){ if (pct <= s.bands[b].max) { band = s.bands[b]; break; } }
     items.sort(function(a, b){ return b.w - a.w || a.k - b.k; });
-    return { score: score, max: max, pct: pct, band: band, items: items, checked: items.length, inv: inv };
+    /* 예민함 지수 = 무거운 신호 체크 비율(62) + 마지막 한 칸(22) + 전체 체크율(16) */
+    var sens = Math.round(
+      (hiAll ? hiOn / hiAll : 0) * 62 +
+      (inv ? 22 : 0) +
+      (s.questions.length ? items.length / s.questions.length : 0) * 16
+    );
+    if (sens > 100) sens = 100;
+    if (sens < 0) sens = 0;
+    return { score: score, max: max, pct: pct, band: band, items: items, checked: items.length, inv: inv, sens: sens, sensBand: sensBand(sens) };
   }
 
   /* ── 탭 ── */
@@ -931,10 +992,21 @@ var SHEETS = [
 
     return '<div class="view">' +
       '<div class="tagline">' + s.no + '호 · ' + esc(s.tab) + '</div>' +
-      '<div class="vlabel">위험도</div>' +
+      '<div class="vtop">' +
+        '<div class="vlabel">위험도</div>' +
+        '<div class="codebox"><span class="codebadge">' + esc(band.code || "") + '</span>' +
+          '<span class="codecap">4글자 자학 코드</span></div>' +
+      '</div>' +
       '<div class="vnum" style="color:' + band.color + '">' + r.pct + '<span>%</span></div>' +
       '<div class="segs" aria-hidden="true">' + segs + '</div>' +
       '<div class="scale"><span>안정 0</span><span>100 위험</span></div>' +
+      '<div class="sens">' +
+        '<div class="sens-top"><span class="sens-l">예민함 지수</span>' +
+          '<span class="sens-v">' + r.sens + '<span>점</span></span></div>' +
+        '<div class="sens-tier">' + esc(r.sensBand.name) + '</div>' +
+        '<div class="sens-bar"><i style="width:' + r.sens + '%;background:' + band.color + '"></i></div>' +
+        '<p class="sens-desc">' + esc(r.sensBand.desc) + '</p>' +
+      '</div>' +
       '<div class="vtag" style="color:' + band.color + ';background:' + band.color + '14;border-color:' + band.color + '38">' +
         band.meter + ' · ' + r.checked + '/' + s.questions.length + '개 찔림</div>' +
       '<h2 class="vname">' + esc(band.name) + '</h2>' +
@@ -949,6 +1021,11 @@ var SHEETS = [
         '<div class="linecard"><div class="lb">오늘 그대로 쓸 한 문장</div>' +
           '<p>' + esc(band.line) + '</p>' +
           '<button class="copy" data-copy="line">복사하기</button>' +
+          (band.line2026
+            ? '<div class="l2026"><div class="lb">2026 버전으로 말하면</div>' +
+                '<p>' + esc(band.line2026) + '</p>' +
+                '<button class="copy" data-copy="line2026">복사하기</button></div>'
+            : '') +
         '</div>' +
         (band.foot ? '<p class="notefoot">' + esc(band.foot) + '</p>' : '') +
       '</div>' +
@@ -1004,6 +1081,7 @@ var SHEETS = [
     c.width = W; c.height = H;
     var x = c.getContext("2d");
     var F = function(w, px){ return w + " " + px + 'px "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'; };
+    var FC = function(w, px){ return w + " " + px + 'px "Barlow Condensed","Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif'; };
 
     x.fillStyle = "#FFFDF8"; x.fillRect(0, 0, W, H);
     x.strokeStyle = "rgba(23,20,16,0.055)"; x.lineWidth = 1;
@@ -1018,7 +1096,7 @@ var SHEETS = [
     x.fillStyle = "#8F8776"; x.font = F(700, 24);
     x.fillText("하트니 관계 위험도 연구소", M, 96);
 
-    // 1호 칩
+    // 호수 칩
     var chip = s.no + "호 · " + s.tab;
     x.font = F(800, 27);
     var cw = x.measureText(chip).width + 40;
@@ -1028,60 +1106,98 @@ var SHEETS = [
     roundRect(x, M, 138, cw, 52, 10); x.stroke();
     x.fillStyle = s.accent; x.fillText(chip, M + 20, 174);
 
-    // 위험도 라벨 + 단계 스탬프
+    // 4글자 자학 코드 배지 (오른쪽 위, 스탬프처럼 살짝 기울임)
+    var code = band.code || "";
+    x.font = FC(900, 66);
+    var sp = 10, chars = code.split(""), tw = 0;
+    chars.forEach(function(ch){ tw += x.measureText(ch).width; });
+    tw += sp * Math.max(0, chars.length - 1);
+    var bw = tw + 58, bh = 100, bx = W - M - bw, by = 132;
+    x.save();
+    x.translate(bx + bw / 2, by + bh / 2);
+    x.rotate(-0.045);
+    x.fillStyle = "#171410";
+    roundRect(x, -bw / 2, -bh / 2, bw, bh, 12); x.fill();
+    x.fillStyle = "#FFFDF8"; x.font = FC(900, 66);
+    x.textAlign = "left"; x.textBaseline = "middle";
+    var tx = -tw / 2;
+    chars.forEach(function(ch){
+      x.fillText(ch, tx, 3);
+      tx += x.measureText(ch).width + sp;
+    });
+    x.restore();
+    x.fillStyle = "#B5AD9B"; x.font = F(800, 19); x.textAlign = "right";
+    x.fillText("4글자 자학 코드", bx + bw, by + bh + 32);
+    x.textAlign = "left";
+
+    // 위험도
     x.fillStyle = "#8F8776"; x.font = F(800, 30);
-    x.fillText("위험도", M, 300);
+    x.fillText("위험도", M, 322);
 
-    x.font = F(800, 29);
-    var mtw = x.measureText(band.meter).width + 42;
-    var px0 = W - M - mtw;
-    x.fillStyle = band.color + "18";
-    roundRect(x, px0, 264, mtw, 50, 8); x.fill();
-    x.strokeStyle = band.color + "55"; x.lineWidth = 1.4;
-    roundRect(x, px0, 264, mtw, 50, 8); x.stroke();
-    x.fillStyle = band.color; x.textAlign = "center";
-    x.fillText(band.meter, px0 + mtw / 2, 298); x.textAlign = "left";
-
-    // 위험도 숫자
     var num = String(r.pct);
-    x.font = F(900, 210);
+    x.font = F(900, 156);
     var nw = x.measureText(num).width;
     x.fillStyle = band.color;
-    x.fillText(num, M - 6, 512);
-    x.font = F(800, 78);
-    x.fillText("%", M - 6 + nw + 8, 512);
+    x.fillText(num, M - 4, 462);
+    x.font = F(800, 58);
+    x.fillText("%", M - 4 + nw + 8, 462);
 
     // 세그먼트 미터
-    var segY = 566, segW = 40, gap = 8, segH = 26;
+    var gap = 8, segW = (W - M * 2 - gap * 19) / 20, segY = 496, segH = 24;
     var on = Math.round(r.pct / 5);
     for (var k = 0; k < 20; k++){
       x.fillStyle = k < on ? band.color : "rgba(23,20,16,0.085)";
       roundRect(x, M + k * (segW + gap), segY, segW, segH, 3); x.fill();
     }
-    x.fillStyle = "#B5AD9B"; x.font = F(700, 20);
-    x.fillText("안정 0", M, segY + 60);
-    x.textAlign = "right"; x.fillText("100 위험", W - M, segY + 60); x.textAlign = "left";
+    x.fillStyle = "#B5AD9B"; x.font = F(700, 19);
+    x.fillText("안정 0", M, segY + 42);
+    x.textAlign = "right"; x.fillText("100 위험", W - M, segY + 42); x.textAlign = "left";
+
+    // 예민함 지수 스트립
+    var sy0 = 566, shh = 128;
+    x.fillStyle = "rgba(23,20,16,0.030)";
+    roundRect(x, M, sy0, W - M * 2, shh, 16); x.fill();
+    x.strokeStyle = "rgba(23,20,16,0.11)"; x.lineWidth = 1.4;
+    roundRect(x, M, sy0, W - M * 2, shh, 16); x.stroke();
+    x.fillStyle = "#8F8776"; x.font = F(800, 21);
+    x.fillText("예민함 지수", M + 30, sy0 + 38);
+    x.fillStyle = "#171410"; x.font = F(900, 56);
+    var snum = String(r.sens);
+    x.fillText(snum, M + 30, sy0 + 98);
+    var snw = x.measureText(snum).width;
+    x.font = F(800, 26); x.fillStyle = "#57503F";
+    x.fillText("점", M + 30 + snw + 6, sy0 + 98);
+    x.textAlign = "right"; x.fillStyle = s.accent; x.font = F(900, 34);
+    x.fillText(r.sensBand.name, W - M - 30, sy0 + 60);
+    x.textAlign = "left";
+    var barY = sy0 + 112, barW = W - M * 2 - 60;
+    x.fillStyle = "rgba(23,20,16,0.08)"; roundRect(x, M + 30, barY, barW, 9, 5); x.fill();
+    x.fillStyle = band.color;
+    roundRect(x, M + 30, barY, Math.max(12, barW * r.sens / 100), 9, 5); x.fill();
 
     // 유형명 (길면 한 단계 작게)
-    var nameSize = 72, nameLines;
+    var y = 748, nameSize = 66, nameLines;
     x.font = F(800, nameSize);
     nameLines = wrapText(x, band.name, W - M * 2, 2);
-    if (nameLines.length > 1){ nameSize = 58; x.font = F(800, nameSize); nameLines = wrapText(x, band.name, W - M * 2, 2); }
-    var ty = 726;
+    if (nameLines.length > 1){
+      nameSize = 56; x.font = F(800, nameSize);
+      nameLines = wrapText(x, band.name, W - M * 2, 2);
+    }
     x.fillStyle = "#171410";
-    nameLines.forEach(function(ln){ x.fillText(ln, M, ty); ty += nameSize + 14; });
+    var lh = Math.round(nameSize * 1.16);
+    nameLines.forEach(function(ln){ x.fillText(ln, M, y); y += lh; });
 
-    // 한 줄 요약
-    x.fillStyle = "#57503F"; x.font = F(600, 34);
-    var sy = ty + 12;
-    wrapText(x, band.share, W - M * 2 - 10, 2).forEach(function(ln){ x.fillText(ln, M, sy); sy += 48; });
+    // 한 줄 팩폭
+    x.fillStyle = "#57503F"; x.font = F(600, 33);
+    var sy = y + 4;
+    wrapText(x, band.share, W - M * 2 - 10, 2).forEach(function(ln){ x.fillText(ln, M, sy); sy += 46; });
 
     // 대화 처방전 (제목만)
-    var rxTitle = sy + 46;
+    var rxTitle = sy + 24;
     x.fillStyle = "#8F8776"; x.font = F(800, 21);
     x.fillText("대화 처방전", M, rxTitle);
     band.rx.forEach(function(pair, n){
-      var yy = rxTitle + 66 + n * 74;
+      var yy = rxTitle + 56 + n * 64;
       x.fillStyle = band.color;
       x.beginPath(); x.arc(M + 15, yy - 10, 15, 0, Math.PI * 2); x.fill();
       x.fillStyle = "#FFFDF8"; x.font = F(900, 19); x.textAlign = "center";
@@ -1295,8 +1411,10 @@ var SHEETS = [
 
     var cp = t.closest("[data-copy]");
     if (cp){
-      var band = calc(cur).band;
-      copyText(band.line, "한 문장을 복사했어요");
+      var cband = calc(cur).band;
+      var kind = cp.dataset.copy;
+      if (kind === "line2026") copyText(cband.line2026 || cband.line, "2026 버전을 복사했어요");
+      else copyText(cband.line, "한 문장을 복사했어요");
       return;
     }
 
