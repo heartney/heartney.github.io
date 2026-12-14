@@ -126,6 +126,7 @@
   .hint{font-family:var(--f-mono);font-size:10px;color:var(--ink-3);margin:0;min-width:0}
   .zbtn{appearance:none;flex:0 0 auto;border:1.5px solid var(--line-2);background:var(--paper-2);color:var(--ink);
     font-family:var(--f-body);font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:3px;cursor:pointer}
+  .mapscroll.fit a{width:100%}
   .mapscroll.fit img{width:100%}
   .dl{display:grid;grid-template-columns:1fr 1fr;gap:0;min-width:0}
   .dl button{
@@ -465,6 +466,12 @@
   var sc = document.getElementById('mapscroll');
   var hint = document.getElementById('mchint');
   if (!z || !sc) return;
+  // 좁은 화면에서는 1장 전체가 한눈에 보이도록 축소해서 시작한다.
+  if (window.innerWidth < 900){
+    sc.classList.add('fit');
+    z.textContent = '크게 보기';
+    if (hint) hint.textContent = '전체 1장 · 눌러서 크게 보기 · 1600 × 900';
+  }
   z.addEventListener('click', function(){
     var fit = sc.classList.toggle('fit');
     z.textContent = fit ? '크게 보기' : '전체 보기';
