@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FFFFFF">
+<title>거시경제 뷰 · 1장 정리판 &amp; 3인 프레임</title>
+<meta name="description" content="금리·물가·유가·환율 4개 숫자가 내 주식·부동산·현금으로 번역되는 과정을 1장으로 정리하고, 김영익 교수·김광석TV·오건영 단장의 최근 뷰를 실제 지표와 대조합니다.">
+<meta name="author" content="하트니">
+<link rel="canonical" href="https://heartney.github.io/macro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하트니 생활·재테크 도구 연구소">
+<meta property="og:title" content="거시경제 뷰 · 한 장 정리판 &amp; 3인 프레임">
+<meta property="og:description" content="금리·물가·유가·환율이 내 자산으로 번역되는 과정 1장 + 거시 3인 최근 뷰 팩트체크.">
+<meta property="og:url" content="https://heartney.github.io/macro/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="거시경제 뷰 · 한 장 정리판">
+<meta name="twitter:description" content="4개 숫자 → 전달 경로 → 내 자산 3곳. 거시 3인 최근 뷰 팩트체크.">
+<style>
+  :root{
+    color-scheme:light only;
+    --paper:#FFFFFF;
+    --paper-2:#F6F7F9;
+    --ink:#111827;
+    --ink-2:#4B5563;
+    --ink-3:#9CA3AF;
+    --line:rgba(17,24,39,.16);
+    --line-2:#111827;
+    --red:#DC2626;
+    --blue:#2563EB;
+    --green:#059669;
+    --amber:#D97706;
+    --red-soft:#FEF2F2;
+    --blue-soft:#EFF4FF;
+    --green-soft:#ECFDF5;
+    --amber-soft:#FFFBEB;
+    --f-body:Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif;
+    --f-title:"Black Han Sans", Pretendard, sans-serif;
+    --f-mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(17,24,39,.045) 31px 32px),
+      repeating-linear-gradient(90deg, transparent 0 31px, rgba(17,24,39,.045) 31px 32px),
+      var(--paper);
+    color:var(--ink);font-family:var(--f-body);line-height:1.55;letter-spacing:-0.01em;
+    padding-bottom:calc(120px + env(safe-area-inset-bottom));overflow-x:hidden;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px}
+  @media (min-width:760px){ .wrap{max-width:980px;padding:0 28px} }
+  a{color:inherit}
+
+  /* header */
+  header{padding:22px 0 4px}
+  .kick{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:10.5px;color:var(--ink-2);flex-wrap:wrap}
+  .kick .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .kick b{color:var(--ink)}
+  h1{font-family:var(--f-title);font-weight:400;font-size:clamp(30px,8.6vw,46px);line-height:1.08;margin:10px 0 8px;letter-spacing:-0.02em}
+  h1 .mark{background:linear-gradient(transparent 58%, #FFD84D 58%, #FFD84D 94%, transparent 94%);padding:0 3px}
+  .sub{margin:0;font-size:13.5px;color:var(--ink-2);max-width:52ch;word-break:keep-all}
+  .sub b{color:var(--ink);font-weight:800}
+
+  /* quick nav */
+  .qnav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+  .qnav a{
+    text-decoration:none;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;
+    border:1.5px solid var(--line-2);background:var(--paper);white-space:nowrap;
+  }
+  .qnav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* 3-color legend */
+  .legend{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+  .lg{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:4px 8px;border:1.5px solid;border-radius:3px;background:#fff}
+  .lg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .lg.r{color:var(--red);border-color:var(--red)} .lg.r i{background:var(--red)}
+  .lg.b{color:var(--blue);border-color:var(--blue)} .lg.b i{background:var(--blue)}
+  .lg.g{color:var(--green);border-color:var(--green)} .lg.g i{background:var(--green)}
+
+  /* indicator strip */
+  .inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:16px 0 0;border:2px solid var(--line-2);background:#fff;min-width:0}
+  @media (min-width:560px){ .inds{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (min-width:900px){ .inds{grid-template-columns:repeat(6,minmax(0,1fr))} }
+  .ind{padding:9px 10px;border-left:1px solid var(--line);border-top:1px solid var(--line);min-width:0}
+  .ind:nth-child(2n+1){border-left:0}
+  .ind:nth-child(-n+2){border-top:0}
+  @media (min-width:560px){
+    .ind{border-top:1px solid var(--line)!important;border-left:1px solid var(--line)!important}
+    .ind:nth-child(3n+1){border-left:0!important}
+    .ind:nth-child(-n+3){border-top:0!important}
+  }
+  @media (min-width:900px){
+    .ind{border-top:0!important}
+    .ind:first-child{border-left:0!important}
+  }
+  .ind .n{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+  .ind .n i{width:7px;height:7px;border-radius:2px;flex:0 0 auto}
+  .ind .v{font-family:var(--f-mono);font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .ind .c{font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ind .c.up{color:var(--red)} .ind .c.down{color:var(--blue)} .ind .c.flat{color:var(--ink-3)}
+  .ind .m{margin-top:2px;font-size:9px;color:var(--ink-3);line-height:1.3;word-break:keep-all}
+
+  /* section */
+  .sec{margin-top:28px}
+  .sec-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-width:0}
+  .sec-h .no{
+    flex:0 0 auto;width:24px;height:24px;display:grid;place-items:center;border-radius:3px;
+    background:var(--ink);color:#fff;font-family:var(--f-mono);font-size:12px;font-weight:700;
+  }
+  .sec-h h2{font-family:var(--f-title);font-weight:400;font-size:19px;margin:0;letter-spacing:-0.01em;min-width:0}
+  .sec-h .note{margin-left:auto;font-family:var(--f-mono);font-size:10px;color:var(--ink-3);white-space:nowrap}
+
+  /* onepager */
+  .one{border:2px solid var(--line-2);background:#fff}
+  .one-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--ink);color:#fff}
+  .one-hd .t{font-size:12px;font-weight:800;letter-spacing:-0.01em}
+  .one-hd .t span{font-family:var(--f-mono);font-size:9.5px;font-weight:500;opacity:.75;margin-left:6px}
+  .one-hd .b{font-size:9.5px;font-weight:800;padding:3px 7px;border:1.5px solid #fff;border-radius:3px;white-space:nowrap}
+  .mapscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:#fff;border-bottom:2px solid var(--line-2);min-width:0}
+  .mapscroll a{display:block;width:max-content}
+  .mapscroll img{display:block;width:1080px;max-width:none;height:auto}
+  @media (min-width:1120px){ .mapscroll img{width:100%} }
+  .one-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)}
+  .hint{font-family:var(--f-mono);font-size:10px;color:var(--ink-3);margin:0;min-width:0}
+  .zbtn{appearance:none;flex:0 0 auto;border:1.5px solid var(--line-2);background:var(--paper-2);color:var(--ink);
+    font-family:var(--f-body);font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:3px;cursor:pointer}
+  .mapscroll.fit img{width:100%}
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:0;min-width:0}
+  .dl button{
+    appearance:none;border:0;border-right:1px solid var(--line-2);background:#fff;color:var(--ink);
+    font-family:var(--f-body);font-size:11.5px;font-weight:800;padding:11px 4px;cursor:pointer;line-height:1.25;min-width:0;
+  }
+  .dl button:last-child{border-right:0}
+  .dl button.solid{background:var(--ink);color:#fff}
+  .dl button:disabled{opacity:.55}
+  .one-note{margin:7px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.5}
+
+  /* 3-col chain summary */
+  .chain{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 0}
+  @media (min-width:700px){ .chain{grid-template-columns:1fr 1fr 1fr} }
+  .ch{border:2px solid;padding:9px 10px;background:#fff;min-width:0}
+  .ch .h{font-size:11px;font-weight:900;letter-spacing:.01em;display:flex;align-items:center;gap:6px}
+  .ch .h .ar{font-family:var(--f-mono);font-size:10px;opacity:.7}
+  .ch p{margin:5px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+  .ch.r{border-color:var(--red)} .ch.r .h{color:var(--red)}
+  .ch.b{border-color:var(--blue)} .ch.b .h{color:var(--blue)}
+  .ch.g{border-color:var(--green)} .ch.g .h{color:var(--green)}
+
+  /* frames */
+  .frames{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:820px){ .frames{grid-template-columns:1fr 1fr 1fr} }
+  .fr{border:2px solid var(--line-2);background:#fff;display:flex;flex-direction:column;min-width:0}
+  .fr-hd{padding:8px 10px;border-bottom:2px solid var(--line-2);display:flex;align-items:center;gap:6px;min-width:0}
+  .fr-hd .who{min-width:0}
+  .fr-hd .nm{font-size:13.5px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fr-hd .rl{font-size:9.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fr-hd .tag{margin-left:auto;flex:0 0 auto;font-family:var(--f-mono);font-size:8.5px;font-weight:700;padding:2px 5px;border:1px solid var(--line);border-radius:2px;color:var(--ink-2);background:var(--paper-2)}
+  .fr-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:8px;flex:1 1 auto}
+  .fr .date{font-family:var(--f-mono);font-size:9.5px;color:var(--ink-3)}
+  .fr blockquote{margin:0;padding:7px 9px;border-left:3px solid var(--ink);background:var(--paper-2);font-size:11.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+  .checks{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+  .ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .ck .k{font-size:10.5px;color:var(--ink-2);line-height:1.35;word-break:keep-all}
+  .ck .k i{width:6px;height:6px;border-radius:1px;display:inline-block;margin-right:4px;vertical-align:1px}
+  .ck .v{font-family:var(--f-mono);font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:-0.02em}
+  .verdict{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;min-width:0}
+  .vchip{flex:0 0 auto;font-size:10px;font-weight:900;padding:3px 7px;border-radius:3px;border:1.5px solid currentColor;white-space:nowrap}
+  .vchip.wait{color:var(--amber);background:var(--amber-soft)}
+  .vchip.fit{color:var(--green);background:var(--green-soft)}
+  .vchip.part{color:var(--blue);background:var(--blue-soft)}
+  .verdict p{margin:0;font-size:10px;color:var(--ink-2);line-height:1.4;word-break:keep-all;min-width:0}
+
+  /* method */
+  .method{margin-top:26px;border:2px solid var(--line-2);background:#fff;padding:13px 14px}
+  .method h3{font-family:var(--f-title);font-weight:400;font-size:16px;margin:0 0 8px}
+  .method ol{margin:0;padding-left:17px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
+  .method li{margin-bottom:4px;word-break:keep-all}
+  .method li b{color:var(--ink)}
+  .srcs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .srcs a{font-family:var(--f-mono);font-size:9.5px;padding:3px 7px;border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink-2);background:var(--paper-2)}
+  .disc{margin:10px 0 0;border-top:1px solid var(--line);padding-top:9px;font-size:10.5px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+  .disc b{color:var(--ink)}
+
+  /* cross links */
+  .xlinks{display:grid;grid-template-columns:1fr;gap:8px;margin-top:26px}
+  @media (min-width:700px){ .xlinks{grid-template-columns:1fr 1fr} }
+  .xlink{
+    display:flex;align-items:center;gap:10px;text-decoration:none;border:2px solid var(--line-2);
+    background:#fff;padding:11px 12px;min-width:0;
+  }
+  .xlink .ic{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1.5px solid var(--line-2);border-radius:4px;font-size:17px;background:var(--paper-2)}
+  .xlink .tx{min-width:0}
+  .xlink .tx b{display:block;font-size:13px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xlink .tx span{display:block;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xlink .go{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--ink-2);flex:0 0 auto}
+
+  /* CTA */
+  .cta{margin-top:22px;border:2px solid var(--line-2);background:var(--ink);color:#fff;padding:14px}
+  .cta .kt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:#FFD84D}
+  .cta p{margin:5px 0 11px;font-size:13px;line-height:1.55;color:#E5E7EB;word-break:keep-all}
+  .cta p b{color:#fff}
+  .cta .row{display:grid;grid-template-columns:1fr;gap:7px}
+  @media (min-width:560px){ .cta .row{grid-template-columns:1fr 1fr} }
+  .cta a.big{
+    display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+    background:#fff;color:var(--ink);font-size:12.5px;font-weight:900;padding:11px 8px;border-radius:4px;text-align:center;line-height:1.25;
+  }
+  .cta a.big.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+  .cta .mail{margin-top:9px;font-size:10.5px;color:#9CA3AF;text-align:center;line-height:1.6}
+  .cta .mail a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+
+  /* bottom bar */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:2px solid var(--line-2);
+  }
+  .bar-in{max-width:980px;margin:0 auto;display:flex;gap:7px;align-items:center}
+  .btn{
+    flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;
+    font-size:12px;font-weight:900;padding:10px 5px;border-radius:4px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;
+  }
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .bar .fine{display:block;text-align:center;font-size:9px;color:var(--ink-3);margin-top:5px;line-height:1.35}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">
+      <span class="dot"></span>
+      <b id="asof">2026.12.11(금) 종가</b>
+      <span>· MACRO VIEW · 공부용 정리 · 투자 권유 아님</span>
+    </div>
+    <h1>거시경제, <span class="mark">한 장</span>으로<br>끝내기</h1>
+    <p class="sub">금리·물가·유가·환율 <b>4개 숫자</b>가 전달 경로를 거쳐 내 <b>주식·부동산·현금</b>으로 번역되는 과정을 1장에 담고, 거시 3인의 최근 뷰를 <b>실제 지표</b>와 대조합니다.</p>
+    <div class="legend">
+      <span class="lg r"><i></i>긴축 사이너리오</span>
+      <span class="lg b"><i></i>완화 사이너리오</span>
+      <span class="lg g"><i></i>환율·실물 변수</span>
+    </div>
+    <nav class="qnav">
+      <a href="#onepager">🗺️ 1장 정리판</a>
+      <a href="#frames">👥 거시 3인</a>
+      <a href="https://heartney.github.io/stock/?utm_source=heartney_web&amp;utm_medium=cta&amp;utm_campaign=macro_view&amp;utm_content=macro_topnav_stock">📈 주식 성적표</a>
+      <a href="https://heartney.github.io/?utm_source=heartney_web&amp;utm_medium=cta&amp;utm_campaign=macro_view&amp;utm_content=macro_topnav_hub">🏠 도구 모음</a>
+    </nav>
+    <div class="inds" id="inds"></div>
+  </header>
+
+  <section class="sec" id="onepager">
+    <div class="sec-h">
+      <span class="no">1</span>
+      <h2>거시경제 1장 정리판</h2>
+      <span class="note">3차 최종본 · 1600×900</span>
+    </div>
+    <div class="one">
+      <div class="one-hd">
+        <span class="t">MACRO 1장 · ① 재료 → ② 경로 → ③ 자산<span>2026.12</span></span>
+        <span class="b">3차 최종본</span>
+      </div>
+      <div class="mapscroll" id="mapscroll">
+        <a href="macro-onepage-map.png" target="_blank" rel="noopener" aria-label="원본 크기로 열기">
+          <img id="mapimg" src="macro-onepage-map.png" alt="거시경제 1장 정리판: ① 4대 지표 → ② 전달 경로 3색 → ③ 내 자산 3곳 → ④ 3인 거시 프레임">
+        </a>
+      </div>
+      <div class="one-bar">
+        <p class="hint" id="mchint">← 밀어서 보기 · 눌러서 원본 열기 · 1600 × 900</p>
+        <button class="zbtn" id="zoom" type="button">전체 보기</button>
+      </div>
+      <div class="dl">
+        <button class="solid" data-img="macro-onepage-map.png" data-name="거시경제-1장-정리판.png" type="button">가로형 PNG 저장</button>
+        <button data-img="macro-onepage-insta.png" data-name="거시경제-1장-정리판-인스타.png" type="button">인스타용 4:5 저장</button>
+      </div>
+    </div>
+    <p class="one-note">표를 외우지 말고 <b>순서</b>만 기억하세요. ① 지표가 먼저 움직이고 → ② 경로를 거쳐 → ③ 내 자산이 6~9개월 늦게 반응합니다.</p>
+
+    <div class="chain">
+      <div class="ch r">
+        <div class="h">긴축 <span class="ar">→</span> 주식 압박</div>
+        <p>물가↑·유가↑ → 금리 인상 → 유동성 축소 → 달러 강세. 멀티플이 먼저 깎입니다.</p>
+      </div>
+      <div class="ch g">
+        <div class="h">반대방향 <span class="ar">→</span> 수출주 마진</div>
+        <p>수출(반도체)↑ → 달러 유입 → 원화 강세 → 수출기업 마진↓. 지수와 실적이 갈립니다.</p>
+      </div>
+      <div class="ch b">
+        <div class="h">완화 <span class="ar">→</span> 위험자산 선호</div>
+        <p>금리↓·유가↓ → 물가 안정 → 금리 인하 기대 → 채권·성장주 회복.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="frames">
+    <div class="sec-h">
+      <span class="no">2</span>
+      <h2>거시 3인 프레임</h2>
+      <span class="note">최근 뷰 → 지표 대조</span>
+    </div>
+    <div class="frames" id="framesbox"></div>
+  </section>
+
+  <section class="method">
+    <h3>이 페이지를 읽는 법</h3>
+    <ol>
+      <li><b>지표</b>는 2026.12.11(금) 종가와 확인된 발표치입니다. 값 옆 날짜가 다르면 그 날짜를 따릅니다.</li>
+      <li><b>3인 프레임</b>은 각 채널이 공개 영상에서 말한 방향을 요약해 옮기고(원문 인용 아님), 같은 항목의 실측치를 나란히 놓은 것입니다. <b>판정은 방향만</b> 봅니다.</li>
+      <li><b>채점 대기</b>는 발언 후 목표 시점(5거래일·분기 등)이 아직 오지 않았다는 뜻입니다. 매일 아침 8시 루틴이 값을 채웁니다.</li>
+      <li>유료 멤버십·유료 전용 영상은 쓰지 않고, 누구나 볼 수 있는 <b>공개 영상</b>만 인용합니다.</li>
+    </ol>
+    <div class="srcs">
+      <a href="https://www.yna.co.kr/view/AKR20261211125051008" target="_blank" rel="noopener">연합뉴스 12/11 마감</a>
+      <a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=500783&amp;nttId=11067084" target="_blank" rel="noopener">한은 통화정책방향 11/26</a>
+      <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">미 재무부 일별 금리</a>
+      <a href="https://blog.sangclub.co.kr/posts/digest-am-20261211.html" target="_blank" rel="noopener">12/11 뉴욕 마감(WTI·10년물)</a>
+      <a href="https://esi-trade.vercel.app/reports/daily/2026-12-11" target="_blank" rel="noopener">esi 일별 마감 리포트</a>
+    </div>
+    <p class="disc">
+      <b>고지.</b> 이 페이지는 공개 발언과 실제 지표를 나란히 놓은 <b>공부용 기록</b>이며 투자 권유가 아닙니다. 지표 해석은 작성자의 판단이고, 각 발언의 조건(기간·가격대)은 원문에서 확인해야 합니다. 과거의 흐름이 미래를 보장하지 않습니다.
+    </p>
+  </section>
+
+  <div class="xlinks">
+    <a class="xlink" href="https://heartney.github.io/stock/?utm_source=heartney_web&amp;utm_medium=cta&amp;utm_campaign=macro_view&amp;utm_content=macro_card_stock">
+      <span class="ic">📊</span>
+      <span class="tx"><b>주식 유튜버 성적표</b><span>한눈에 랭킹 · 발언 타임라인 · /stock/</span></span>
+      <span class="go">→</span>
+    </a>
+    <a class="xlink" href="https://heartney.github.io/?utm_source=heartney_web&amp;utm_medium=cta&amp;utm_campaign=macro_view&amp;utm_content=macro_card_hub">
+      <span class="ic">🏠</span>
+      <span class="tx"><b>하트니 도구 모음</b><span>세금·부동산·사주·교육 무료 도구 7종</span></span>
+      <span class="go">→</span>
+    </a>
+  </div>
+
+  <div class="cta">
+    <div class="kt">NEXT STEP</div>
+    <p>거시 지표를 봤으면, <b>그 지표를 근거로 말한 채널이 맞았는지</b>까지 확인해야 공부가 끝납니다. 주식 4인 성적표에서 오늘 채점 결과를 보세요.</p>
+    <div class="row">
+      <a class="big" href="https://heartney.github.io/stock/?utm_source=heartney_web&amp;utm_medium=cta&amp;utm_campaign=macro_view&amp;utm_content=macro_footer_stock">📈 주식 성적표 보기</a>
+      <a class="big ghost" href="https://heartney.github.io/?utm_source=heartney_web&amp;utm_medium=cta&amp;utm_campaign=macro_view&amp;utm_content=macro_footer_hub">🏠 전체 도구 모음</a>
+    </div>
+    <div class="mail">자료 문의·오류 제보 <a href="mailto:doraemon028@naver.com">doraemon028@naver.com</a><br>공부용 정리 · 투자 권유 아님 · 매일 아침 8시 갱신</div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="btn ghost" href="#frames">거시 3인 보기</a>
+    <a class="btn" href="https://heartney.github.io/stock/?utm_source=heartney_web&amp;utm_medium=cta&amp;utm_campaign=macro_view&amp;utm_content=macro_bottombar_stock">주식 성적표 →</a>
+  </div>
+  <span class="fine">heartney.github.io/macro/ · 공개 영상 vs 실제 지표 · 투자 권유 아님</span>
+</div>
+
+<!-- ===== DATA BLOCK: 08:00 루틴은 이 JSON만 교체하면 화면이 갱신됩니다 ===== -->
+<script id="macro-data" type="application/json">
+{
+  "updated_at": "2026-12-14T09:40:00+09:00",
+  "as_of": "2026-12-11",
+  "as_of_label": "2026.12.11(금) 종가",
+  "indicators": [
+    {"name": "기준금리", "value": "3.25%", "chg": "+0.25%p", "dir": "up", "tone": "red", "note": "한은 11/26 인상 · 3년 만의 최고"},
+    {"name": "미 10년물", "value": "4.88%", "chg": "−5bp", "dir": "down", "tone": "blue", "note": "12/11 · 안전자산 매수"},
+    {"name": "WTI", "value": "$77.20", "chg": "−5.75%", "dir": "down", "tone": "green", "note": "1월물 정산 · 8월 이후 최저"},
+    {"name": "원/달러", "value": "1,327.70", "chg": "+6.5원", "dir": "up", "tone": "red", "note": "12/11 · 달러 강세·외인 매도"},
+    {"name": "미 CPI", "value": "3.7%", "chg": "근원 2.9%", "dir": "flat", "tone": "red", "note": "11월 · 1월 인상확률 80.4%"},
+    {"name": "코스피", "value": "5,064.32", "chg": "−5.36%", "dir": "down", "tone": "red", "note": "12/11 · 외국인 2.7조 순매도"}
+  ],
+  "frames": [
+    {
+      "id": "kimy",
+      "name": "김영익 교수",
+      "role": "경기선행지수 · 유동성",
+      "tag": "거시·금리",
+      "date": "2026-12-11",
+      "quote": "선행지수 5개월 연속 하락, 장단기 금리차도 축소 — 장기채는 유효하고, 단기 원/달러 반등은 주의해야 합니다.",
+      "checks": [
+        {"k": "미 10년물", "v": "4.88%", "vchg": "−5bp", "tone": "blue", "note": "장기금리 하락 = 장기채 강세"},
+        {"k": "10년−2년 금리차", "v": "14bp", "vchg": "축소", "tone": "blue", "note": "4.74% / 4.88%"},
+        {"k": "원/달러", "v": "1,327.70", "vchg": "+6.5원", "tone": "red", "note": "1,321.20 → 1,327.70"}
+      ],
+      "verdict": "fit",
+      "verdict_label": "방향 일치",
+      "verdict_note": "장기금리 하락·금리차 축소·환율 반등이 모두 발언과 같은 쪽. 공식 채점은 5거래일 뒤."
+    },
+    {
+      "id": "kimk",
+      "name": "김광석TV",
+      "role": "기준금리 · 거시 5대 지표",
+      "tag": "기준금리",
+      "date": "2026-12-11",
+      "quote": "기준금리 3.5%가 자산시장의 임계치입니다. 내년 1분기 추가 인상 여부를 봐야 합니다.",
+      "checks": [
+        {"k": "한국 기준금리", "v": "3.25%", "vchg": "+0.25%p", "tone": "red", "note": "11/26 인상 · 점도표 중간값 3.5%"},
+        {"k": "미 1월 인상확률", "v": "80.4%", "vchg": "상승", "tone": "red", "note": "CPI 3.7%·근원 2.9% 반영"},
+        {"k": "국내 소비자물가", "v": "2.8%", "vchg": "10월", "tone": "red", "note": "목표 2% 상회 지속"}
+      ],
+      "verdict": "part",
+      "verdict_label": "경로 확인",
+      "verdict_note": "금통위 점도표 중간값이 말한 3.5%와 같은 값. 실제 도달 여부는 1분기 회의에서 판가름."
+    },
+    {
+      "id": "oh",
+      "name": "오건영 단장",
+      "role": "환율 · 유동성",
+      "tag": "환율·유동성",
+      "date": "2026-12-12",
+      "quote": "반도체 수출 흑자가 원화를 견인하는 구조입니다. 다만 AI 설비투자가 자금을 빨아들이니 현금이 중요합니다.",
+      "checks": [
+        {"k": "12/1~10 수출", "v": "역대 최대", "vchg": "반도체 +243.8%", "tone": "green", "note": "관세청·산업부 집계"},
+        {"k": "원/달러", "v": "1,327.70", "vchg": "+6.5원", "tone": "red", "note": "흑자에도 12/11엔 달러 강세 우위"},
+        {"k": "AI 자금조달", "v": "공사 중단", "vchg": "엔스케일 690억달러", "tone": "red", "note": "같은 주 AI 인프라 우려 현실화"}
+      ],
+      "verdict": "part",
+      "verdict_label": "일부 확인",
+      "verdict_note": "수출 흑자·AI 자금 경고는 확인. 다만 환율은 12/11 하루 반대로 움직여 방향 판정은 대기."
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('macro-data').textContent);
+  document.getElementById('asof').textContent = data.as_of_label;
+
+  var dot = { red:'var(--red)', blue:'var(--blue)', green:'var(--green)', amber:'var(--amber)' };
+
+  document.getElementById('inds').innerHTML = data.indicators.map(function(m){
+    return '<div class="ind">' +
+      '<div class="n"><i style="background:' + (dot[m.tone] || 'var(--ink)') + '"></i>' + m.name + '</div>' +
+      '<div class="v">' + m.value + '</div>' +
+      '<div class="c ' + (m.dir || 'flat') + '">' + m.chg + '</div>' +
+      '<div class="m">' + m.note + '</div>' +
+    '</div>';
+  }).join('');
+
+  document.getElementById('framesbox').innerHTML = data.frames.map(function(f){
+    var checks = f.checks.map(function(c){
+      return '<div class="ck">' +
+        '<div class="k"><i style="background:' + (dot[c.tone] || 'var(--ink-3)') + '"></i>' + c.k + '</div>' +
+        '<div class="v">' + c.v + ' <span style="font-family:var(--f-body);font-size:9.5px;color:var(--ink-3);font-weight:700">' + c.vchg + '</span></div>' +
+      '</div>';
+    }).join('');
+    var d = f.date.slice(5).replace('-', '/');
+    return '<article class="fr">' +
+      '<div class="fr-hd">' +
+        '<div class="who"><div class="nm">' + f.name + '</div><div class="rl">' + f.role + '</div></div>' +
+        '<span class="tag">' + f.tag + '</span>' +
+      '</div>' +
+      '<div class="fr-body">' +
+        '<div class="date">최근 뷰 요약 · ' + d + ' · 공개 영상</div>' +
+        '<blockquote>' + f.quote + '</blockquote>' +
+        '<div class="checks">' + checks + '</div>' +
+        '<div class="verdict"><span class="vchip ' + f.verdict + '">' + f.verdict_label + '</span>' +
+          '<p>' + f.verdict_note + '</p></div>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+})();
+
+(function(){
+  var z = document.getElementById('zoom');
+  var sc = document.getElementById('mapscroll');
+  var hint = document.getElementById('mchint');
+  if (!z || !sc) return;
+  z.addEventListener('click', function(){
+    var fit = sc.classList.toggle('fit');
+    z.textContent = fit ? '크게 보기' : '전체 보기';
+    if (hint) hint.textContent = fit ? '전체 보기 · 글자가 작아 저장용 원본을 권합니다' : '← 밀어서 보기 · 눌러서 원본 열기 · 1600 × 900';
+  });
+})();
+
+(function(){
+  var btns = document.querySelectorAll('.dl button');
+  [].forEach.call(btns, function(b){
+    var label = b.textContent;
+    b.addEventListener('click', function(){
+      if (b.disabled) return;
+      var name = b.getAttribute('data-name');
+      var img = new Image();
+      b.disabled = true;
+      b.textContent = '저장 중…';
+      function done(){ setTimeout(function(){ b.textContent = label; b.disabled = false; }, 1600); }
+      function fail(){ b.textContent = '이미지를 길게 눌러 저장해 주세요'; done(); }
+      img.onload = function(){
+        try{
+          var c = document.createElement('canvas');
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          c.getContext('2d').drawImage(img, 0, 0);
+          c.toBlob(function(blob){
+            if (!blob) { fail(); return; }
+            var a = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            a.href = url; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 6000);
+            b.textContent = '저장했습니다 ✓';
+            done();
+          }, 'image/png');
+        }catch(e){ fail(); }
+      };
+      img.onerror = fail;
+      img.src = b.getAttribute('data-img');
+    });
+  });
+})();
+</script>
+</body>
+</html>
