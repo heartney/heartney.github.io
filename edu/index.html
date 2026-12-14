@@ -905,6 +905,209 @@
     .rad-tools{right:6px;bottom:6px}
     .rad-btn{width:25px;height:25px;font-size:16px}
   }
+
+  /* ================= v7 · 숲 성장 배너 · 내 숲 도감 · 무료/유료 경계 · 부모 코칭 ================= */
+  /* --- 성장 배너 (기존 열매 게이지 자리) --- */
+  .grow-card{position:relative;overflow:hidden}
+  .grow-card:after{content:"";position:absolute;right:-34px;top:-40px;width:140px;height:140px;border-radius:50%;
+    background:radial-gradient(circle,rgba(156,203,116,.20),rgba(156,203,116,0) 70%);pointer-events:none}
+  .grow-banner{position:relative;z-index:1;display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center}
+  .gb-art{position:relative;width:86px;height:96px;border-radius:15px 10px 16px 11px;display:flex;align-items:flex-end;justify-content:center;
+    background:linear-gradient(178deg,#FFFDF6,#F3F7E6 62%,#EAF1DA);
+    border:1.4px solid rgba(78,124,54,.28);overflow:hidden;box-shadow:0 1px 0 #fff inset}
+  .gb-art:before{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(180deg,rgba(201,174,140,.22),rgba(201,174,140,.42))}
+  .gb-art svg{position:relative;width:80px;height:80px;display:block;margin-bottom:5px}
+  .gb-art .gb-petal{transform-origin:50% 50%;animation:gbSway 5.5s ease-in-out infinite}
+  .gb-art .gb-petal:nth-child(2n){animation-delay:-1.6s}
+  .gb-art .gb-petal:nth-child(3n){animation-delay:-3.1s}
+  @keyframes gbSway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+  .gb-k{font-family:var(--num);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink3);line-height:1.2}
+  .gb-title{font-family:var(--title);font-weight:900;font-size:16.5px;line-height:1.22;margin:1px 0 7px;letter-spacing:-.01em}
+  .gb-track{position:relative;height:8px;border-radius:99px;background:rgba(58,47,33,.10);border:1px solid rgba(58,47,33,.18);overflow:hidden}
+  .gb-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#BBD98F,#7FA65C 46%,#E9A83B 80%,#E4572E);
+    transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .gb-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px;
+    font-family:var(--hand);font-weight:600;font-size:11px;color:var(--ink2);line-height:1.35}
+  .gb-meta b{font-family:var(--num);font-size:12.5px;color:var(--acc)}
+  .gb-stages{display:flex;gap:4px;margin-top:7px}
+  .gb-stage{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 1px 3px;
+    border-radius:9px 6px 10px 7px;border:1.2px solid rgba(58,47,33,.15);background:rgba(255,255,255,.62);
+    font-family:var(--hand);font-weight:700;font-size:9.4px;color:var(--ink3);line-height:1.1;white-space:nowrap}
+  .gb-stage svg{width:21px;height:21px;display:block;opacity:.42}
+  .gb-stage.on{background:#fff;border-color:rgba(78,124,54,.38);color:#3D6A26}
+  .gb-stage.on svg{opacity:1}
+  .gb-stage.now{background:var(--my);border-color:rgba(228,87,46,.5);color:var(--ink);box-shadow:0 1px 0 #fff inset}
+  .gb-stage.now svg{opacity:1}
+  .gb-stage small{font-family:var(--num);font-size:8.5px;font-weight:600;color:var(--ink3);letter-spacing:.02em}
+  .gb-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:1.6px solid var(--ink);border-radius:99px;
+    background:#fff;padding:4px 11px;font-family:var(--hand);font-weight:700;font-size:11.5px;color:var(--ink);cursor:pointer;
+    box-shadow:1.5px 1.5px 0 rgba(27,27,27,.08)}
+  .gb-go:active{transform:translate(1px,1px);box-shadow:none}
+  .gb-go b{font-family:var(--num);font-size:12.5px;color:var(--acc)}
+  @media (max-width:400px){
+    .grow-banner{grid-template-columns:74px minmax(0,1fr);gap:10px}
+    .gb-art{width:74px;height:88px}
+    .gb-art svg{width:70px;height:70px}
+    .gb-title{font-size:15.5px}
+  }
+
+  /* --- 단원 완료 성장 팝업 --- */
+  .grow-pop{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:72;
+    width:min(370px,calc(100vw - 24px));transform:translate(-50%,140%);opacity:0;
+    transition:transform .5s cubic-bezier(.2,.9,.25,1),opacity .35s ease;pointer-events:none}
+  .grow-pop.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .gp-card{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:9px;align-items:center;
+    background:linear-gradient(178deg,#FFFDF7,#FBF5E4);border:2.2px solid var(--ink);
+    border-radius:17px 11px 18px 12px;padding:10px 11px;
+    box-shadow:0 16px 34px -10px rgba(70,50,20,.45),0 1px 0 #fff inset}
+  .gp-card:before{content:"";position:absolute;left:50%;top:-7px;width:44px;height:11px;transform:translateX(-50%) rotate(-2deg);
+    background:rgba(245,224,158,.9);border:1px solid rgba(120,98,56,.22);border-radius:2px}
+  .gp-art{width:62px;height:62px;display:flex;align-items:center;justify-content:center;border-radius:12px 8px 13px 9px;
+    background:radial-gradient(circle at 50% 62%,#F2F8E4,#E7F0D6);border:1.2px solid rgba(78,124,54,.24);overflow:hidden}
+  .gp-art svg{width:58px;height:58px;display:block}
+  .gp-art svg *{transform-box:fill-box;transform-origin:50% 100%;animation:gpBloom .8s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes gpBloom{0%{transform:scale(.35) rotate(-12deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+  .gp-tx{min-width:0}
+  .gp-tx b{display:block;font-family:var(--title);font-weight:900;font-size:14.6px;line-height:1.22;letter-spacing:-.01em}
+  .gp-tx span{display:block;font-family:var(--hand);font-weight:600;font-size:11.2px;color:var(--ink2);line-height:1.4;margin-top:1px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gp-tx .gp-next{color:#3D6A26}
+  .gp-x{border:0;background:none;font-size:15px;line-height:1;color:var(--ink3);cursor:pointer;padding:6px;align-self:start}
+  .grow-pop.stageup .gp-card{border-color:#B4791E;box-shadow:0 18px 38px -10px rgba(120,80,10,.5),0 0 0 4px rgba(253,230,138,.45)}
+  .gp-burst{position:absolute;inset:-10px;pointer-events:none;overflow:visible}
+  .gp-burst i{position:absolute;left:50%;top:46%;width:9px;height:6px;border-radius:60% 0 60% 60%;background:#F3B7C4;opacity:0;
+    animation:gpFly 1.25s ease-out forwards}
+  .gp-burst i:nth-child(2n){background:#FDE68A}
+  .gp-burst i:nth-child(3n){background:#BBD98F}
+  @keyframes gpFly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.1)}}
+
+  /* --- 내 숲 도감 --- */
+  .fs-hero{margin:18px 0 2px}
+  .fs-hero h2{font-family:var(--title);font-weight:900;font-size:clamp(24px,5vw,34px);line-height:1.14;margin:3px 0 5px}
+  .fs-hero p{margin:0;font-size:13.4px;color:var(--ink2);line-height:1.65;max-width:44em}
+  .fs-stats{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+  .fs-stat{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid rgba(58,47,33,.4);
+    border-radius:11px 8px 12px 9px;padding:6px 11px;box-shadow:0 3px 9px rgba(92,68,34,.07)}
+  .fs-stat span{font-family:var(--hand);font-weight:600;font-size:10.6px;color:var(--ink3);display:block;line-height:1.1}
+  .fs-stat b{font-family:var(--num);font-size:18px;font-weight:600;line-height:1.05}
+  .fs-stat b i{font-style:normal;font-size:10.5px;color:var(--ink3);font-weight:400}
+  .fs-panel{margin-top:14px;padding:13px 12px 14px;border:1.6px solid rgba(58,47,33,.42);border-radius:18px 12px 19px 13px;
+    background:linear-gradient(180deg,#FFFDF6,#F8F1DF);box-shadow:0 7px 20px rgba(92,68,34,.09)}
+  .fs-group{margin-top:15px}
+  .fs-group:first-child{margin-top:2px}
+  .fs-group>h3{display:flex;align-items:center;gap:7px;font-family:var(--title);font-weight:900;font-size:16px;margin:0 0 7px;line-height:1.2}
+  .fs-group>h3 .cnt{font-family:var(--num);font-size:11.5px;font-weight:400;color:var(--ink3)}
+  .fs-group>h3 .ln{flex:1 1 auto;height:1px;background:repeating-linear-gradient(90deg,rgba(58,47,33,.25) 0 3px,transparent 3px 7px)}
+  .fs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:8px}
+  .fs-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:8px 7px 8px;background:#FFFEF9;border:1.5px solid rgba(58,47,33,.32);border-radius:13px 9px 14px 10px;
+    box-shadow:0 3px 8px rgba(92,68,34,.07);min-width:0}
+  .fs-card .fs-art{width:100%;aspect-ratio:1.34/1;display:flex;align-items:center;justify-content:center;
+    border-radius:10px 7px 11px 8px;background:radial-gradient(circle at 50% 66%,#F6FAEC,#EDF3DF 78%,#E7EDD8);
+    border:1px solid rgba(78,124,54,.14);overflow:hidden}
+  .fs-card .fs-art svg{width:82px;height:82px;display:block}
+  .fs-card .fs-nm{font-family:var(--title);font-weight:900;font-size:12.8px;line-height:1.2;margin-top:5px;letter-spacing:-.01em}
+  .fs-card .fs-cond{font-family:var(--hand);font-weight:600;font-size:10.2px;color:var(--ink3);line-height:1.35;margin-top:2px}
+  .fs-card .fs-prog{font-family:var(--num);font-size:10px;color:#3D6A26;letter-spacing:.03em;margin-top:2px}
+  .fs-card.locked{background:#FBF8F0;border-style:dashed;border-color:rgba(58,47,33,.24);box-shadow:none}
+  .fs-card.locked .fs-art{background:repeating-linear-gradient(135deg,#F6F2E8 0 7px,#F1ECDF 7px 14px)}
+  .fs-card.locked .fs-art svg{filter:brightness(0) opacity(.27);width:86px;height:86px}
+  .fs-card.locked .fs-nm{color:#A09A8C}
+  .fs-card.locked .fs-prog{color:var(--ink3)}
+  .fs-rar{position:absolute;top:6px;right:6px;font-family:var(--hand);font-weight:700;font-size:8.6px;letter-spacing:.06em;
+    padding:1px 6px;border-radius:99px;background:#fff;border:1px solid rgba(58,47,33,.28);color:var(--ink3)}
+  .fs-rar.r2{background:#EAF4DA;border-color:rgba(78,124,54,.42);color:#3D6A26}
+  .fs-rar.r3{background:#FDF1C7;border-color:rgba(180,121,30,.46);color:#8A5B12}
+  .fs-new{position:absolute;top:6px;left:6px;font-family:var(--num);font-weight:700;font-size:8.4px;letter-spacing:.08em;
+    padding:1px 6px;border-radius:99px;background:var(--acc);color:#fff;box-shadow:0 2px 5px rgba(180,60,30,.3)}
+  .fs-card.locked .fs-lk{position:absolute;top:6px;left:6px;font-size:11px;color:rgba(58,47,33,.42)}
+  .fs-next{margin-top:13px;padding:10px 12px;border:1.5px dashed rgba(78,124,54,.5);border-radius:12px 9px 13px 10px;
+    background:#F4F9EA;font-family:var(--hand);font-weight:600;font-size:12px;color:#3D6A26;line-height:1.55}
+  .fs-next b{font-family:var(--title);font-weight:900}
+  .fs-note{margin-top:10px;font-size:11.3px;color:var(--ink3);line-height:1.55}
+  @media (min-width:700px){ .fs-card .fs-art svg{width:88px;height:88px} }
+
+  /* --- 무료 체험 / 잠금 --- */
+  .unit-flag{display:inline-flex;align-items:center;gap:6px;margin:9px 0 0;padding:5px 11px;border-radius:99px;
+    font-family:var(--hand);font-weight:700;font-size:11.4px;line-height:1.35}
+  .unit-flag .if-b{font-family:var(--num);letter-spacing:.04em}
+  .unit-flag.free{background:var(--mg);border:1.4px solid rgba(78,124,54,.45);color:#35601F}
+  .unit-flag.paid{background:#FFF7E7;border:1.4px dashed rgba(228,87,46,.55);color:#8A4B22}
+  .btn.locked{background:repeating-linear-gradient(135deg,#FFFDF7 0 7px,#F5EFE1 7px 14px);border-style:dashed;color:#6B6252}
+  .btn.locked .lk{font-size:11.5px;line-height:1}
+  .tool-row .btn.locked{position:relative}
+  .lock-hint{margin:6px 0 0;font-family:var(--hand);font-weight:600;font-size:11px;color:#8A6A3A;line-height:1.5}
+  .lock-hint b{font-family:var(--title);font-weight:900;color:#7A4718}
+
+  /* --- 유료 경계 안내 모달 --- */
+  #modalPay .sheetbox{padding:15px 15px calc(22px + env(safe-area-inset-bottom))}
+  .pay-k{font-family:var(--num);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+  .pay-h{font-family:var(--title);font-weight:900;font-size:20.5px;line-height:1.24;margin:3px 0 5px;letter-spacing:-.01em}
+  .pay-lead{margin:0;font-size:12.6px;color:var(--ink2);line-height:1.6}
+  .pay-table{margin:12px 0 0;border:1.6px solid var(--ink);border-radius:12px 9px 13px 10px;overflow:hidden;background:#fff}
+  .pay-row{display:grid;grid-template-columns:1fr 1fr}
+  .pay-row>div{padding:8px 9px;font-size:11.6px;line-height:1.42;border-top:1px solid rgba(58,47,33,.14)}
+  .pay-row:first-child>div{border-top:0}
+  .pay-row>div:first-child{border-right:1px dashed rgba(58,47,33,.26);color:var(--ink3);background:#FCFAF3}
+  .pay-row>div:last-child{color:var(--ink);background:#FFFDF4}
+  .pay-row.head>div{border-top:0;font-family:var(--title);font-weight:900;font-size:11.8px;line-height:1.3;
+    background:#F4EEDF;color:var(--ink2);padding:7px 9px}
+  .pay-row.head>div:last-child{background:#FDF0CE;color:#7A4718}
+  .pay-row small{display:block;font-family:var(--hand);font-weight:600;font-size:10.2px;color:var(--ink3);line-height:1.3}
+  .pay-was{margin:13px 0 1px;font-family:var(--hand);font-weight:600;font-size:11.5px;color:var(--ink3);
+    text-decoration:line-through;text-decoration-color:rgba(228,87,46,.45);text-decoration-thickness:1px}
+  .pay-cost{display:flex;align-items:baseline;gap:7px;margin:1px 0 2px;flex-wrap:wrap}
+  .pay-cost b{font-family:var(--num);font-size:33px;line-height:.95;color:var(--acc);letter-spacing:-.01em}
+  .pay-cost s{font-family:var(--num);font-size:12.5px;color:var(--ink3);text-decoration-thickness:1px}
+  .pay-cost span{font-family:var(--hand);font-weight:700;font-size:12px;color:#7A4718;background:#FDF0CE;border:1px solid rgba(180,121,30,.32);border-radius:99px;padding:2px 8px}
+  .pay-list{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:4px;font-size:12px;color:var(--ink2);line-height:1.5}
+  .pay-list li{padding-left:15px;position:relative}
+  .pay-list li:before{content:"";position:absolute;left:2px;top:.58em;width:6px;height:6px;background:var(--leaf);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+  .pay-list b{color:var(--ink)}
+  .pay-cta{display:grid;gap:7px;margin-top:12px}
+  .pay-cta .btn{width:100%;padding:12px 14px;font-size:15px;text-decoration:none}
+  .pay-cta .btn.acc{background:linear-gradient(180deg,#E96A3E,#E4572E)}
+  .pay-fine{font-size:11px;color:var(--ink3);line-height:1.55;margin:9px 0 0}
+  .pay-fine b{color:var(--ink2)}
+  .pay-free-note{display:flex;gap:7px;align-items:flex-start;margin-top:10px;padding:8px 10px;border-radius:9px;
+    background:#F4F9EA;border:1px dashed rgba(78,124,54,.42);font-size:11.5px;color:#3D6A26;line-height:1.5}
+  .pay-free-note b{font-family:var(--title);font-weight:900}
+
+  /* --- 오늘의 부모 1줄 코칭 --- */
+  .coach-card{position:relative;margin-top:9px;padding:14px 14px 12px;background:#FFFDF6;
+    border:1.8px solid var(--ink);border-radius:15px 10px 16px 11px;box-shadow:4px 5px 0 rgba(27,27,27,.07)}
+  .coach-card:before{content:"";position:absolute;left:20px;top:-9px;width:52px;height:14px;transform:rotate(-2.2deg);
+    background:rgba(245,224,158,.88);border:1px solid rgba(120,98,56,.22);border-radius:2px}
+  .coach-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .coach-head b{font-family:var(--title);font-weight:900;font-size:15.5px;letter-spacing:-.01em}
+  .coach-head .cd{font-family:var(--num);font-size:10.4px;color:var(--ink3);letter-spacing:.08em}
+  .coach-head .cst{margin-left:auto;font-family:var(--hand);font-weight:700;font-size:10.4px;color:#8A6A3A;
+    background:#FFF1CF;border:1px solid rgba(180,121,30,.3);border-radius:99px;padding:1px 8px}
+  .coach-head .cst.on{color:#35601F;background:var(--mg);border-color:rgba(78,124,54,.35)}
+  .coach-rows{margin-top:10px;display:grid;gap:8px}
+  .coach-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+  .coach-row .cl{font-family:var(--hand);font-weight:700;font-size:10.2px;line-height:1.5;color:var(--ink2);
+    background:#F6F1E3;border:1px solid rgba(58,47,33,.2);border-radius:99px;padding:1px 8px;white-space:nowrap;margin-top:1px}
+  .coach-row p{margin:0;font-size:13.1px;line-height:1.55;color:var(--ink)}
+  .coach-row p b{font-family:var(--title);font-weight:900}
+  .coach-row.q p{background:var(--my);border-radius:9px;padding:7px 9px;font-weight:600}
+  .coach-row.nx p{color:#35601F}
+  .coach-foot{display:flex;align-items:center;gap:9px;margin-top:11px;flex-wrap:wrap}
+  .coach-copy{display:inline-flex;align-items:center;gap:6px;border:1.8px solid var(--ink);border-radius:9px 7px 10px 8px;
+    background:#fff;padding:7px 12px;font-family:var(--hand);font-weight:700;font-size:12.2px;cursor:pointer;
+    box-shadow:2px 2px 0 rgba(27,27,27,.08)}
+  .coach-copy:active{transform:translate(1px,1px);box-shadow:none}
+  .coach-copy.done{background:var(--mg);border-color:#4E7C36}
+  .coach-state{font-family:var(--hand);font-weight:700;font-size:11.2px;color:var(--ink3)}
+  .coach-tip{margin:8px 0 0;font-family:var(--hand);font-weight:600;font-size:10.8px;color:var(--ink3);line-height:1.55}
+  @media (min-width:640px){ .coach-row{grid-template-columns:auto minmax(0,1fr)} }
+
+  /* --- v7 무료 체험 배지 (마인드맵 범례) --- */
+  .free-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0 0}
+  .free-legend span{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;
+    background:rgba(255,253,247,.9);border:1px dashed rgba(78,124,54,.45);color:#3D6A26;
+    font-family:var(--hand);font-weight:700;font-size:10.8px}
+  .free-legend span.lk{border-color:rgba(58,47,33,.28);border-style:solid;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -952,6 +1155,7 @@
     <div class="wrap">
       <button class="tab" id="tabTree" data-tab="tree" aria-pressed="true">🌳 큰 나무</button>
       <button class="tab" id="tabFree" data-tab="free" aria-pressed="false">🎁 무료 꿀사이트 총정리</button>
+      <button class="tab" id="tabForest" data-tab="forest" aria-pressed="false">🌿 내 숲 도감</button>
     </div>
   </div>
 </header>
@@ -999,18 +1203,7 @@
 
     <p class="tree-cap">수채화 원화 · 팻말을 누르면 그 가지로 내려가요</p>
 
-    <div class="grow-card" id="growCard">
-      <div class="gc-top">
-        <span class="gc-k"><b>열매 성장 게이지</b><span class="gc-sub">한 페이지 = 열매 하나</span></span>
-        <span class="gc-v"><b id="growN">0</b><span>/ <span id="growAll">342</span></span></span>
-      </div>
-      <div class="gc-track" aria-hidden="true">
-        <div class="gc-fill" id="growFill"></div>
-        <div class="gc-marks"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i></div>
-        <span class="gc-leaf" id="growLeaf">🌱</span>
-      </div>
-      <div class="gc-foot"><span id="growMsg">첫 페이지를 끝내면 나무에 열매가 하나 달려요.</span><b class="gc-pct" id="growPct">0%</b></div>
-    </div>
+    <div class="grow-card" id="growCard"><div id="growInner"></div></div>
 
     <div class="legend">
       <span><i class="leaf"></i>가지 = 학년</span>
@@ -1041,6 +1234,8 @@
   <section class="view" id="viewUnit" hidden></section>
   <!-- ===== 무료 꿀사이트 1페이지 ===== -->
   <section class="view" id="viewFree" hidden></section>
+  <!-- ===== v7 내 숲 도감 ===== -->
+  <section class="view" id="viewForest" hidden></section>
 
   <footer>
     <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.14<br>
@@ -1061,6 +1256,15 @@
     <p class="cfg-note">이름을 넣으면 통장 표지에 함께 인쇄됩니다. 비워 두면 그냥 '나'로 나와요.</p>
   </div>
 </div>
+
+<!-- v7 · 무료/유료 경계 안내 -->
+<div class="modal" id="modalPay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="scrim" data-close></div>
+  <div class="sheetbox" id="payBody"></div>
+</div>
+
+<!-- v7 · 성장 팝업 자리 -->
+<div class="grow-pop" id="growPop" role="status" aria-live="polite"></div>
 
 <div id="printArea" aria-hidden="true"></div>
 
@@ -4235,6 +4439,7 @@ function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){retu
 var viewTree=document.getElementById("viewTree"),viewGrade=document.getElementById("viewGrade"),
     viewSubject=document.getElementById("viewSubject"),viewUnit=document.getElementById("viewUnit"),
     viewFree=document.getElementById("viewFree"),
+    viewForest=document.getElementById("viewForest"),
     crumbs=document.getElementById("crumbs"),backBtn=document.getElementById("backBtn"),
     tabTree=document.getElementById("tabTree"),tabFree=document.getElementById("tabFree");
 var curWires=null;
@@ -4242,7 +4447,7 @@ var curWires=null;
 function path(){ var h=location.hash.replace(/^#\/?/,""); return h?h.split("/").filter(Boolean):[]; }
 function go(p){ location.hash="#/"+p.join("/"); }
 function showOnly(el){
-  [viewTree,viewGrade,viewSubject,viewUnit,viewFree].forEach(function(v){ if(v) v.hidden=(v!==el); });
+  [viewTree,viewGrade,viewSubject,viewUnit,viewFree,viewForest].forEach(function(v){ if(v) v.hidden=(v!==el); });
 }
 function setCrumbs(items,now){
   crumbs.innerHTML=items.map(function(it,i){
@@ -4319,19 +4524,8 @@ function renderTree(){
     '<div class="stat"><span class="si" aria-hidden="true">🍎</span><span class="sv"><span>나무 열매</span><b>'+done+'<i>개</i></b></span></div>'+
     '<div class="stat"><span class="si" aria-hidden="true">🪙</span><span class="sv"><span>모은 포인트</span><b>'+fmt(pt)+'<i>P</i></b></span></div>'+
     '';
-  /* 성장 게이지 */
-  var gN=document.getElementById("growN"), gAll=document.getElementById("growAll"), gFill=document.getElementById("growFill"),
-      gPct=document.getElementById("growPct"), gLeaf=document.getElementById("growLeaf"), gMsg=document.getElementById("growMsg");
-  if(gN) gN.textContent=done;
-  if(gAll) gAll.textContent=all;
-  if(gFill) gFill.style.width=Math.max(pct,done?2:0)+"%";
-  if(gPct) gPct.textContent=(done>0&&pct<10)?(done/all*100).toFixed(1)+"%":pct+"%";
-  if(gLeaf) gLeaf.style.left=Math.min(100,Math.max(0,pct))+"%";
-  if(gMsg) gMsg.textContent = pct>=100?"나무에 열매가 가득 찼어요. 한 해를 통째로 해냈습니다."
-    : pct>=50?"절반을 넘었어요. 나무가 무성해졌어요."
-    : pct>=20?"열매가 제법 달렸어요. 이 속도면 학기가 든든해요."
-    : done>0?"첫 열매가 달렸어요. 나무가 기지개를 켜고 있어요."
-    : "첫 페이지를 끝내면 나무에 열매가 하나 달려요.";
+  /* v7 성장 배너 */
+  renderGrow();
   /* 학년 팻말 */
   [].forEach.call(document.querySelectorAll(".tnode"),function(btn){
     var g=btn.getAttribute("data-grade");
@@ -4349,6 +4543,7 @@ function renderTree(){
 function setTabs(which){
   if(tabTree) tabTree.setAttribute("aria-pressed", which==="tree"?"true":"false");
   if(tabFree) tabFree.setAttribute("aria-pressed", which==="free"?"true":"false");
+  var tf=document.getElementById("tabForest"); if(tf) tf.setAttribute("aria-pressed", which==="forest"?"true":"false");
 }
 function updatePurse(){
   var el=document.getElementById("ptTotal"); if(el) el.textContent=fmt(totalPoints());
@@ -4740,7 +4935,7 @@ function radSvg(L){
       var lc=lf.color||a.color||col;
       var x=lf.x-lf.w/2,y=lf.y-lf.h/2;
       var inner=[];
-      inner.push('<rect class="rd-box" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+lf.w.toFixed(1)+'" height="'+lf.h.toFixed(1)+'" rx="9" fill="'+(lf.done?radTint("#7FA65C",0.9):"#FFFEFA")+'" stroke="'+(lf.done?"#4E7C36":lc)+'" stroke-opacity="'+(lf.done?".75":".38")+'" stroke-width="1.7" filter="url(#rsh_'+uid+')"/>');
+      inner.push('<rect class="rd-box" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+lf.w.toFixed(1)+'" height="'+lf.h.toFixed(1)+'" rx="9" fill="'+(lf.done?radTint("#7FA65C",0.9):(lf.free?radTint("#7FA65C",0.93):"#FFFEFA"))+'" stroke="'+(lf.done?"#4E7C36":(lf.free?"#6E9A4E":lc))+'" stroke-opacity="'+(lf.done?".75":(lf.free?".62":".38"))+'" stroke-width="1.7" filter="url(#rsh_'+uid+')"/>');
       var inner_w=lf.w-18;
       var tagH=lf.tag?S.tagFs*1.42:0;
       var blockH=tagH+lf.lines.length*S.leafFs*1.22+(lf.subL?S.leafSubFs*1.5:0);
@@ -5049,8 +5244,9 @@ function renderSubject(gk,sk){
       var done=isDone(u.id); if(done) d++;
       var kw=((KWS[gk+"|"+sk])||[])[units.indexOf(u)]||"";
       var kwShort=kw.split("|").slice(0,2).join(" · ");
-      return {tag:(q+"-"+(ui+1)), label:u.t.replace(/^\s*\d+\.\s*/,""),
-        kws:kw?kw.split("|"):[u.w], sub:kwShort||u.w,
+      var freeU=isFreeUnit(u);
+      return {tag:(q+"-"+(ui+1)), label:u.t.replace(/^\s*\d+\.\s*/,""), free:freeU,
+        kws:(freeU?["무료 체험"].concat(kw?kw.split("|"):[]):(kw?kw.split("|"):[u.w])), sub:(freeU?"무료 체험 · ":"")+(kwShort||u.w),
         done:done, color:col, wrap:4,
         nav:gk+"/"+sk+"/"+u.id, href:"#/"+gk+"/"+sk+"/"+u.id, navTip2:u.w};
     });
@@ -5064,6 +5260,7 @@ function renderSubject(gk,sk){
     '<p>'+esc(s.blurb)+'. <b>'+units.length+'단원</b>을 분기별 색깔 가지로 묶었어요 — 단원을 누르면 지문·연습·A4 프린트로 바로 들어가요.</p>'+
     '<div class="roadmap">'+qs.map(function(q){return '<b>'+q+'분기</b>';}).join('<i>→</i>')+'</div></div>'+
     radBlock(spec,'가운데 <b>과목</b>에서 뻗은 <b>분기 가지</b>를 누르면 그 묶음만 강조되고, <b>단원</b>을 누르면 3단계 실전 연습 · 지문 · A4 프린트로 이어져요.')+
+    '<div class="free-legend"><span>🎁 무료 체험 = 각 과목 앞 3단원 · 지문·연습·A4 인쇄까지</span><span class="lk">🔒 4단원부터 = 인쇄본·부모 지도책 소장판</span></div>'+
     '<div class="rad-legend">'+arms.map(function(a){
       return '<span style="--lc:'+a.color+'"><i></i>'+esc(a.meta)+' · '+esc(a.label)+'</span>';
     }).join("")+'</div>';
@@ -5229,6 +5426,16 @@ function renderUnit(gk,sk,uid){
   setCrumbs([{n:"큰 나무",p:""},{n:g.n,p:gk},{n:s.n,p:gk+"/"+sk}], u.t);
   setTabs("tree");
   var done=isDone(uid), pt=cfgPoint(), kid=cfgName(), P=prac(u);
+  var freeU=isFreeUnit(u);
+  var unitFlag=freeU
+    ? '<div class="unit-flag free"><b class="if-b">🎁 무료 체험</b> '+esc(s.n)+' 앞 '+freeCountOf(u.g,u.s)+'단원 · 지문·연습·A4 인쇄까지 무료</div>'
+    : '<div class="unit-flag paid"><b class="if-b">🔒 인쇄본·부모 지도책 잠김</b> 지문·연습·사고 질문은 무료예요</div>';
+  var printBtn=freeU
+    ? '<button class="btn mini ink" data-act="print-kid">🖨️ 아이용 학습지 프린트</button>'
+    : '<button class="btn mini ink locked" data-act="pay" data-pay="print-kid"><span class="lk">🔒</span> 아이용 학습지 인쇄</button>';
+  var guideBtn=freeU
+    ? '<button class="btn mini" data-act="parent">📘 부모용 지도책</button>'
+    : '<button class="btn mini locked" data-act="pay" data-pay="parent"><span class="lk">🔒</span> 부모용 지도책</button>';
   var list=s.units, idx=list.indexOf(u), prev=list[idx-1], next=list[idx+1];
   var no=(UNITS.indexOf(u)+1);
   var qq=questions(u);
@@ -5236,10 +5443,9 @@ function renderUnit(gk,sk,uid){
 
   var html='<div class="vhead"><div class="vk">4단 · 실전 연습 페이지</div><h2>'+esc(u.t)+'</h2>'+
     '<p>'+esc(g.n)+' '+esc(s.n)+' · '+u.q+'분기('+QLABEL[u.q]+'). <b>①지문·그림 → ②1분 개념 → ③연필 연습 → ④생각 질문</b> 순서로 풀고, 공책 사진을 올리면 열매가 달려요.</p>'+
-    '<div class="roadmap">'+list.map(function(x){return '<b'+(x===u?' style="background:var(--my)"':'')+'>'+esc(x.t)+'</b>';}).join('<i>›</i>')+'</div></div>'+
-    '<div class="tool-row">'+
-      '<button class="btn mini ink" data-act="print-kid">🖨️ 아이용 학습지 프린트</button>'+
-      '<button class="btn mini" data-act="parent">📘 부모용 지도책</button>'+
+    '<div class="roadmap">'+list.map(function(x){return '<b'+(x===u?' style="background:var(--my)"':'')+'>'+esc(x.t)+'</b>';}).join('<i>›</i>')+'</div>'+
+    unitFlag+'</div>'+
+    '<div class="tool-row">'+printBtn+guideBtn+
       '<button class="btn mini" data-nav="free">🎁 무료 꿀사이트</button>'+
     '</div>'+
     (/^[mh]/.test(u.g)?"":packRibbon())+
@@ -5299,12 +5505,16 @@ function renderUnit(gk,sk,uid){
     '<input type="text" id="postText" placeholder="하브루타 질문에 내 생각 한 줄"><button class="btn mini ink" id="postAdd">남기기</button></div></div>'+
     '</div>';
 
-  /* 3. 길잡이 선생님 영상 */
-  html+='<div class="sh-lab"><span class="n">3</span>🎓 길잡이 선생님 영상 <span class="sm">부모 지도용 / 아이 시청용 · 대상 학년 표시</span></div>'+
+  /* 3. 오늘의 부모 1줄 코칭 */
+  html+='<div class="sh-lab"><span class="n">3</span>🧭 오늘의 부모 1줄 코칭 <span class="sm">기록하면 바로 완성 · 카톡·문자로 복사</span></div>'+
+    coachCard(u);
+
+  /* 4. 길잡이 선생님 영상 */
+  html+='<div class="sh-lab"><span class="n">4</span>🎓 길잡이 선생님 영상 <span class="sm">부모 지도용 / 아이 시청용 · 대상 학년 표시</span></div>'+
     teacherSection(u);
 
-  /* 4. 참고할 무료 사이트 */
-  html+='<div class="sh-lab"><span class="n">4</span>🎁 참고할 무료 사이트 <span class="sm">2026-12-13 접속 확인 · 로그인 X 배지와 3초 경로</span></div>'+
+  /* 5. 참고할 무료 사이트 */
+  html+='<div class="sh-lab"><span class="n">5</span>🎁 참고할 무료 사이트 <span class="sm">2026-12-13 접속 확인 · 로그인 X 배지와 3초 경로</span></div>'+
     '<div class="sites">'+sitesFor(u).map(siteCard).join("")+'</div>'+
     '<p class="photo-help" style="margin-top:6px">경로는 사이트 안에서 찾아가는 순서예요. 예: 한국은행 → 뉴스/정보 → 경제교육 → 어린이.</p>';
 
@@ -5322,6 +5532,7 @@ function renderUnit(gk,sk,uid){
   bindUnit(u);
   renderBoard(u);
   updatePhotoLink(u);
+  refreshCoach(u);
 }
 
 function qCard(label,cls,text){
@@ -5425,7 +5636,7 @@ function packCard(u){
     '<div class="pc-price"><b>9,900원</b><span class="pc-p">포스타입 결제 9,900P</span>'+
       '<span class="pc-unit">58단원 기준 단원당 약 170원</span></div>'+
     '<div class="pc-cta"><a class="btn acc" href="'+PACK_URL+'" target="_blank" rel="noopener">📚 패키지 받으러 가기 ↗</a>'+
-      '<span class="hand" style="font-size:12px;color:var(--ink3)">이 페이지는 지금처럼 무료로 인쇄할 수 있어요</span></div>'+
+      '<span class="hand" style="font-size:12px;color:var(--ink3)">'+(isFreeUnit(u)?"이 페이지는 지금처럼 무료로 인쇄할 수 있어요":"무료 3단원은 인쇄까지 무료 · 4단원부터는 소장판이에요")+'</span></div>'+
     '<p class="pc-fine">결제하면 바로 내려받습니다. 집에서 자녀 수만큼 인쇄해 쓰고, 다른 학년 묶음은 같은 채널에 있어요.</p>'+ 
     '</aside>';
 }
@@ -5523,25 +5734,480 @@ function parentSheet(u){
     '<div class="pfoot"><div class="pfine">2026.12.13 · heartney.github.io/edu</div><div class="pstampb">1페이지<br>완료</div></div></div>';
 }
 
+/* =====================================================================
+   v7 · 내 생각 숲 (성장 배지 · 도감) + 무료 3단원 경계 + 부모 1줄 코칭
+   ===================================================================== */
+var PACK_BASE="https://www.postype.com/@heartney20/post/23865081";
+var LOCK_URL=PACK_BASE+"?utm_source=heartney_web&utm_medium=cta&utm_campaign=edu_tree&utm_content=twinkl_lock";
+
+/* ---------- 손그림 도감 일러스트 (64×64) ---------- */
+var FOREST_ART={
+seed:'<ellipse cx="32" cy="52" rx="19" ry="6" fill="#C9AE8C" stroke="#3A2A20" stroke-width="1.6"/>'+
+ '<path d="M32 22c6 4 9 10 9 15 0 6-4 10-9 10s-9-4-9-10c0-5 3-11 9-15z" fill="#C98B4B" stroke="#3A2A20" stroke-width="2"/>'+
+ '<path d="M29 36c1.5 3 2.5 6 2.5 9" fill="none" stroke="#7C5227" stroke-width="1.4" stroke-linecap="round"/>'+
+ '<path d="M32 22c0-5 4-8 8-7-1 5-4 7-8 7z" fill="#9CCB74" stroke="#3A2A20" stroke-width="1.6" stroke-linejoin="round"/>',
+leaf:'<path d="M32 58V30" fill="none" stroke="#4E7C36" stroke-width="2.6" stroke-linecap="round"/>'+
+ '<path d="M32 38C20 38 11 30 11 18c12 0 21 8 21 20z" fill="#A8D07E" stroke="#3A2A20" stroke-width="2.1" stroke-linejoin="round"/>'+
+ '<path d="M32 38c12 0 21-8 21-20-12 0-21 8-21 20z" fill="#8FC166" stroke="#3A2A20" stroke-width="2.1" stroke-linejoin="round"/>'+
+ '<path d="M15 21c7 3 13 9 17 17M49 21c-7 3-13 9-17 17" fill="none" stroke="#4E7C36" stroke-width="1.5" stroke-linecap="round"/>',
+bud:'<path d="M32 58V36" fill="none" stroke="#4E7C36" stroke-width="2.6" stroke-linecap="round"/>'+
+ '<path d="M32 40c-9 0-15-5-15-12 7-2 13 2 15 9" fill="#A8D07E" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<path d="M32 40c9 0 15-5 15-12-7-2-13 2-15 9" fill="#8FC166" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<path d="M32 40c-7-6-7-17 0-24 7 7 7 18 0 24z" fill="#F6B8C6" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round"/>'+
+ '<path d="M32 22v14" fill="none" stroke="#D97E94" stroke-width="1.4" stroke-linecap="round"/>',
+blossom:'<g stroke="#3A2A20" stroke-width="2" fill="#F8C6D2">'+
+ '<circle cx="32" cy="19" r="10"/><circle cx="44" cy="28" r="10"/><circle cx="40" cy="42" r="10"/>'+
+ '<circle cx="24" cy="42" r="10"/><circle cx="20" cy="28" r="10"/></g>'+
+ '<circle cx="32" cy="33" r="7" fill="#FDE68A" stroke="#3A2A20" stroke-width="1.8"/>'+
+ '<circle cx="30" cy="31" r="1.2" fill="#B4791E"/><circle cx="34" cy="35" r="1.2" fill="#B4791E"/><circle cx="35" cy="30" r="1.2" fill="#B4791E"/>'+
+ '<path d="M32 50v10" fill="none" stroke="#4E7C36" stroke-width="2.4" stroke-linecap="round"/>',
+golden:'<circle cx="32" cy="36" r="16" fill="#F2C14E" stroke="#3A2A20" stroke-width="2.2"/>'+
+ '<path d="M23 30c2-3 6-4 9-3" fill="none" stroke="#FFF6D8" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>'+
+ '<path d="M32 20c1-5 5-7 9-6-1 4-4 7-9 6z" fill="#9CCB74" stroke="#3A2A20" stroke-width="1.6" stroke-linejoin="round"/>'+
+ '<path d="M32 20v-3" fill="none" stroke="#8A5B33" stroke-width="2" stroke-linecap="round"/>'+
+ '<circle cx="26" cy="40" r="1.4" fill="#B4791E"/><circle cx="33" cy="44" r="1.2" fill="#B4791E"/><circle cx="39" cy="38" r="1" fill="#B4791E"/>'+
+ '<path d="M50 24l2-3M14 26l-2-3M47 47l3 2" stroke="#E9A83B" stroke-width="1.8" stroke-linecap="round"/>',
+tree:'<path d="M29 58V34h6v24" fill="#B98A57" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round"/>'+
+ '<circle cx="32" cy="24" r="12" fill="#9CCB74" stroke="#3A2A20" stroke-width="2"/>'+
+ '<circle cx="20" cy="31" r="9.5" fill="#A8D07E" stroke="#3A2A20" stroke-width="2"/>'+
+ '<circle cx="44" cy="31" r="9.5" fill="#8FC166" stroke="#3A2A20" stroke-width="2"/>'+
+ '<circle cx="26" cy="35" r="7" fill="#A8D07E" stroke="#3A2A20" stroke-width="1.6"/>'+
+ '<circle cx="38" cy="35" r="7" fill="#9CCB74" stroke="#3A2A20" stroke-width="1.6"/>'+
+ '<path d="M10 58c6-3 38-3 44 0" fill="none" stroke="#8A5B33" stroke-width="1.8" stroke-linecap="round"/>',
+squirrel:'<path d="M43 51c9 1 14-7 12-15-2-9-11-13-18-10 5 4 7 9 6 14-1 5-3 8-6 11z" fill="#C98B4B" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round"/>'+
+ '<ellipse cx="30" cy="41" rx="10" ry="12" fill="#D9A96B" stroke="#3A2A20" stroke-width="2"/>'+
+ '<circle cx="31" cy="27" r="9" fill="#D9A96B" stroke="#3A2A20" stroke-width="2"/>'+
+ '<path d="M24 20l-1-6 6 3M38 20l2-6-6 3" fill="#C98B4B" stroke="#3A2A20" stroke-width="1.6" stroke-linejoin="round"/>'+
+ '<circle cx="28" cy="27" r="1.7" fill="#3A2A20"/><circle cx="35" cy="27" r="1.7" fill="#3A2A20"/>'+
+ '<path d="M31 31c1 1 2 1 3 0" fill="none" stroke="#3A2A20" stroke-width="1.5" stroke-linecap="round"/>'+
+ '<ellipse cx="31" cy="45" rx="4.6" ry="4" fill="#B98A57" stroke="#3A2A20" stroke-width="1.6"/>'+
+ '<path d="M31 41v-1" stroke="#3A2A20" stroke-width="1.4" stroke-linecap="round"/>',
+bird:'<ellipse cx="30" cy="38" rx="14" ry="11.5" fill="#8FBFE0" stroke="#3A2A20" stroke-width="2.1"/>'+
+ '<circle cx="42" cy="28" r="8.5" fill="#A9D2EC" stroke="#3A2A20" stroke-width="2.1"/>'+
+ '<path d="M50 27l8 3-8 3z" fill="#E9A83B" stroke="#3A2A20" stroke-width="1.5" stroke-linejoin="round"/>'+
+ '<circle cx="44" cy="26" r="1.7" fill="#3A2A20"/>'+
+ '<path d="M22 33c-5-3-9 0-9 5 4 1 8 0 10-2" fill="#6FA8C8" stroke="#3A2A20" stroke-width="1.8" stroke-linejoin="round"/>'+
+ '<path d="M24 49v6M36 49v6" fill="none" stroke="#C08A12" stroke-width="2" stroke-linecap="round"/>'+
+ '<text x="27" y="43" text-anchor="middle" font-family="Barlow Condensed,Pretendard,sans-serif" font-size="11" font-weight="700" fill="#1F4E6B">A</text>',
+frog:'<ellipse cx="32" cy="43" rx="17" ry="11" fill="#9CCB74" stroke="#3A2A20" stroke-width="2.1"/>'+
+ '<circle cx="23" cy="30" r="6.5" fill="#B7DA92" stroke="#3A2A20" stroke-width="2"/>'+
+ '<circle cx="41" cy="30" r="6.5" fill="#B7DA92" stroke="#3A2A20" stroke-width="2"/>'+
+ '<circle cx="23" cy="30" r="2" fill="#3A2A20"/><circle cx="41" cy="30" r="2" fill="#3A2A20"/>'+
+ '<path d="M26 46c3 2 9 2 12 0" fill="none" stroke="#3A2A20" stroke-width="1.8" stroke-linecap="round"/>'+
+ '<path d="M13 54c4-2 8 2 12 0 4-2 8 2 12 0 4-2 8 2 12 0" fill="none" stroke="#4E7C36" stroke-width="1.8" stroke-linecap="round"/>',
+coin:'<circle cx="32" cy="37" r="15" fill="#FDE68A" stroke="#3A2A20" stroke-width="2.2"/>'+
+ '<circle cx="32" cy="37" r="10.5" fill="none" stroke="#B4791E" stroke-width="1.5"/>'+
+ '<path d="M27 30l5 14 5-14M28 35h8M28 39h8" fill="none" stroke="#8A5B12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'+
+ '<path d="M32 22c1-4 4-6 8-5-1 4-4 6-8 5z" fill="#9CCB74" stroke="#3A2A20" stroke-width="1.6" stroke-linejoin="round"/>',
+camera:'<rect x="11" y="22" width="42" height="30" rx="5" fill="#F6EBD6" stroke="#3A2A20" stroke-width="2.1"/>'+
+ '<path d="M22 22l3-5h14l3 5" fill="#E4D6BF" stroke="#3A2A20" stroke-width="2" stroke-linejoin="round"/>'+
+ '<g fill="#F8C6D2" stroke="#3A2A20" stroke-width="1.6">'+
+ '<circle cx="32" cy="26" r="3.4"/><circle cx="40" cy="32" r="3.4"/><circle cx="37" cy="41" r="3.4"/><circle cx="27" cy="41" r="3.4"/><circle cx="24" cy="32" r="3.4"/></g>'+
+ '<circle cx="32" cy="34" r="4.2" fill="#FDE68A" stroke="#3A2A20" stroke-width="1.6"/>'+
+ '<circle cx="46" cy="28" r="2.2" fill="#E4572E"/>',
+butterfly:'<path d="M32 26v22" fill="none" stroke="#8A5B33" stroke-width="2.4" stroke-linecap="round"/>'+
+ '<path d="M31 28C20 16 8 20 9 32c1 10 13 11 22 4z" fill="#F8C6D2" stroke="#3A2A20" stroke-width="2.1" stroke-linejoin="round"/>'+
+ '<path d="M33 28c11-12 23-8 22 4-1 10-13 11-22 4z" fill="#FAD9E0" stroke="#3A2A20" stroke-width="2.1" stroke-linejoin="round"/>'+
+ '<path d="M31 44C20 44 14 48 15 54c1 5 10 5 16-2z" fill="#F3B7C4" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<path d="M33 44c11 0 17 4 16 10-1 5-10 5-16-2z" fill="#F3B7C4" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<path d="M30 24c-3-4-6-5-8-5M34 24c3-4 6-5 8-5" fill="none" stroke="#3A2A20" stroke-width="1.6" stroke-linecap="round"/>'+
+ '<circle cx="32" cy="31" r="1.8" fill="#3A2A20"/>',
+sprout:'<path d="M18 38h28l-4 20H22z" fill="#D98B5F" stroke="#3A2A20" stroke-width="2.1" stroke-linejoin="round"/>'+
+ '<path d="M18 38h28" fill="none" stroke="#3A2A20" stroke-width="2.4"/>'+
+ '<path d="M32 38V20" fill="none" stroke="#4E7C36" stroke-width="2.4" stroke-linecap="round"/>'+
+ '<path d="M32 28C24 28 18 23 18 15c8 0 14 5 14 13z" fill="#A8D07E" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<path d="M32 24c8 0 14-5 14-13-8 0-14 5-14 13z" fill="#8FC166" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<path d="M24 44c2 4 5 6 8 6s6-2 8-6" fill="none" stroke="#B4632F" stroke-width="1.6" opacity=".6"/>',
+owl:'<path d="M18 30c-3-6-2-10 0-12 3 1 6 4 8 7" fill="#C9AE8C" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<path d="M46 30c3-6 2-10 0-12-3 1-6 4-8 7" fill="#C9AE8C" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<ellipse cx="32" cy="38" rx="15" ry="16" fill="#C9AE8C" stroke="#3A2A20" stroke-width="2.1"/>'+
+ '<ellipse cx="32" cy="42" rx="9" ry="10" fill="#F6EBD6" stroke="#3A2A20" stroke-width="1.5" opacity=".9"/>'+
+ '<circle cx="26" cy="34" r="5" fill="#fff" stroke="#3A2A20" stroke-width="1.8"/><circle cx="38" cy="34" r="5" fill="#fff" stroke="#3A2A20" stroke-width="1.8"/>'+
+ '<circle cx="26" cy="34" r="2" fill="#3A2A20"/><circle cx="38" cy="34" r="2" fill="#3A2A20"/>'+
+ '<path d="M32 38l-3 4h6z" fill="#E9A83B" stroke="#3A2A20" stroke-width="1.4" stroke-linejoin="round"/>'+
+ '<path d="M22 54c6-3 14-3 20 0" fill="none" stroke="#8A5B33" stroke-width="1.8" stroke-linecap="round"/>',
+apple:'<path d="M32 22c-2-5-7-7-11-5 1 5 5 8 11 7" fill="#9CCB74" stroke="#3A2A20" stroke-width="1.7" stroke-linejoin="round"/>'+
+ '<path d="M32 25c-8-4-16 1-16 11 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-7 11-16 0-10-8-15-16-11z" fill="#F2C14E" stroke="#3A2A20" stroke-width="2.2" stroke-linejoin="round"/>'+
+ '<path d="M31 25c0-4 2-7 5-8" fill="none" stroke="#8A5B33" stroke-width="2" stroke-linecap="round"/>'+
+ '<path d="M24 34c1-3 3-4 5-4" fill="none" stroke="#FFF6D8" stroke-width="2.4" stroke-linecap="round"/>'+
+ '<circle cx="38" cy="40" r="1.2" fill="#B4791E"/>',
+cabin:'<path d="M32 14L12 30h40z" fill="#D98B5F" stroke="#3A2A20" stroke-width="2.1" stroke-linejoin="round"/>'+
+ '<rect x="17" y="30" width="30" height="24" fill="#F6EBD6" stroke="#3A2A20" stroke-width="2.1"/>'+
+ '<path d="M28 54V41h8v13" fill="#B98A57" stroke="#3A2A20" stroke-width="1.9" stroke-linejoin="round"/>'+
+ '<rect x="20.5" y="34" width="6" height="6" fill="#FDE68A" stroke="#3A2A20" stroke-width="1.5"/>'+
+ '<rect x="37.5" y="34" width="6" height="6" fill="#FDE68A" stroke="#3A2A20" stroke-width="1.5"/>'+
+ '<path d="M8 54c0-6 4-9 8-9 3 0 5 1 6 3-3 1-4 3-4 6z" fill="#9CCB74" stroke="#3A2A20" stroke-width="1.6" stroke-linejoin="round"/>'+
+ '<path d="M56 54c0-6-4-9-8-9-3 0-5 1-6 3 3 1 4 3 4 6z" fill="#8FC166" stroke="#3A2A20" stroke-width="1.6" stroke-linejoin="round"/>'+
+ '<path d="M6 55h52" fill="none" stroke="#8A5B33" stroke-width="2" stroke-linecap="round"/>'
+};
+function forestArt(k,cls){
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+(FOREST_ART[k]||FOREST_ART.seed)+'</svg>';
+}
+
+/* ---------- 성장 단계 ---------- */
+var GROW_STEPS=[
+ {k:"seed",   n:"씨앗",    sc:"씨앗", at:0,  msg:"아직 씨앗 한 알이에요"},
+ {k:"leaf",   n:"잎",      sc:"잎",  at:1,  msg:"새 잎이 돋았어요"},
+ {k:"bud",    n:"꽃봉오리", sc:"봉오리", at:3,  msg:"꽃봉오리가 맺혔어요"},
+ {k:"blossom",n:"꽃",      sc:"꽃",  at:6,  msg:"꽃이 만개했어요"},
+ {k:"golden", n:"황금 열매", sc:"열매", at:10, msg:"황금 열매가 열렸어요"}
+];
+function growInfo(){
+  var done=doneUnits().length, idx=0, i;
+  for(i=0;i<GROW_STEPS.length;i++){ if(done>=GROW_STEPS[i].at) idx=i; }
+  var st=GROW_STEPS[idx], nx=GROW_STEPS[idx+1];
+  var extra=done>=10?Math.floor((done-10)/5):0;
+  var nextAt=nx?nx.at:(10+(extra+1)*5);
+  var span=nx?(nx.at-st.at):5;
+  var left=Math.max(0,nextAt-done);
+  var prog=nx?Math.min(1,(done-st.at)/Math.max(1,span)):(done-10)%5/5;
+  return {done:done,idx:idx,st:st,next:nx,nextAt:nextAt,left:left,prog:prog,extra:extra,all:UNITS.length};
+}
+
+/* ---------- 날짜·연속 학습 ---------- */
+function dkey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function markDay(){ var k="act."+dkey(); if(!LS.get(k)) LS.set(k,"1"); }
+function streakDays(){
+  var n=0,d=new Date();
+  if(!LS.get("act."+dkey(d))) d.setDate(d.getDate()-1);
+  for(var i=0;i<400;i++){
+    if(LS.get("act."+dkey(d))){ n++; d.setDate(d.getDate()-1); } else break;
+  }
+  return n;
+}
+function dateLabel(){
+  var d=new Date(), w=["일","월","화","수","목","금","토"][d.getDay()];
+  return (d.getMonth()+1)+"."+d.getDate()+" ("+w+")";
+}
+function noteUnitIds(){
+  var set={};
+  LS.keys().forEach(function(k){
+    var m=/^(think|memo)\.([^.]+)$/.exec(k);
+    if(m && String(LS.get(k)||"").trim()) set[m[2]]=1;
+  });
+  return Object.keys(set);
+}
+function photoCount(){ return LS.keys().filter(function(k){ return /^photo\./.test(k); }).length; }
+function hasRecord(u){
+  if(!u) return false;
+  if(isDone(u.id)) return true;
+  if((LS.get("think."+u.id)||"").trim()) return true;
+  if((LS.get("memo."+u.id)||"").trim()) return true;
+  if((LS.get("ans."+u.id+".1")||"").trim()||(LS.get("ans."+u.id+".2")||"").trim()) return true;
+  if(LS.get("photo."+u.id)) return true;
+  return false;
+}
+
+/* ---------- 무료 체험 경계 ---------- */
+function unitIdxInSubject(u){ var s=SMAP[u.g+"|"+u.s]; return s?s.units.indexOf(u):-1; }
+function isFreeUnit(u){ var i=unitIdxInSubject(u); return i>=0 && i<3; }
+function freeCountOf(g,s){ var sm=SMAP[g+"|"+s]; return sm?Math.min(3,sm.units.length):0; }
+
+/* ---------- 도감 배지 ---------- */
+function famCount(fam){ return doneUnits().filter(function(u){ return famOf(u)===fam; }).length; }
+var FOREST_BADGES=[
+ {id:"seed",   grp:"성장", nm:"첫 씨앗",   art:"seed",    rar:1, cond:"큰 나무를 처음 열었어요", goal:0, val:function(){return 1;}},
+ {id:"leaf",   grp:"성장", nm:"새 잎",     art:"leaf",    rar:1, cond:"1페이지 완료", goal:1, val:function(){return doneUnits().length;}},
+ {id:"bud",    grp:"성장", nm:"꽃봉오리",  art:"bud",     rar:2, cond:"3페이지 완료", goal:3, val:function(){return doneUnits().length;}},
+ {id:"blossom",grp:"성장", nm:"만개한 꽃", art:"blossom", rar:2, cond:"6페이지 완료", goal:6, val:function(){return doneUnits().length;}},
+ {id:"golden", grp:"성장", nm:"황금 열매", art:"golden",  rar:3, cond:"10페이지 완료", goal:10, val:function(){return doneUnits().length;}},
+
+ {id:"f-kor",  grp:"과목", nm:"이야기나무", art:"tree",   rar:2, cond:"국어·말 3단원", goal:3, val:function(){return famCount("kor");}},
+ {id:"f-mat",  grp:"과목", nm:"도토리 세기", art:"squirrel", rar:2, cond:"수학 3단원", goal:3, val:function(){return famCount("mat");}},
+ {id:"f-eng",  grp:"과목", nm:"알파벳 새", art:"bird",    rar:2, cond:"영어 3단원", goal:3, val:function(){return famCount("eng");}},
+ {id:"f-exp",  grp:"과목", nm:"탐구 개구리", art:"frog",  rar:2, cond:"탐구·과학 3단원", goal:3, val:function(){return famCount("expl");}},
+ {id:"f-fut",  grp:"과목", nm:"동전 새싹", art:"coin",    rar:2, cond:"경제·미래 3단원", goal:3, val:function(){return famCount("fut");}},
+
+ {id:"r-photo",grp:"기록", nm:"사진 꽃",   art:"camera",  rar:2, cond:"공책 사진 1장", goal:1, val:function(){return photoCount();}},
+ {id:"r-think",grp:"기록", nm:"생각 나비", art:"butterfly", rar:2, cond:"생각 한 줄 5개", goal:5, val:function(){return noteUnitIds().length;}},
+
+ {id:"s-3",    grp:"연속", nm:"3일 새싹",  art:"sprout",  rar:1, cond:"3일 연속 학습", goal:3, val:function(){return streakDays();}},
+ {id:"s-7",    grp:"연속", nm:"올빼미 둥지", art:"owl",   rar:2, cond:"7일 연속 학습", goal:7, val:function(){return streakDays();}},
+ {id:"s-14",   grp:"연속", nm:"황금 사과", art:"apple",   rar:3, cond:"14일 연속 학습", goal:14, val:function(){return streakDays();}},
+ {id:"s-30",   grp:"연속", nm:"숲의 주인", art:"cabin",   rar:3, cond:"30일 연속 학습", goal:30, val:function(){return streakDays();}}
+];
+function badgeOpen(b){ return b.val()>=b.goal; }
+function forestSeen(){ var v=LS.get("forest.seen")||""; return v?v.split(","):[]; }
+function forestStats(){
+  var open=FOREST_BADGES.filter(badgeOpen);
+  return {open:open.length,total:FOREST_BADGES.length,done:doneUnits().length,streak:streakDays(),
+    photos:photoCount(),notes:noteUnitIds().length,today:!!LS.get("act."+dkey())};
+}
+
+/* ---------- 1단 성장 배너 ---------- */
+function renderGrow(){
+  var box=document.getElementById("growInner"); if(!box) return;
+  var G=growInfo(), st=G.st, nxt=G.next;
+  var title=st.k==="golden"&&G.extra>0?("황금 열매 "+(1+G.extra)+"개"):st.msg;
+  var nextTxt=nxt?("다음 "+nxt.n+"까지 "+G.left+"단원"):("다음 황금 열매까지 "+G.left+"단원");
+  var pct=Math.round((nxt?G.prog:((G.done-10)%5/5))*100);
+  var chips=GROW_STEPS.map(function(s,i){
+    var cls="gb-stage"+(G.done>=s.at?" on":"")+(i===G.idx?" now":"");
+    return '<span class="'+cls+'">'+forestArt(s.k)+'<span>'+esc(s.sc||s.n)+'</span><small>'+(s.at||"0")+'</small></span>';
+  }).join("");
+  var fs=forestStats();
+  box.innerHTML='<div class="grow-banner">'+
+      '<div class="gb-art">'+forestArt(st.k,"gb-petal")+'</div>'+
+      '<div>'+
+        '<div class="gb-k">내 생각 숲 · '+(G.idx+1)+'단계 '+esc(st.n)+'</div>'+
+        '<div class="gb-title">'+esc(title)+'</div>'+
+        '<div class="gb-track" aria-hidden="true"><div class="gb-fill" style="width:'+Math.max(pct,G.done?4:0)+'%"></div></div>'+
+        '<div class="gb-meta"><span>'+esc(nextTxt)+'</span><b>'+G.done+' / '+G.all+'</b></div>'+
+        '<div class="gb-stages">'+chips+'</div>'+
+        '<button class="gb-go" data-nav="forest">🌿 내 숲 도감 <b>'+fs.open+'/'+fs.total+'</b> · 연속 '+fs.streak+'일</button>'+
+      '</div>'+
+    '</div>';
+}
+
+/* ---------- 완료 성장 팝업 ---------- */
+var _popTimer=null;
+function popSnapshot(){ return {idx:growInfo().idx,done:doneUnits().length,badges:FOREST_BADGES.filter(badgeOpen).map(function(b){return b.id;})}; }
+function hideGrowPop(){
+  var pop=document.getElementById("growPop"); if(!pop) return;
+  pop.classList.remove("show"); clearTimeout(_popTimer);
+  setTimeout(function(){ if(!pop.classList.contains("show")) pop.innerHTML=""; },420);
+}
+function petals(){
+  var h="",i;
+  for(i=0;i<11;i++){
+    var a=(i/11)*Math.PI*2, r=58+((i*37)%46);
+    h+='<i style="--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r-14)+'px;--rot:'+((i*53)%360)+'deg;animation-delay:'+(i*45)+'ms"></i>';
+  }
+  return h;
+}
+function showGrowPop(u,before,mode){
+  var pop=document.getElementById("growPop"); if(!pop) return;
+  var G=growInfo(), up=before&&G.idx>before.idx, gain=before?G.done-before.done:0;
+  var newB=FOREST_BADGES.filter(function(b){ return badgeOpen(b)&&(!before||before.badges.indexOf(b.id)<0); })[0];
+  var title,line,extra;
+  if(up){
+    title={leaf:"새 잎이 돋았어요!",bud:"꽃봉오리가 맺혔어요!",blossom:"꽃이 만개했어요!",golden:"황금 열매가 열렸어요!"}[G.st.k]||"나무가 자랐어요!";
+    line="「"+u.t+"」 완료 · "+G.st.n+" 단계";
+    extra=G.next?("다음 "+G.next.n+"까지 "+G.left+"단원"):("황금 열매 "+(1+G.extra)+"개째");
+  }else if(mode==="done"){
+    title="나무에 잎이 하나 더";
+    line="「"+u.t+"」 완료 · 열매 "+G.done+"개";
+    extra=newB?("새 도감 · "+newB.n):(G.next?("다음 "+G.next.n+"까지 "+G.left+"단원"):"황금 열매 "+(1+G.extra)+"개째");
+  }else{
+    title="오늘의 기록이 남았어요";
+    line="「"+u.t+"」 생각 통장 한 줄";
+    extra="나무가 물을 받았어요 · 연속 "+streakDays()+"일";
+  }
+  if(!up&&newB) extra="새 도감 · "+newB.n;
+  pop.className="grow-pop show"+(up?" stageup":"");
+  pop.innerHTML='<div class="gp-card"><div class="gp-burst">'+petals()+'</div>'+
+    '<div class="gp-art">'+forestArt(G.st.k)+'</div>'+
+    '<div class="gp-tx"><b>'+esc(title)+'</b><span>'+esc(line)+'</span><span class="gp-next">'+esc(extra)+'</span></div>'+
+    '<button class="gp-x" data-act="pop-close" aria-label="닫기">✕</button></div>';
+  clearTimeout(_popTimer);
+  _popTimer=setTimeout(hideGrowPop,4600);
+}
+function recordGrow(u,mode){
+  if(!u) return;
+  markDay();
+  if(mode==="note"){
+    var k="grow.note."+dkey()+"."+u.id;
+    if(LS.get(k)) return;
+    LS.set(k,"1");
+    showGrowPop(u,popSnapshot(),"note");
+  }
+}
+
+/* ---------- 내 숲 도감 화면 ---------- */
+function badgeCard(b,isNew){
+  var open=badgeOpen(b), v=Math.min(b.val(),b.goal), left=Math.max(0,b.goal-b.val());
+  var rarCls=b.rar===3?" r3":b.rar===2?" r2":"";
+  var rarTx=b.rar===3?"전설":b.rar===2?"희귀":"기본";
+  return '<div class="fs-card'+(open?"":" locked")+'">'+
+    (open?'': '<span class="fs-lk" aria-hidden="true">🔒</span>')+
+    (isNew?'<span class="fs-new">NEW</span>':'<span class="fs-rar'+rarCls+'">'+rarTx+'</span>')+
+    '<div class="fs-art">'+forestArt(b.art)+'</div>'+
+    '<div class="fs-nm">'+(open?esc(b.nm):"???")+'</div>'+
+    '<div class="fs-cond">'+esc(b.cond)+'</div>'+
+    '<div class="fs-prog">'+(open?'열렸어요':(v+"/"+b.goal+(left?" · "+left+" 남음":"")))+'</div>'+
+  '</div>';
+}
+function renderForest(){
+  showOnly(viewForest); backBtn.hidden=false; setTier(""); setTabs("forest");
+  setCrumbs([{n:"큰 나무",p:""}],"내 숲 도감");
+  var fs=forestStats(), seen=forestSeen(), newIds=[];
+  FOREST_BADGES.forEach(function(b){ if(badgeOpen(b)&&seen.indexOf(b.id)<0) newIds.push(b.id); });
+  var groups=["성장","과목","기록","연속"];
+  var nearest=null;
+  FOREST_BADGES.forEach(function(b){
+    if(badgeOpen(b)) return;
+    var r=b.val()/b.goal;
+    if(!nearest||r>nearest.r) nearest={b:b,r:r,left:b.goal-b.val()};
+  });
+  var html='<div class="fs-hero"><div class="kicker"><i></i>forest · my thought forest</div>'+
+    '<h2>내 생각 숲 도감</h2>'+
+    '<p>한 페이지를 끝낼 때마다 나무가 자라고, 도감 한 칸이 열립니다. 과목을 채우고, 연속으로 이어 가면 더 희귀한 열매를 만나요. <b>아직 열리지 않은 칸은 실루엣</b>으로 남아 있어요.</p>'+
+    '<div class="fs-stats">'+
+      '<div class="fs-stat"><span>열린 도감</span><b>'+fs.open+'<i>/ '+fs.total+'</i></b></div>'+
+      '<div class="fs-stat"><span>나무 열매</span><b>'+fs.done+'<i>개</i></b></div>'+
+      '<div class="fs-stat"><span>연속 학습</span><b>'+fs.streak+'<i>일</i></b></div>'+
+      '<div class="fs-stat"><span>오늘 기록</span><b>'+(fs.today?"완료":"아직")+'</b></div>'+
+    '</div></div>';
+
+  html+='<div class="fs-panel">';
+  groups.forEach(function(g){
+    var list=FOREST_BADGES.filter(function(b){ return b.grp===g; });
+    if(!list.length) return;
+    var n=list.filter(badgeOpen).length;
+    html+='<div class="fs-group"><h3>'+esc(g)+'<span class="cnt">'+n+'/'+list.length+'</span><span class="ln"></span></h3><div class="fs-grid">'+
+      list.map(function(b){ return badgeCard(b,newIds.indexOf(b.id)>=0); }).join("")+'</div></div>';
+  });
+  if(nearest){
+    html+='<div class="fs-next"><b>가장 가까운 도감 · '+esc(nearest.b.nm)+'</b><br>'+esc(nearest.b.cond)+' — <b>'+nearest.left+'</b>만 더 하면 열려요.</div>';
+  }else{
+    html+='<div class="fs-next"><b>도감을 모두 모았어요.</b> 이제 숲의 주인이에요. 다음 학년으로 가지를 넓혀 보세요.</div>';
+  }
+  html+='<p class="fs-note">도감은 이 기기의 생각 통장에 저장돼요. 연속 학습일은 그날 한 페이지를 완료하거나 생각을 기록하면 이어집니다.</p>'+
+    '<div class="tool-row" style="margin-top:12px"><button class="btn mini ink" data-nav="">🌳 큰 나무로 돌아가기</button>'+
+    '<button class="btn mini" data-nav="free">🎁 무료 꿀사이트</button></div>';
+  html+='</div>';
+  viewForest.innerHTML=html;
+
+  /* NEW 배지 → 본 것으로 기록 */
+  var allOpen=FOREST_BADGES.filter(badgeOpen).map(function(b){return b.id;});
+  var keep=seen.filter(function(id){ return allOpen.indexOf(id)>=0; });
+  allOpen.forEach(function(id){ if(keep.indexOf(id)<0) keep.push(id); });
+  LS.set("forest.seen",keep.join(","));
+}
+
+/* ---------- 무료/유료 경계 모달 ---------- */
+function payHtml(u){
+  var g=GMAP[u.g], isG1=u.g==="g1";
+  var head='<div class="mh"><h3 id="payTitle">소장용 학습지</h3><button class="btn mini" data-close>닫기</button></div>';
+  if(isG1){
+    return head+
+      '<div class="pay-k">free 3 · lifetime 58</div>'+
+      '<h4 class="pay-h">4번째 단원부터는<br>소장용이에요</h4>'+
+      '<p class="pay-lead">무료 체험 3단원은 지문·그림·연습·A4 인쇄까지 그대로 무료입니다. 4번째 단원부터는 <b>인쇄본과 부모 지도책</b>만 소장판으로 열려요.</p>'+
+      '<div class="pay-table">'+
+        '<div class="pay-row head"><div>월 12만 원대 태블릿 학습지</div><div>9,900원 소장판</div></div>'+
+        '<div class="pay-row"><div>매달 결제<small>1년이면 144만 원</small></div><div>한 번 결제<small>평생 다시 인쇄</small></div></div>'+
+        '<div class="pay-row"><div>아이 계정에 묶임<small>해지하면 끝</small></div><div>내 프린터로 무제한<small>자녀 수만큼 인쇄</small></div></div>'+
+        '<div class="pay-row"><div>그 달의 학습지만</div><div>58단원 + 부모 지도책<small>2022 개정 교육과정</small></div></div>'+
+      '</div>'+
+      '<div class="pay-was">월 12만 원 × 12개월 = 1년 144만 원</div>'+
+      '<div class="pay-cost"><b>9,900</b><span>원 · 1회 결제</span></div>'+
+      '<ul class="pay-list">'+
+        '<li>초1 전 과목 <b>58단원 A4 학습지</b> — 지문·그림·연습·사고 질문</li>'+
+        '<li><b>부모 지도책</b> — 정답 대신 묻는 말, 학년별 연결 지도</li>'+
+        '<li>분기 진도표 + 열매 도장판 (A4 인쇄용)</li>'+
+        '<li>단원당 약 <b>170원</b> · 68쪽 PDF</li>'+
+      '</ul>'+
+      '<div class="pay-cta"><a class="btn acc" data-cta="edu_twinkl_lock" href="'+LOCK_URL+'" target="_blank" rel="noopener">9,900원으로 58단원 + 부모 지도책 열기 ↗</a>'+
+      '<button class="btn mini" data-close>무료 3단원 계속 보기</button></div>'+
+      '<div class="pay-free-note"><span aria-hidden="true">🌿</span><div><b>지금 보는 「'+esc(u.t)+'」</b>의 지문·연습·사고 질문은 계속 무료예요. 잠긴 것은 인쇄본과 부모 지도책입니다.</div></div>'+
+      '<p class="pay-fine">포스타입에서 결제하면 바로 내려받아요. 9,900P · 결제·환불은 포스타입 정책을 따라요.</p>';
+  }
+  return head+
+    '<div class="pay-k">free 3 · print</div>'+
+    '<h4 class="pay-h">소장용 인쇄는<br>초1 58단원 패키지에 있어요</h4>'+
+    '<p class="pay-lead">'+esc(g.n)+' 단원은 <b>무료 체험 3단원</b>까지 A4 인쇄와 부모 지도책이 열려요. 지금 보는 단원은 그 다음이라 인쇄가 잠겨 있고, 준비된 소장판은 <b>초1 전 과목 58단원</b> 묶음입니다.</p>'+
+    '<div class="pay-cost"><b>9,900</b><span>원 · 1회 결제</span></div>'+
+    '<ul class="pay-list">'+
+      '<li>초1 전 과목 <b>58단원 A4 학습지</b> + 부모 지도책</li>'+
+      '<li>'+esc(g.n)+' 무료 체험 3단원 인쇄는 그대로 무료</li>'+
+      '<li>다른 학년 소장판은 같은 채널에 차례로 올라가요</li>'+
+    '</ul>'+
+    '<div class="pay-cta"><a class="btn acc" data-cta="edu_twinkl_lock" href="'+LOCK_URL+'" target="_blank" rel="noopener">초1 58단원 소장판 보기 ↗</a>'+
+    '<button class="btn mini" data-close>무료 3단원 계속 보기</button></div>'+
+    '<p class="pay-fine">지문·그림·연습은 모든 단원이 무료예요. 잠긴 것은 인쇄본과 부모 지도책뿐입니다.</p>';
+}
+function openPay(u){
+  if(!u) return;
+  var body=document.getElementById("payBody"); if(!body) return;
+  body.innerHTML=payHtml(u);
+  document.getElementById("modalPay").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+
+/* ---------- 부모 1줄 코칭 ---------- */
+function cleanTitle(t){ return String(t||"").replace(/^\s*\d+\.\s*/,""); }
+function coachData(u){
+  var s=SMAP[u.g+"|"+u.s], idx=s?s.units.indexOf(u):-1, nx=s&&idx>=0?s.units[idx+1]:null;
+  return {concept:cleanTitle(u.t),line:u.w,q:questions(u).h,next:nx?cleanTitle(nx.t):"같은 단원을 한 번 더 (복습)"};
+}
+function coachText(u){
+  var c=coachData(u), kid=cfgName();
+  return "[오늘의 부모 1줄 코칭 · "+dateLabel()+"]\n"+
+    (kid?kid+" · ":"")+GMAP[u.g].n+" "+SMAP[u.g+"|"+u.s].n+" 「"+c.concept+"」\n"+
+    "해낸 개념: "+c.concept+" — "+c.line+"\n"+
+    "저녁 질문: "+c.q+"\n"+
+    "내일 이어갈 단원: "+c.next+"\n"+
+    "— 큰 배움의 나무";
+}
+function coachCard(u){
+  var c=coachData(u), rec=hasRecord(u);
+  return '<div class="coach-card" id="coachCard">'+
+    '<div class="coach-head"><b>오늘의 부모 1줄 코칭</b><span class="cd">'+esc(dateLabel())+'</span>'+
+    '<span class="cst'+(rec?" on":"")+'" id="coachState">'+(rec?"기록 완료":"기록 전 · 미리보기")+'</span></div>'+
+    '<div class="coach-rows">'+
+      '<div class="coach-row"><span class="cl">오늘 해낸 개념</span><p><b>'+esc(c.concept)+'</b> — '+esc(c.line)+'</p></div>'+
+      '<div class="coach-row q"><span class="cl">저녁 질문</span><p>'+esc(c.q)+'</p></div>'+
+      '<div class="coach-row nx"><span class="cl">내일 이어갈</span><p>'+esc(c.next)+'</p></div>'+
+    '</div>'+
+    '<div class="coach-foot"><button class="coach-copy" data-act="coach-copy" id="coachCopy">📋 카톡·문자로 복사</button>'+
+    '<span class="coach-state" id="coachMsg">'+(rec?"오늘 기록이 남았어요":"한 줄만 써도 오늘 기록이 완성돼요")+'</span></div>'+
+    '<p class="coach-tip">정답을 알려 주지 말고, 저녁에 이 질문 하나만 물어보세요. 아이가 말로 답하면 그날 배움이 오래 남습니다.</p>'+
+    '<textarea id="coachRaw" readonly style="display:none;width:100%;margin-top:8px;border:1.2px solid rgba(58,47,33,.3);border-radius:8px;padding:8px;font-family:inherit;font-size:12px;line-height:1.5;background:#fff"></textarea>'+
+  '</div>';
+}
+function coachUnit(){ var p=path(); return p[0]==="forest"?null:UMAP[p[2]]; }
+function copyCoach(){
+  var u=coachUnit(); if(!u) return;
+  var txt=coachText(u), btn=document.getElementById("coachCopy"), msg=document.getElementById("coachMsg"), raw=document.getElementById("coachRaw");
+  function ok(){
+    if(btn){ btn.classList.add("done"); btn.textContent="✓ 복사했어요"; }
+    if(msg) msg.textContent="카톡 대화방에 붙여넣으면 돼요";
+  }
+  function fallback(){
+    if(raw){
+      raw.value=txt; raw.style.display="block"; raw.focus(); raw.select();
+      try{ document.execCommand("copy"); raw.style.display="none"; ok(); return; }catch(e){}
+    }
+    if(msg) msg.textContent="아래 글을 길게 눌러 복사해 주세요";
+    if(btn){ btn.textContent="📋 다시 시도"; }
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok,fallback);
+    }else fallback();
+  }catch(e){ fallback(); }
+}
+function refreshCoach(u){
+  var st=document.getElementById("coachState"), msg=document.getElementById("coachMsg");
+  if(!st||!u) return;
+  var rec=hasRecord(u);
+  st.className="cst"+(rec?" on":"");
+  st.textContent=rec?"기록 완료":"기록 전 · 미리보기";
+  if(msg&&!document.getElementById("coachCopy").classList.contains("done")) msg.textContent=rec?"오늘 기록이 남았어요":"한 줄만 써도 오늘 기록이 완성돼요";
+}
+
 /* ---------- 단원 페이지 동작 ---------- */
 function bindUnit(u){
   var uid=u.id;
   var doneBtn=document.getElementById("doneBtn");
   if(doneBtn) doneBtn.addEventListener("click",function(){
-    var y=window.scrollY;
-    if(isDone(uid)){ LS.del("done."+uid); LS.del("stamp."+uid); }
+    var y=window.scrollY, wasDone=isDone(uid), before=wasDone?null:popSnapshot();
+    if(wasDone){ LS.del("done."+uid); LS.del("stamp."+uid); }
     else{
       LS.set("done."+uid,"1");
       LS.set("stamp."+uid,new Date().toISOString());
+      markDay();
     }
     updatePurse();
     renderUnit(u.g,u.s,uid);
     window.scrollTo(0,y);
+    if(!wasDone) showGrowPop(u,before,"done");
   });
 
   [].forEach.call(document.querySelectorAll("#viewUnit .pans"),function(t){
     var key="ans."+uid+"."+t.getAttribute("data-ans");
-    t.addEventListener("input",function(){ LS.set(key,t.value); });
+    t.addEventListener("input",function(){ LS.set(key,t.value); markDay(); refreshCoach(u); });
   });
 
   var th=document.getElementById("think"), tstat=document.getElementById("thinkStat"), ttimer=null;
@@ -5551,6 +6217,8 @@ function bindUnit(u){
     ttimer=setTimeout(function(){
       var ok=LS.set("think."+uid,th.value);
       if(tstat) tstat.textContent=ok?"저장됨":"저장 실패";
+      if(ok&&th.value.trim()){ markDay(); recordGrow(u,"note"); }
+      refreshCoach(u);
     },450);
   });
 
@@ -5561,6 +6229,8 @@ function bindUnit(u){
     timer=setTimeout(function(){
       var ok=LS.set("memo."+uid,memo.value);
       if(stat) stat.textContent=ok?"저장됨":"저장 실패";
+      if(ok&&memo.value.trim()){ markDay(); recordGrow(u,"note"); }
+      refreshCoach(u);
     },450);
   });
 
@@ -5584,6 +6254,7 @@ function bindUnit(u){
           if(msg) msg.textContent="공책 사진을 저장했어요. 이 기기에만 남습니다.";
           var del=document.getElementById("photoDel"); if(del) del.style.display="inline-flex";
           updatePhotoLink(u);
+          markDay(); recordGrow(u,"note"); refreshCoach(u);
         }else{
           if(msg) msg.textContent="저장 공간이 부족해요. 사진은 기기에 그대로 두고, 생각 한 줄만 저장해 주세요.";
         }
@@ -5688,7 +6359,7 @@ function openCfg(){
   document.getElementById("pointInput2").value=cfgPoint();
   document.getElementById("kidInput").value=cfgName();
 }
-function closeModals(){ [].forEach.call(document.querySelectorAll(".modal.open"),function(m){ m.classList.remove("open"); }); }
+function closeModals(){ [].forEach.call(document.querySelectorAll(".modal.open"),function(m){ m.classList.remove("open"); }); document.body.style.overflow=""; }
 function saveCfg(){
   var p=parseInt(document.getElementById("pointInput2").value,10);
   if(isNaN(p)||p<0) p=0;
@@ -5708,14 +6379,22 @@ document.addEventListener("click",function(e){
   var act=e.target.closest("[data-act]");
   if(act){
     var a=act.getAttribute("data-act");
+    if(a==="pay"){ var pu=UMAP[path()[2]]; if(pu) openPay(pu); return; }
+    if(a==="coach-copy"){ copyCoach(); return; }
+    if(a==="pop-close"){ hideGrowPop(); return; }
     if(a==="photo-del"){
       var u=path()[2]; if(u){ LS.del("photo."+u); var y=window.scrollY; var un=UMAP[u]; renderUnit(un.g,un.s,un.id); window.scrollTo(0,y); }
     }
     else if(a==="print-kid"||a==="print-parent"){
       var uu=UMAP[path()[2]];
-      if(uu){ printHtml(a==="print-kid"?kidSheet(uu):parentSheet(uu)); }
+      if(uu){
+        if(!isFreeUnit(uu)){ openPay(uu); return; }
+        printHtml(a==="print-kid"?kidSheet(uu):parentSheet(uu));
+      }
     }
     else if(a==="parent"){
+      var pu2=UMAP[path()[2]];
+      if(pu2&&!isFreeUnit(pu2)){ openPay(pu2); return; }
       var pg=document.getElementById("parentGuide");
       if(pg){ pg.hidden=false; pg.scrollIntoView({behavior:"smooth",block:"start"}); }
     }
@@ -5735,6 +6414,8 @@ backBtn.addEventListener("click",function(){
 });
 if(tabTree) tabTree.addEventListener("click",function(){ go([]); });
 if(tabFree) tabFree.addEventListener("click",function(){ go(["free"]); });
+var tabForestEl=document.getElementById("tabForest");
+if(tabForestEl) tabForestEl.addEventListener("click",function(){ go(["forest"]); });
 document.getElementById("purseBtn").addEventListener("click",openCfg);
 var pi=document.getElementById("pointInput");
 if(pi) document.getElementById("savePoint").addEventListener("click",function(){
@@ -5757,6 +6438,7 @@ function route(){
   var p=path();
   if(p.length===0||p[0]==="") renderTree();
   else if(p[0]==="free") renderFree();
+  else if(p[0]==="forest") renderForest();
   else if(p[0]==="m"||p[0]==="h"){ if(p.length===1) renderStage(p[0]); else renderGrade(p[1]); }
   else if(!GMAP[p[0]]) renderTree();
   else if(p.length===1) renderGrade(p[0]);
@@ -5765,7 +6447,8 @@ function route(){
   window.scrollTo(0,0);
 }
 route();
-window.__EDU={UNITS:UNITS,SITES:SITES,SRC:SRC,GMAP:GMAP,UMAP:UMAP,isDone:isDone,subjects:SUBS,kidSheet:kidSheet,parentSheet:parentSheet,chainOf:chainOf};
+window.__EDU={UNITS:UNITS,SITES:SITES,SRC:SRC,GMAP:GMAP,UMAP:UMAP,isDone:isDone,subjects:SUBS,kidSheet:kidSheet,parentSheet:parentSheet,chainOf:chainOf,
+  isFreeUnit:isFreeUnit,growInfo:growInfo,badges:FOREST_BADGES,forestStats:forestStats,openPay:openPay,coachText:coachText,streakDays:streakDays,popSnapshot:popSnapshot,showGrowPop:showGrowPop};
 })();
 
 </script>
