@@ -481,7 +481,7 @@
   .s2 .n{font-size:10px;font-weight:800;color:var(--ink-soft);letter-spacing:-.02em;display:block}
   .s2 .v{font-family:var(--font-num);font-size:25px;line-height:1.05;display:block;margin:3px 0 1px;letter-spacing:-.01em}
   .s2 .v small{font-family:var(--font-body);font-size:10px;font-weight:700;color:var(--ink-soft);margin-left:1px}
-  .s2 .r{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-faint);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .s2 .r{font-family:var(--font-mono);font-size:9px;color:var(--ink-faint);display:block;line-height:1.45;word-break:keep-all}
   .rv.up{color:var(--red)}
   .rv.dn{color:var(--blue)}
   .rv.flat{color:var(--ink-soft)}
@@ -501,11 +501,11 @@
   .rc[open]{box-shadow:var(--shadow-soft)}
   .rc>summary{display:flex;align-items:center;gap:7px;padding:10px 12px;cursor:pointer;list-style:none;min-width:0}
   .rc>summary::-webkit-details-marker{display:none}
-  .rc-name{font-size:13.5px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rc-name{font-size:13px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .rc-badge{flex:0 0 auto;font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;border:1px solid;letter-spacing:-.02em}
   .b-to{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
   .b-pa{background:var(--blue-bg);border-color:var(--blue-line);color:var(--blue)}
-  .rc-med{font-size:9.5px;color:var(--ink-faint);font-family:var(--font-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rc-med{font-size:9.5px;color:var(--ink-faint);font-family:var(--font-mono);white-space:nowrap;flex:0 0 auto}
   .rc-val{margin-left:auto;font-family:var(--font-num);font-size:19px;line-height:1;flex:0 0 auto}
   .rc-bd{padding:0 12px 11px;border-top:1px dashed var(--line)}
   .chips2{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 8px}
@@ -541,6 +541,19 @@
   .zn .p{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-soft)}
   .zn .memo{font-size:9.5px;color:var(--ink-faint);line-height:1.45}
 
+  .trow{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+  .trow:last-child{border-bottom:0}
+  .tl{flex:0 0 76px;display:flex;align-items:baseline;gap:5px}
+  .tl .tier{font-size:9.5px;font-weight:900;white-space:nowrap}
+  .tl .tier.hi{color:var(--red)}
+  .tl .tier.mid{color:var(--amber)}
+  .tl .tier.lo{color:var(--blue)}
+  .tl .avg{font-family:var(--font-num);font-size:14.5px;line-height:1;white-space:nowrap}
+  .tc{min-width:0;flex:1}
+  .tn{font-size:11.5px;font-weight:800;line-height:1.3;letter-spacing:-.03em;word-break:keep-all}
+  .tm{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-soft);margin-top:1px;line-height:1.4}
+  .tm b{font-weight:800}
+
   .up{color:var(--red)}
   .down{color:var(--blue)}
   .m .c.up{color:var(--red)}
@@ -551,6 +564,8 @@
   .pct.neg{color:var(--blue)}
   .netline .pos{color:var(--red)}
   .netline .neg{color:var(--blue)}
+  .strip .m .v.up{color:var(--red)}
+  .strip .m .v.down{color:var(--blue)}
   .bench2{width:100%;border-collapse:collapse;font-size:11px;margin:4px 0 2px}
   .bench2 caption{caption-side:top;text-align:left;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-soft);padding-bottom:5px}
   .bench2 th{font-size:9px;color:var(--ink-faint);font-weight:800;text-align:right;padding:0 3px 4px;border-bottom:1px solid var(--line-strong)}
@@ -610,22 +625,22 @@
     <div class="strip">
       <div class="m">
         <div class="n">서울 아파트 · 주간</div>
-        <div class="v">-0.05<small>%</small></div>
+        <div class="v down">-0.05<small>%</small></div>
         <div class="c down">12/7 조사 · 2주 연속 하락</div>
       </div>
       <div class="m">
         <div class="n">서울 · 월간(4주)</div>
-        <div class="v">-0.02<small>%</small></div>
+        <div class="v down">-0.02<small>%</small></div>
         <div class="c down">11/9→12/7 · 4주 누적 마이너스</div>
       </div>
       <div class="m">
         <div class="n">서울 · 분기(3개월)</div>
-        <div class="v">+1.01<small>%</small></div>
+        <div class="v up">+1.01<small>%</small></div>
         <div class="c">9/7→12/7 · 강남3구는 −3.6~−4.6%</div>
       </div>
       <div class="m">
         <div class="n">경기 · 주간 / 분기</div>
-        <div class="v">+0.10<small>%</small></div>
+        <div class="v up">+0.10<small>%</small></div>
         <div class="c up">분기 +2.50% · 64주 연속 상승</div>
       </div>
     </div>
@@ -1130,7 +1145,7 @@ const DEALS = [
  {n:'트리마제', d:'성동 성수동1가', t:'84㎡', p:46.5, pd:'최근 거래', prev:null, prevd:'', peak:63.0, peakd:'', note:'전고점 대비 −26.2%. 성동구 지수는 5주 연속 하락(−0.06%).'},
  {n:'마포래미안푸르지오4', d:'마포 아현동', t:'84㎡', p:24.9, pd:'26.11.17 (3층)', prev:25.0, prevd:'26.06.20 (18층)', peak:27.0, peakd:'25.09.28', note:'직전 84㎡ 거래가 6월이라 5개월 공백. 고점 대비 −7.8%.'},
  {n:'고덕그라시움', d:'강동 고덕동', t:'84㎡', p:25.0, pd:'26.11.21 (8층)', prev:25.0, prevd:'26.11.14 (29층)', peak:26.0, peakd:'25.10.02', note:'59㎡는 12.09 20.85억으로 11월 고점(22억) 대비 −5.2%.'},
- {n:'목동신시가지7', d:'양천 목동', t:'74㎡', p:28.7, pd:'26.11.08 (3층)', prev:27.5, prevd:'26.10 (66㎡)', peak:28.7, peakd:'26.11.08', note:'주력이 66·74㎡(84㎡ 없음). 66㎡ 27억(11.07)로 전고점 27.8억 대비 −2.9%.'},
+ {n:'목동신시가지7', d:'양천 목동', t:'74㎡', p:28.7, pd:'26.11.08 (3층)', prev:null, prevd:'74㎡ 직전 거래 미확인', peak:28.7, peakd:'26.11.08', note:'주력이 66·74㎡(84㎡ 없음). 74㎡ 28.7억은 이 단지 최고가이고, 66㎡는 11.07 27억으로 전고점 27.8억 대비 −2.9%입니다.'},
  {n:'성복역롯데캐슬골드타운', d:'용인 수지 성복동', t:'84㎡', p:18.2, pd:'최근 거래', prev:null, prevd:'', peak:19.9, peakd:'', note:'전고점 대비 −8.5%. 수지구 지수는 97주 연속 상승(+0.25%)으로 아직 상승.'},
  {n:'광교중흥에스클래스', d:'수원 영통 원천동', t:'84㎡', p:21.2, pd:'최근 거래', prev:null, prevd:'', peak:22.45, peakd:'26.10.26', note:'전고점 대비 −5.6%. 영통구 지수 3개월 +7.3%로 전국 최강 상승.'},
  {n:'동탄역 시범우남퍼스트빌', d:'화성 동탄 청계동', t:'84㎡', p:17.95, pd:'최근 거래', prev:null, prevd:'', peak:18.6, peakd:'', note:'전고점 대비 −3.5%. 동탄구 1년 실거래 중위 +33.1%(지수는 신설구라 1년 값 없음).'}
@@ -1458,18 +1473,19 @@ function renderProvStrip(){
   const box = $('#provStrip');
   box.innerHTML = PROVS.map(function(p){
     const v = p[PERIOD];
-    const rest = ['wk','m','q','y'].filter(function(k){ return k !== PERIOD; })
-      .map(function(k){ return (k === 'y' ? '1년' : PERLAB[k]) + ' ' + pct(p[k]); }).join(' · ');
+    const others = ['wk','m','q','y'].filter(function(k){ return k !== PERIOD; })
+      .map(function(k){ return (k === 'y' ? '1년' : PERLAB[k]) + ' ' + pct(p[k]); });
+    const rest = others.slice(0, 2).join(' · ') + '<br>' + others.slice(2).join(' · ');
     return '<div class="s2"><span class="n">' + p.n + '</span>' +
       '<span class="v rv ' + rvCls(v) + '">' + pct(v).replace('%','') + '<small>%</small></span>' +
-      '<span class="r">' + PERLAB[PERIOD] + ' · ' + rest + '</span></div>';
+      '<span class="r">' + rest + '</span></div>';
   }).join('');
 }
 
 function fillFilters(){
   const c = {all:ALLREG.length, '서울':0, '경기':0, '지방':0};
   ALLREG.forEach(function(r){ c[r.th]++; });
-  const defs = [['all','전국 전체'],['서울','서울 토허제'],['경기','경기 토허제'],['지방','지방·광역시']];
+  const defs = [['all','전국 전체'],['서울','서울 토허제'],['경기','경기 토허제'],['지방','지방 토허']];
   $('#filtSeg').innerHTML = defs.map(function(d){
     return '<button data-f="' + d[0] + '"' + (FILTER === d[0] ? ' class="on"' : '') + '>' + d[1] +
       '<span class="cnt">' + c[d[0]] + '</span></button>';
@@ -1495,35 +1511,32 @@ function renderBoard(){
     const v = pick(r);
     const badge = r.th === '지방' ? '<span class="rc-badge b-pa">지방</span>' : '<span class="rc-badge b-to">토허</span>';
     const rows = tierRows(r.u || []);
-    const body = rows.length ? '<table class="tt"><colgroup><col style="width:34px"><col style="width:52px"><col><col style="width:56px"><col style="width:52px"></colgroup>' +
-      '<tr><th>구간</th><th>평균</th><th>대표 단지 (동)</th><th>단지값</th><th>전고점</th></tr>' +
-      rows.map(function(t){
-        const rep = t.list[0];
-        const peak = (rep[4] === 0 || rep[4]) ? (rep[4] === 0 ? '최고가' : pct(rep[4])) : '—';
-        return '<tr data-nm="' + r.n + '" data-p="' + eok(mean(t.list)) + '">' +
-          '<td class="tier ' + t.cls + '">' + t.k + '</td>' +
-          '<td class="avg">' + eok(mean(t.list)) + '억</td>' +
-          '<td class="nm">' + rep[0] + ' <i>' + rep[1] + ' · ' + rep[3] + '㎡</i></td>' +
-          '<td class="avg" style="font-size:12px">' + eok(rep[2]) + '억</td>' +
-          '<td class="pp ' + (typeof rep[4] === 'number' ? rvCls(rep[4]) : 'flat') + '">' + peak + '</td></tr>';
-      }).join('') + '</table>' :
-      '<div class="rc-ft">이 지역의 단지별 84㎡ 실거래 목록은 <b>집계 중</b>입니다. 구·시 지수 변동률만 표시합니다.</div>';
+    const body = rows.length ? rows.map(function(t){
+      const rep = t.list[0];
+      const peak = (rep[4] === 0 || rep[4]) ? (rep[4] === 0 ? '<b class="rv up">최고가</b>' : '<b class="rv ' + rvCls(rep[4]) + '">고점 ' + pct(rep[4]) + '</b>') : '';
+      return '<div class="trow" data-nm="' + r.n + '" data-p="' + eok(mean(t.list)) + '">' +
+        '<div class="tl"><span class="tier ' + t.cls + '">' + t.k + '</span><span class="avg">' + eok(mean(t.list)) + '억</span></div>' +
+        '<div class="tc"><div class="tn">' + rep[0] + '</div>' +
+        '<div class="tm">' + rep[1] + ' · ' + rep[3] + '㎡ · ' + eok(rep[2]) + '억 ' + peak + '</div></div></div>';
+    }).join('') :
+      '<div class="rc-ft">이 지역의 단지별 84㎡ 실거래 목록은 <b>집계 중</b>입니다. 지역 지수 변동률만 표시합니다.</div>';
     const chips = '<div class="chips2">' +
       ['wk','m','q'].map(function(k){
         return '<span>' + PERLAB[k] + ' <b class="rv ' + rvCls(r[k]) + '">' + (r[k] === null || r[k] === undefined ? '미확인' : pct(r[k])) + '</b></span>';
       }).join('') +
       '<span>1년 <b class="rv ' + rvCls(r.y) + '">' + (r.y === null || r.y === undefined ? '미확인' : pct(r.y)) + '</b></span>' +
-      '<span>84㎡ 중앙 <b>' + eok(r.med) + '억</b></span></div>';
+      '<span>84㎡ 중앙 <b>' + eok(r.med) + '억</b></span>' +
+      (r.zone ? '<span>지정 ' + r.zone + '</span>' : '') + '</div>';
     return '<details class="rc"><summary>' + badge +
       '<span class="rc-name">' + r.n + '</span>' +
-      '<span class="rc-med">84㎡ ' + eok(r.med) + '억' + (r.zone ? ' · ' + r.zone : '') + '</span>' +
+      '<span class="rc-med">84㎡ ' + eok(r.med) + '억</span>' +
       '<span class="rc-val rv ' + rvCls(v) + '">' + (v === null || v === undefined ? '—' : pct(v)) + '</span></summary>' +
       '<div class="rc-bd">' + chips + body +
       '<div class="rc-ft">' + (r.s || '') + ' · 값 기준: ' + (r.b === 'r' ? '최근 실거래' : '최근 6개월 실거래 중앙값') +
       ' · 주·월·분기 등락은 한국부동산원 ' + r.n.replace(/ .*/, '').slice(0, 2) + ' 단위 지수라 단지별 등락이 아닙니다.' +
       '</div></div></details>';
   }).join('');
-  $$('#tierBoard tr[data-nm]').forEach(function(tr){
+  $$('#tierBoard .trow[data-nm]').forEach(function(tr){
     tr.style.cursor = 'pointer';
     tr.addEventListener('click', function(){
       pickRegion(tr.dataset.nm, parseFloat(tr.dataset.p));
@@ -1534,10 +1547,11 @@ function renderBoard(){
 
 function renderDeals(){
   $('#dealList').innerHTML = DEALS.map(function(d){
-    const pp = d.peak ? pct((d.p / d.peak - 1) * 100) : null;
+    const same = d.peak && Math.abs(d.p - d.peak) < 0.01;
+    const pp = (d.peak && !same) ? pct((d.p / d.peak - 1) * 100) : null;
     const prev = d.prev ? (d.p > d.prev ? '+' : '') + ((d.p / d.prev - 1) * 100).toFixed(2) + '%' : '직전 거래 미확인';
     return '<div class="deal"><div class="deal-h"><span class="nm">' + d.n + '</span><span class="d">' + d.d + ' · ' + d.t + '</span>' +
-      '<span class="pp rv ' + (pp ? rvCls(parseFloat(pp)) : 'flat') + '">' + (pp ? pp + ' <small style="font-size:9px">(고점)</small>' : '') + '</span></div>' +
+      '<span class="pp rv ' + (pp ? rvCls(parseFloat(pp)) : 'flat') + '">' + (pp ? pp + ' <small style="font-size:9px">(고점)</small>' : (same ? '최고가' : '')) + '</span></div>' +
       '<div class="deal-m"><span>최근 <b>' + eok(d.p) + '억</b> ' + d.pd + '</span>' +
       '<span>직전 <b>' + (d.prev ? eok(d.prev) + '억' : '—') + '</b> ' + (d.prevd || '') + '</span>' +
       '<span class="rv ' + (d.prev ? rvCls(parseFloat(prev)) : 'flat') + '">' + prev + '</span></div>' +
