@@ -710,6 +710,8 @@
   .ans-why{margin-top:6px;background:#F2F6FF;border:1.4px solid rgba(27,27,27,.35);border-radius:8px;padding:5px 8px;font-size:11.8px;line-height:1.55}
   .ans-why b{font-family:var(--title);font-weight:900;font-size:11.4px;margin-right:3px}
   .pa-w{display:block;padding-left:8px;color:#1F3A6E}
+  .qlegend{margin:8px 0 0;background:#FFFDF6;border:1.4px dashed rgba(27,27,27,.35);border-radius:9px;padding:7px 9px;font-size:11.8px;line-height:1.6;color:var(--ink2)}
+  .qlegend b{font-family:var(--title);font-weight:900;color:var(--ink)}
   .pa-k{font-size:11.5px;line-height:1.5}
   .pa-q{font-size:11px;line-height:1.45;border-top:1px dashed rgba(27,27,27,.3);padding-top:4px}
   .pa-q b{font-weight:800}
@@ -5614,6 +5616,7 @@ function renderUnit(gk,sk,uid){
       '<div class="qbank">'+
       qLabels(u).map(function(L,li){ var kk=["a","b","h","i"][li]; return qCard(L[0],L[1],qq[kk],true,uid,kk,kk); }).join("")+
       '</div>'+
+      '<p class="fhint qlegend"><b>네 질문은 사고의 종류가 달라요.</b> ①배운 원리를 다른 상황으로 넓히기 ②당연해 보이는 것을 의심하고 반례 찾기 ③짝과 입장을 바꿔 토론하기 ④IB 핵심개념으로 세상과 연결하기</p>'+
       '<div class="memo-wrap"><div class="memo-lab"><span>내 생각 한 줄 — 질문 하나를 골라 써 보세요</span><span class="saved" id="thinkStat">'+(LS.get("think."+uid)?"저장됨":"")+'</span></div>'+
       '<textarea class="memo" id="think" placeholder="예: 나는 ~라고 생각해요. 왜냐하면 ~">'+esc(LS.get("think."+uid)||"")+'</textarea></div>'+
       '<p class="fhint">말로 답한 뒤 한 줄만 적어도 충분해요. 부모는 정답 대신 <b>'+"'왜 그렇게 생각했어?'"+'</b>를 물어 주세요.</p></div>'+
