@@ -5710,6 +5710,7 @@ function ansData(u){
   function fill(str){ return josaFix(str.replace(/\{t\}/g,u.t).replace(/\{k1\}/g,kw.k1).replace(/\{k2\}/g,kw.k2)); }
   var b1=(P.p1&&P.p1.g)?" · 보기: "+noPrefix(P.p1.g):"", b2=(P.p2&&P.p2.g)?" · 보기: "+noPrefix(P.p2.g):"";
   return {
+    o1:!!A.p1, o2:!!A.p2,
     p1:A.p1||("아이 답이 보기와 같은 방식으로 풀렸는지 보세요. '어떻게 풀었는지' 말로 설명하면 정답이에요."+b1),
     p2:A.p2||("정답은 하나가 아니에요. 아이가 자기 말로 풀이를 설명하면 정답으로 봐 주세요."+b2),
     x:A.x||gx.map(function(a){ return a.map(fill); }),
@@ -5722,8 +5723,8 @@ function ansBlock(u){
   var qs=[qq.a,qq.b,qq.h,qq.i];
   var h='<div class="ans-top"><b>부모님만 보세요.</b> 정답을 읽어 주기보다 아이 답을 확인하고, 이어 질문을 골라 주세요. 아이 화면·아이 학습지에는 나오지 않아요.</div>';
   h+='<div class="ans-sec"><h5>STEP 3 · 실전 연습 정답</h5>';
-  h+='<div class="ans-item"><span class="ans-no">문제 1</span><p class="ans-q">'+esc(P.p1.q)+'</p><div class="ans-a"><b>정답</b> '+esc(A.p1)+'</div></div>';
-  h+='<div class="ans-item"><span class="ans-no">문제 2</span><p class="ans-q">'+esc(P.p2.q)+'</p><div class="ans-a"><b>정답</b> '+esc(A.p2)+'</div></div>';
+  h+='<div class="ans-item"><span class="ans-no">문제 1</span><p class="ans-q">'+esc(P.p1.q)+'</p><div class="ans-a"><b>'+(A.o1?'정답':'채점 포인트')+'</b> '+esc(A.p1)+'</div></div>';
+  h+='<div class="ans-item"><span class="ans-no">문제 2</span><p class="ans-q">'+esc(P.p2.q)+'</p><div class="ans-a"><b>'+(A.o2?'정답':'채점 포인트')+'</b> '+esc(A.p2)+'</div></div>';
   h+='</div><div class="ans-sec"><h5>STEP 4 · 질문별 예시 답안 &amp; 이어서 할 질문</h5>';
   for(var i=0;i<4;i++){
     var xs=(A.x&&A.x[i])||[], fs=(A.f&&A.f[i])||[];
@@ -5924,8 +5925,8 @@ function kidSheet(u){
 function pansPrint(u){
   var A=ansData(u), qq=questions(u), lab=["사고력","비판적 사고","하브루타","IB 탐구"];
   var qs=[qq.a,qq.b,qq.h,qq.i], h='<div class="pa-wrap">';
-  h+='<div class="pa-k"><b>Step 3 문제 1 정답</b> '+esc(A.p1)+'</div>';
-  h+='<div class="pa-k"><b>Step 3 문제 2 정답</b> '+esc(A.p2)+'</div>';
+  h+='<div class="pa-k"><b>Step 3 문제 1 '+(A.o1?'정답':'채점 포인트')+'</b> '+esc(A.p1)+'</div>';
+  h+='<div class="pa-k"><b>Step 3 문제 2 '+(A.o2?'정답':'채점 포인트')+'</b> '+esc(A.p2)+'</div>';
   for(var i=0;i<4;i++){
     var xs=(A.x&&A.x[i])||[], fs=(A.f&&A.f[i])||[];
     h+='<div class="pa-q"><b>'+lab[i]+'</b> '+esc(qs[i])+
