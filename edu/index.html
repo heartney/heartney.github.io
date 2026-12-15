@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v7 2026-12-14 · 숲 성장 배지·내 숲 도감 · 무료 3단원/소장판 경계 · 부모 1줄 코칭 · 꿀사이트 학년별 / v6 방사형 SVG 마인드맵 유지 -->
+<!-- v7.8 2026-12-15 · IB PYP 6대 초학문 주제 배지 + 중심 아이디어 + 해외 POI 벤치마킹 + 유아~초6 로드맵 / v7.7 4대 질문 / v7 숲 성장 배지 · v6 방사형 SVG 유지 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -599,6 +599,7 @@
     #viewTree .grow-card{grid-column:2;grid-row:2;margin-top:14px}
     #viewTree .legend{grid-column:2;grid-row:3;margin-top:10px}
     #viewTree .below-tree{grid-column:1/3;grid-row:4}
+    #viewTree .ibmap{grid-column:2;grid-row:5;margin-top:18px}
   }
   @media (min-width:980px){
     .tree-stage{max-width:700px}
@@ -704,6 +705,49 @@
   .ans-fine{margin:9px 0 0;font-size:11.6px;color:var(--ink3);line-height:1.5}
   .btn .sm2{font-family:var(--hand);font-weight:600;font-size:10.5px;color:var(--ink3);margin-left:3px}
   .pa-wrap{display:grid;gap:5px}
+  /* v7.8 · IB PYP 6대 초학문 주제 배지 · 중심 아이디어 스트립 · 로드맵 */
+  .ibp{display:inline-flex;align-items:center;font-family:var(--title);font-weight:900;font-size:10.4px;line-height:1.25;
+    letter-spacing:-.2px;border:1.6px solid var(--ink);border-radius:99px;padding:2px 8px;background:#fff;color:var(--ink);white-space:nowrap}
+  .ibp.who{background:#FECACA}.ibp.where{background:#FEF08A}.ibp.expr{background:#C7F0B8}
+  .ibp.world{background:#BAE6FD}.ibp.org{background:#DDD6FE}.ibp.share{background:#FED7AA}
+  .ibstrip{margin:0 0 14px;border:2px solid var(--ink);border-radius:14px;background:#FFFDF6;padding:10px 11px}
+  .ibsh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .ibko{font-family:var(--title);font-weight:900;font-size:12.5px}
+  .ibmq2{font-size:11px;color:var(--ink3);font-family:var(--hand)}
+  .ibci{font-family:var(--title);font-weight:800;font-size:14.2px;line-height:1.5;margin:0 0 5px;letter-spacing:-.2px}
+  .ibci b,.ibbp b{display:inline-block;margin-right:5px;font-size:10.4px;border:1.4px solid var(--ink);border-radius:6px;padding:1px 5px;background:#fff;vertical-align:1px}
+  .ibbp{margin:0;font-size:11.8px;line-height:1.55;color:var(--ink2)}
+  .ibbp b{background:#BAE6FD}
+  .iblink{margin:6px 0 0;font-size:11px;color:var(--ink3);line-height:1.5}
+  .pib{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px;padding:6px 8px;border:1.5px dashed rgba(27,27,27,.4);border-radius:10px;background:#FFFDF6}
+  .pibci{font-size:11.4px;line-height:1.5}
+  .pibx{margin:0 0 4px;font-size:11.4px;line-height:1.55}
+  .pibx b{font-family:var(--title);font-weight:900}
+  .ibpgs .ibpq{margin:0 0 5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+  .ibpl{margin:0 0 4px;font-size:12px;line-height:1.6}
+  .ibpl b{font-family:var(--title);font-weight:900;margin-right:3px}
+  .pibsec h3{margin-bottom:5px}
+  .ibmap{margin:20px 0 4px;border-top:2.5px solid var(--ink);padding-top:12px}
+  .ibmk{font-family:var(--num);font-size:10.5px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+  .ibmh h3{font-family:var(--title);font-weight:900;font-size:19px;line-height:1.35;margin:3px 0 6px;letter-spacing:-.5px}
+  .ibmnote{margin:0;font-size:11.6px;line-height:1.6;color:var(--ink2)}
+  .ibmgrid{display:grid;gap:9px;margin-top:11px}
+  .ibmcard{border:1.8px solid var(--ink);border-radius:13px;background:#fff;padding:10px 11px;box-shadow:2px 2px 0 rgba(27,27,27,.07)}
+  .ibmct{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ibmct b{font-family:var(--title);font-weight:900;font-size:13.5px}
+  .ibmn{margin-left:auto;font-family:var(--num);font-size:11px;color:var(--ink3)}
+  .ibmd{margin:6px 0 0;font-size:11.6px;line-height:1.55;color:var(--ink2)}
+  .ibmq{margin:5px 0 0;font-size:11.4px;font-weight:800;color:var(--ink)}
+  .ibmrow{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0}
+  .ibmrow span{font-size:10.4px;border:1.3px solid rgba(27,27,27,.28);border-radius:99px;padding:1px 6px;color:var(--ink3);background:#fff}
+  .ibmrow span.on{color:var(--ink);border-color:var(--ink);background:#FFFDF6;font-weight:700}
+  .ibmrow span b{font-family:var(--num)}
+  .ibmex{margin:6px 0 0;font-size:11px;color:var(--ink3);line-height:1.5}
+  .ibmproj{margin:5px 0 0;font-size:11px;color:#1F3A6E;line-height:1.5}
+  .ibmproj b{font-family:var(--title);font-weight:900}
+  .ibmfoot{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-start;margin-top:10px}
+  .ibmsrc{font-size:10.6px;color:var(--ink3);line-height:1.55;flex:1 1 200px}
+  @media (min-width:760px){ .ibmgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
   /* v7.7 · 4영역 전문 라벨 + 교육 포인트 */
   .qbox .qh .qn{white-space:normal;line-height:1.45;font-size:11.2px;padding:2px 8px;letter-spacing:-.2px}
   .ans-qt .qn{white-space:normal;line-height:1.45;letter-spacing:-.2px}
@@ -1325,6 +1369,8 @@
         <div class="cfg-note" id="cfgNote">기본 500P · 편의점 포인트처럼 아이와 이름을 정해 보세요.</div>
       </div>
     </div>
+
+    <div class="ibmap" id="ibMap"></div>
   </section>
 
   <!-- ===== 2단: 학년 → 과목 ===== -->
@@ -1339,7 +1385,7 @@
   <section class="view" id="viewForest" hidden></section>
 
   <footer>
-    <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.14<br>
+    <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.15<br>
     무료 사이트 링크는 2026-12-13 직접 접속 확인 · <a href="https://heartney.github.io/edu/" target="_blank" rel="noopener">heartney.github.io/edu</a><br>
     <a data-cta="edu_pack_footer" href="https://www.postype.com/@heartney20/post/23865081?utm_source=heartney_web&utm_medium=cta&utm_campaign=edu_tree&utm_content=footer_pack" target="_blank" rel="noopener">📚 전 단원 PDF 묶음 · 부모 지도책 (9,900원)</a></p>
   </footer>
@@ -4664,6 +4710,8 @@ function renderTree(){
     '';
   /* v7 성장 배너 */
   renderGrow();
+  /* v7.8 IB PYP 로드맵 */
+  renderIbMap();
   /* 학년 팻말 */
   [].forEach.call(document.querySelectorAll(".tnode"),function(btn){
     var g=btn.getAttribute("data-grade");
@@ -5600,6 +5648,7 @@ function renderUnit(gk,sk,uid){
     '<div class="chainline">'+ch.map(function(x,i){
       return '<span class="cl'+(i===0?" now":"")+'"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</span>'+(i<ch.length-1?'<i>→</i>':'');
     }).join("")+'</div>';
+  html+=ibStrip(u);
 
   /* 1. 실전 공부 플로우 */
   html+='<div class="sh-lab"><span class="n">1</span>실전 공부 플로우 <span class="sm">지문을 읽고, 그림을 보고, 연필로 풀어요</span></div>'+
@@ -5709,6 +5758,119 @@ function josaFix(str){
   });
 }
 function isLowGrade(u){ return u.g==="b"||u.g==="g1"||u.g==="g2"; }
+var IB6={who:{en:"Who we are",ko:"우리 자신",d:"개인과 공동체 안에서의 정체성 — 몸과 마음의 건강, 관계와 소속, 배움과 성장",q:"나는 누구이며 무엇이 나를 만드는가?",p:"가족 인터뷰로 우리 집 3대 이야기 만들기"},where:{en:"Where we are in place and time",ko:"시공간 속의 우리",d:"장소·공간·시간 속의 자리 — 시대와 사건, 유산과 문화, 이동과 변화를 이끄는 힘",q:"우리는 언제 어디에 있었고 어떻게 여기까지 왔는가?",p:"20년 전 동네 사진과 지금을 견주는 지도 만들기"},expr:{en:"How we express ourselves",ko:"자신을 표현하기",d:"목소리·관점·표현의 다양성 — 상상과 창의, 소통 방식, 의도와 해석",q:"아이디어·감정·문화를 어떻게 드러내는가?",p:"같은 사건을 시·그림·영상 세 가지로 표현해 비교하기"},world:{en:"How the world works",ko:"세상의 원리",d:"세상을 이해하는 방식과 현상 — 규칙과 순환, 체계, 방법과 도구, 발견과 설계",q:"세상은 어떤 규칙으로 움직이는가?",p:"집 안에서 찾은 규칙 5개와 그 이유 설명하기"},org:{en:"How we organize ourselves",ko:"우리의 조직",d:"체계·구조·연결망 — 사회·생태 체계의 상호작용, 생계와 거래, 대표·협력·의사결정",q:"사람들은 어떻게 모여 일하고 결정하는가?",p:"우리 집 가계 회의로 한 달 예산 정하기"},share:{en:"Sharing the planet",ko:"지구 공유하기",d:"인간과 자연의 상호의존 — 권리와 존엄, 정의롭고 평화로운 미래, 자연과의 공존",q:"한정된 자원과 생명을 어떻게 함께 나누는가?",p:"우리 집 물·전기 사용을 재고 줄이는 2주 실험"}};
+var IBG=["b","g1","g2","g3","g4","g5","g6"];
+var IBLB={b:"유아",g1:"초1",g2:"초2",g3:"초3",g4:"초4",g5:"초5",g6:"초6"};
+var IBU={"b-talk-01":["expr","그림과 말이 만나야 이야기의 뜻이 완성된다","미국 MBSP K · '그림도 생각을 표현하는 도구' → 그림 짚어 뜻 읽기"],"b-talk-02":["expr","소리와 리듬은 같은 말도 다른 느낌으로 만든다","스위스 ISL R3 · '느낌과 생각은 여러 창의적 방식으로 표현된다' → 동요로 감정 표현"],"b-talk-03":["who","내가 겪은 일을 말하는 것이 나를 소개하는 일이다","호주 StM Foundation · '관계가 우리 삶을 이룬다' → 하루 이야기로 관계 만들기"],"b-talk-04":["expr","다른 역할을 맡아 보면 다른 마음이 보인다","미국 MBSP Pre-K · '내 선택이 나를 표현한다' → 역할 놀이로 선택 연습"],"b-num-01":["world","수는 세상을 세어 확인하는 도구다","미국 MBSP G2 · '규칙이 있어야 자연을 이해한다' → 세기도 규칙 찾기"],"b-num-02":["world","모양은 사물을 알아보는 첫 번째 기준이다","스위스 ISL R4 · '우리는 여러 방법으로 세상을 발견한다' → 눈과 손으로 모양 찾기"],"b-num-03":["world","많고 적음은 견주는 순간에 뜻이 생긴다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 비교도 규칙"],"b-num-04":["world","모으고 가르면 전체와 부분이 보인다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 5의 모으기·가르기"],"b-eng-01":["expr","글자는 소리를 담는 그릇이다","싱가포르 Chatsworth K1&2 · '감정을 여러 방식으로 표현한다' → 노래로 소리 익히기"],"b-eng-02":["expr","첫소리를 들으면 낱말이 보인다","미국 MBSP G1 · '이야기는 뜻을 전하고 가치를 담는다' → 소리에서 뜻으로"],"b-eng-03":["expr","다른 말로 같은 것을 부르면 세상이 넓어진다","스위스 ISL R3 · '느낌과 생각은 여러 방식으로 표현된다' → 색·숫자를 영어로"],"b-eng-04":["expr","이야기를 들으며 소리와 뜻을 함께 익힌다","호주 StM Foundation · '사람은 창의력을 넓혀 즐길 수 있다' → 영어 그림책 듣기"],"b-world-01":["who","가족은 나를 설명하는 첫 번째 공동체다","호주 StM Foundation · '관계가 우리 삶을 이룬다' → 가족 관계 그리기"],"b-world-02":["where","동네는 내가 사는 자리를 알려 주는 지도다","호주 StM Y1&2 · '지역 환경이 사는 방식을 정한다' → 동네 산책"],"b-world-03":["world","계절은 세상이 돌아가는 시간표다","스위스 ISL R4 · '지구의 자연 주기가 생명의 활동을 이끈다' → 계절 관찰"],"b-world-04":["world","물과 공기는 보이지 않아도 세상을 움직인다","싱가포르 Chatsworth K1&2 · '물은 우리 삶에서 중요한 역할을 한다' → 물·공기 놀이"],"b-money-01":["org","돈은 무엇과 무엇을 바꿀지 정한 사회의 약속이다","싱가포르 Chatsworth Y5 · '금융 이해력이 미래를 설계한다' → 동전 알아보기"],"b-money-02":["who","용돈은 내가 고르고 내가 책임지는 첫 돈이다","호주 StM Y5&6 · '소비 결정이 나와 공동체에 영향을 준다' → 용돈 봉투"],"b-money-03":["org","가게는 사고파는 사람이 만나는 약속된 자리다","호주 StM Foundation · '사람은 공동체에서 살고 일하고 논다' → 가게 놀이"],"b-money-04":["share","아껴 쓰는 일은 나와 이웃의 몫을 함께 지키는 일이다","호주 StM Y5&6 · '소비 결정이 개인·공동체·환경에 영향을 준다' → 아껴 쓰기"],"b-ib-01":["expr","질문은 내가 궁금한 것을 말로 만드는 일이다","스위스 ISL R4 · '우리는 여러 방법으로 세상을 발견한다' → 질문 놀이"],"b-ib-02":["world","관찰한 것을 그려 두면 생각이 남는다","미국 MBSP K · '그림은 생각을 넓히는 표현 도구' → 관찰 그림"],"b-ib-03":["org","함께 만들면 혼자서는 못 만드는 것이 만들어진다","호주 StM Y1&2 · '기술은 사람들이 소통하도록 돕는다' → 함께 만들기"],"b-ib-04":["who","발표는 내 생각을 남에게 건네는 일이다","미국 MBSP Pre-K · '내 선택이 나를 표현한다' → 발표 놀이"],"g1-kor-01":["expr","글자는 소리를 그림처럼 옮긴 약속이다","호주 StM Y1&2 · '사람은 이야기로 자신을 표현한다' → 글자로 말 만들기"],"g1-kor-02":["expr","자음과 모음이 만나면 소리가 글자가 된다","호주 StM Y1&2 · '사람은 이야기로 자신을 표현한다' → 소리→글자 조합"],"g1-kor-03":["expr","받침 하나가 뜻을 바꾼다","미국 MBSP G1 · '이야기는 청중을 움직이고 뜻을 전한다' → 정확한 소리로 뜻 전하기"],"g1-kor-04":["expr","낱말은 뜻을 담는 가장 작은 그릇이다","미국 MBSP G2 · '규칙이 있어야 자연을 이해한다' → 낱말의 짜임도 규칙"],"g1-kor-05":["expr","뜻이 비슷해도 쓰임이 다르면 다른 낱말이다","미국 MBSP G1 · '이야기는 뜻을 전하고 가치를 담는다' → 낱말 고르기가 뜻을 바꾼다"],"g1-kor-06":["who","인사는 관계를 여는 가장 짧은 말이다","호주 StM Foundation · '관계가 우리 삶을 이룬다' → 인사로 관계 열기"],"g1-kor-07":["expr","또박또박 읽으면 뜻이 또렷해진다","미국 MBSP G1 · '이야기는 청중을 움직인다' → 소리 내어 읽기"],"g1-kor-08":["expr","상황에 맞는 낱말을 고르는 것이 표현의 힘이다","싱가포르 Chatsworth Y3 · '이야기꾼은 여러 도구와 전략을 쓴다' → 낱말 고르기"],"g1-kor-09":["who","감정에 이름을 붙이면 다룰 수 있게 된다","스위스 ISL R3 · '느낌과 생각은 여러 방식으로 표현된다' → 감정 낱말 익히기"],"g1-kor-10":["expr","정확하게 읽는 것이 정확한 이해를 만든다","미국 MBSP G1 · '이야기는 뜻을 전한다' → 또박또박 읽기"],"g1-kor-11":["where","오늘 한 일을 적으면 시간이 기록으로 남는다","미국 MBSP G1 · '우리 삶은 지난 경험으로 변한다' → 그림일기"],"g1-kor-12":["expr","감동은 나누면 커지는 경험이다","호주 StM Foundation · '사람은 창의력을 넓혀 즐길 수 있다' → 감동 나누기"],"g1-kor-13":["expr","생각은 말하고 따져 볼수록 자란다","스위스 ISL R4 · '우리는 여러 방법으로 세상을 발견한다' → 생각 넓히기"],"g1-kor-14":["expr","문장은 생각을 담아 건네는 단위다","호주 StM Y1&2 · '사람은 이야기로 자신을 표현한다' → 문장으로 전하기"],"g1-kor-15":["who","무엇이 중요한지는 내가 무엇을 아끼는지가 정한다","미국 MBSP K · '다름이 개성을 만든다' → 아끼는 것 고르기"],"g1-kor-16":["expr","느낌을 말·그림·몸으로 꺼내면 남과 만난다","스위스 ISL R3 · '느낌과 생각은 여러 창의적 방식으로 표현된다' → 느낌 표현하기"],"g1-mat-01":["world","수는 개수를 세어 남과 맞추는 약속이다","미국 MBSP Pre-K · '사람은 필요를 채우려고 만든다 — 만들 때 기하와 측정' → 세기도 필요에서"],"g1-mat-02":["world","모양은 사물을 알아보고 비교하는 기준이다","미국 MBSP Pre-K · '만들기에는 기하와 측정이 쓰인다' → 모양으로 세상 읽기"],"g1-mat-03":["world","모으고 가르면 전체와 부분의 관계가 보인다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 규칙으로 계산"],"g1-mat-04":["world","식을 쓰면 생각이 누구나 읽는 언어가 된다","미국 MBSP G2 · '규칙이 있어야 자연을 이해한다' → 식도 규칙의 언어"],"g1-mat-05":["world","비교하려면 기준이 먼저 있어야 한다","스위스 ISL R4 · '우리는 여러 방법으로 세상을 발견한다' → 기준을 세워 비교"],"g1-mat-06":["world","큰 수는 묶어 세는 규칙에서 태어난다","미국 MBSP G2 · '규칙이 있어야 자연을 이해한다' → 10씩 묶어 세기"],"g1-mat-07":["world","십 묶음은 수를 다루는 가장 오래된 발명이다","미국 MBSP G2 · '발명은 변화를 만들고 새 가능성을 연다' → 묶음 세기도 발명"],"g1-mat-08":["world","받아올림은 자릿값을 지키는 약속이다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 자릿값 규칙"],"g1-mat-09":["world","평면도형은 세상을 단순하게 그린 약속이다","스위스 ISL Y2 · '여러 요인이 건축가의 설계를 정한다' → 도형으로 그리기"],"g1-mat-10":["world","수를 나눠 담으면 남는 것과 모자란 것이 보인다","싱가포르 Chatsworth Y4 · '물은 책임 있게 나눠 써야 하는 자원' → 나눠 담기"],"g1-mat-11":["where","시계는 하루를 재는 도구이고 규칙은 반복을 찾는 일이다","스위스 ISL R3 · '지구의 자연 주기가 생명의 활동을 이끈다' → 시계와 반복"],"g1-mat-12":["world","같은 답도 여러 길로 갈 수 있다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 여러 방법으로 계산"],"g1-eng-01":["expr","글자 이름과 소리는 다르지만 서로를 부른다","싱가포르 Chatsworth K1&2 · '감정을 여러 방식으로 표현한다' → 노래로 글자 익히기"],"g1-eng-02":["who","인사말은 관계의 첫 규칙이다","호주 StM Foundation · '관계가 우리 삶을 이룬다' → 영어 인사"],"g1-eng-03":["expr","모음 하나가 낱말의 뜻을 바꾼다","미국 MBSP G2 · '규칙이 있어야 자연을 이해한다' → 소리 규칙"],"g1-eng-04":["expr","색 이름을 알면 내가 본 것을 정확히 말할 수 있다","스위스 ISL R3 · '느낌과 생각은 여러 방식으로 표현된다' → 색으로 표현"],"g1-eng-05":["expr","소리 규칙을 알면 처음 보는 낱말도 읽는다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 소리 규칙 예측"],"g1-eng-06":["world","숫자는 언어가 달라도 같은 셈을 가리킨다","미국 MBSP Pre-K · '필요를 채우려고 만들 때 측정이 쓰인다' → 영어로 숫자 세기"],"g1-eng-07":["who","가족을 부르는 말에는 언어마다 온기가 있다","싱가포르 Chatsworth K1&2 · '동물과 지구를 책임 있게 나눠 쓴다' → 가족·동물 낱말"],"g1-eng-08":["expr","이야기는 언어를 넘어 같은 감정을 나눈다","미국 MBSP G1 · '이야기는 청중을 움직이고 가치를 담는다' → 영어 그림책"],"g1-int-01":["org","학교는 함께 배우기 위해 만든 약속된 공간이다","미국 MBSP G1 · '공동체는 자리를 잡아 주는 규칙과 구조를 가진다' → 학교의 규칙"],"g1-int-02":["who","사람마다 다른 역할이 모여 학교가 된다","호주 StM Foundation · '관계가 우리 삶을 이룬다' → 사람들 관계 살피기"],"g1-int-03":["where","우리나라는 이 땅에 쌓인 시간의 이름이다","스위스 ISL Y3 · '다양한 특징이 장소와 공동체의 정체성을 만든다' → 우리나라의 특징"],"g1-int-04":["where","탐험은 모르는 곳으로 먼저 걸어가는 일이다","스위스 ISL Y5 · '인간의 탐험은 갈등과 다양성을 함께 가져온다' → 탐험의 양면"],"g1-int-05":["where","하루의 순서를 알면 시간을 쓸 수 있다","스위스 ISL R3 · '지구의 자연 주기가 생명의 활동을 이끈다' → 하루의 흐름"],"g1-int-06":["expr","상상은 없는 것을 있다고 그려 보는 힘이다","호주 StM Foundation · '사람은 창의력을 넓혀 즐길 수 있다' → 상상해 그리기"],"g1-int-07":["org","약속은 함께 지내기 위해 우리가 만든 규칙이다","미국 MBSP G1 · '공동체는 자리를 잡아 주는 규칙과 구조를 가진다' → 우리 반 약속"],"g1-int-08":["expr","이야기는 있었던 일과 없었던 일을 함께 담는다","미국 MBSP G1 · '이야기는 청중을 움직이고 뜻을 전한다' → 이야기 만들기"],"g1-eco-01":["org","돈은 무엇과 무엇을 바꿀지 정한 사회의 약속이다","호주 StM Y5&6 · '금융·소비 결정이 개인과 공동체에 영향을 준다' → 돈의 쓰임"],"g1-eco-02":["org","계획을 세우면 용돈이 선택의 도구가 된다","싱가포르 Chatsworth Y5 · '금융 이해력이 미래를 설계한다' → 용돈 계획"],"g1-eco-03":["who","필요와 갖고 싶음을 가르는 것이 첫 경제 공부다","미국 MBSP Pre-K · '내 선택이 나를 표현한다' → 고르는 연습"],"g1-eco-04":["org","저축은 지금의 쓰기를 미뤄 미래를 사는 일이다","싱가포르 Chatsworth Y5 · '금융 이해력이 미래를 설계한다' → 저축과 이자"],"g1-eco-05":["org","동네 가게는 사람과 물건이 만나는 작은 시장이다","호주 StM Foundation · '사람은 공동체에서 살고 일하고 논다' → 가게 관찰"],"g1-eco-06":["share","나눔은 남는 것을 주는 일이 아니라 몫을 정하는 일이다","호주 StM Y3&4 · '창의력으로 세상을 바꿀 수 있다' → 나눔도 설계"],"g1-start-01":["org","학교의 불편은 함께 고칠 수 있는 문제다","미국 MBSP G1 · '공동체는 규칙과 구조로 움직인다' → 우리 반 구조 점검"],"g1-start-02":["org","아이디어는 여럿이 모일 때 쓸 만해진다","스위스 ISL Y4 · '관심과 재능으로 혁신하고 해결책을 설계한다' → 아이디어 회의"],"g1-start-03":["org","가게는 만들고 파는 과정을 몸으로 배우는 경제다","미국 MBSP G2 · '시장은 생산과 공급으로 움직인다' → 종이 가게"],"g1-start-04":["org","가격은 물건의 값과 사는 사람의 마음 사이에서 정해진다","스위스 ISL Y5 · '혁신·계획·시장 지식이 사업가를 만든다' → 가격표 붙이기"],"g1-ib-01":["expr","좋은 질문은 답보다 오래 남는다","스위스 ISL R4 · '우리는 여러 방법으로 세상을 발견한다' → 질문 만들기"],"g1-ib-02":["world","관찰을 적어 두면 생각끼리 비교할 수 있다","스위스 ISL Y6 · '과학적 절차가 세상 이해를 깊게 한다' → 관찰과 기록"],"g1-ib-03":["org","함께 만드는 프로젝트는 역할 나누기에서 시작된다","호주 StM Foundation · '사람은 공동체에서 살고 일하고 논다' → 역할 나누기"],"g1-ib-04":["who","발표는 내가 아는 것을 남과 견주는 일이다","스위스 ISL Y6 · '창의적 문제 해결은 재능을 새롭게 쓰는 일' → 발표와 성찰"],"g2-kor-01":["expr","시는 같은 말도 다르게 들리게 한다","스위스 ISL Y1 · '예술은 개인적이고 협력적인 과정' → 동시로 소리 놀이"],"g2-kor-02":["who","인물의 마음을 짐작하면 이야기가 두 겹이 된다","미국 MBSP G1 · '이야기는 청중을 움직이고 가치를 담는다' → 인물 마음 짐작"],"g2-kor-03":["where","겪은 일을 쓰면 내 시간이 이야기가 된다","미국 MBSP G1 · '우리 삶은 지난 경험으로 변한다' → 겪은 일 쓰기"],"g2-kor-04":["world","설명하는 글은 세상을 차례로 펼쳐 놓는다","싱가포르 Chatsworth Y2 · '과학적으로 생각하면 새 발견이 생긴다' → 설명하는 글 읽기"],"g2-mat-01":["world","자릿값은 수를 자리로 나눠 담는 약속이다","미국 MBSP G2 · '규칙이 있어야 자연을 이해한다' → 자릿값 규칙"],"g2-mat-02":["world","같은 수를 묶으면 빠르게 세는 규칙이 된다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 곱셈구구도 예측"],"g2-mat-03":["world","재는 일은 누구나 같은 답을 얻는 약속을 만든다","미국 MBSP Pre-K · '만들 때 기하와 측정이 쓰인다' → 길이 재기"],"g2-mat-04":["world","자료를 늘어놓으면 보이지 않던 규칙이 보인다","스위스 ISL Y4 · '날씨는 개인과 공동체에 영향을 준다 — 재고 기록하기' → 표와 그래프"],"g2-eng-01":["expr","글씨는 소리를 손으로 붙잡는 일이다","싱가포르 Chatsworth K1&2 · '감정을 여러 방식으로 표현한다' → 쓰기로 표현"],"g2-eng-02":["expr","소리 규칙이 몸에 붙으면 읽기가 풀린다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 소리 규칙 정리"],"g2-eng-03":["who","아는 낱말이 늘면 세계가 넓어진다","미국 MBSP G2 · '문화를 알아볼수록 관계가 좋아진다' → 가족·색 낱말"],"g2-eng-04":["expr","문장은 낱말들이 맺은 작은 약속이다","미국 MBSP G1 · '이야기는 뜻을 전한다' → 짧은 문장 읽기"],"g2-expl-01":["org","동네 사람들은 저마다 다른 일을 맡는다","호주 StM Foundation · '사람은 공동체에서 살고 일하고 논다' → 일하는 사람들"],"g2-expl-02":["world","여름의 물은 세상이 돌아가는 리듬을 보여준다","싱가포르 Chatsworth K1&2 · '물은 우리 삶에서 중요한 역할을 한다' → 여름과 물"],"g2-expl-03":["world","열매는 계절이 쌓인 결과다","스위스 ISL R3 · '지구의 자연 주기가 생명의 활동을 이끈다' → 가을 열매"],"g2-expl-04":["who","겨울을 안전하게 나려면 몸과 환경을 함께 살핀다","싱가포르 Chatsworth Y2 · '균형 있고 건강해지려면 행동이 필요하다' → 겨울 안전"],"g2-fut-01":["org","기록하면 돈이 어디로 가는지 보인다","싱가포르 Chatsworth Y5 · '금융 이해력이 미래를 설계한다' → 용돈 기록"],"g2-fut-02":["who","고르는 일은 내가 무엇을 아끼는지 알아가는 일이다","미국 MBSP Pre-K · '내 선택이 나를 표현한다' → 갖고 싶은 것 고르기"],"g2-fut-03":["org","우리 반 문제는 함께 정한 규칙으로 고친다","호주 StM Y3&4 · '공동체는 규칙과 법으로 모양이 잡힌다' → 우리 반 문제"],"g2-fut-04":["share","목표가 있으면 아끼는 일이 즐거워진다","싱가포르 Chatsworth Y4 · '물은 책임 있게 관리해야 하는 자원' → 아껴 모으기"],"g3-kor-01":["expr","이야기는 사건을 골라 재미를 만든다","미국 MBSP G3 · '사람은 여러 이유로 여러 방식으로 이야기한다' → 재미있는 이야기"],"g3-kor-02":["expr","중심 생각은 글의 뼈대다","싱가포르 Chatsworth Y2 · '효과적으로 소통하면 서로를 이해한다' → 중심 생각 찾기"],"g3-kor-03":["expr","의견에는 이유가 따라야 설득이 된다","싱가포르 Chatsworth Y4 · '사람은 말과 그림으로 남에게 영향을 준다' → 의견과 이유"],"g3-kor-04":["expr","매체마다 전하는 방식이 다르다","미국 MBSP G4 · '여러 형태의 매체가 사람의 행동에 영향을 준다' → 매체 자료 읽기"],"g3-mat-01":["world","곱셈과 나눗셈은 같은 관계의 두 방향이다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 곱셈·나눗셈 관계"],"g3-mat-02":["world","전체를 똑같이 나누면 분수가 생긴다","싱가포르 Chatsworth Y4 · '물은 책임 있게 나눠 써야 하는 자원' → 똑같이 나누기"],"g3-mat-03":["world","둥근 것도 잴 수 있다는 발상이 원의 성질을 연다","스위스 ISL Y2 · '여러 요인이 건축가의 설계를 정한다' → 원과 길이"],"g3-mat-04":["world","자료를 분류하면 숨은 차이가 보인다","스위스 ISL Y4 · '날씨는 개인과 공동체에 영향을 준다 — 재고 기록하기' → 자료 정리"],"g3-eng-01":["expr","소리와 철자의 규칙이 만나면 낯선 낱말도 읽힌다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 파닉스 규칙"],"g3-eng-02":["org","학교에서 쓰는 말은 관계의 규칙을 담는다","미국 MBSP G1 · '공동체는 자리를 잡아 주는 규칙과 구조를 가진다' → 학교 표현"],"g3-eng-03":["who","좋아하는 것을 말하면 나를 소개하는 셈이다","미국 MBSP K · '다름이 개성을 만든다' → 좋아하는 것 말하기"],"g3-eng-04":["expr","짧은 글에도 이야기의 뼈대가 있다","미국 MBSP G1 · '이야기는 청중을 움직이고 뜻을 전한다' → 짧은 글 읽고 쓰기"],"g3-soc-01":["where","고장의 모습은 그곳 사람들의 선택이 쌓인 결과다","스위스 ISL Y3 · '다양한 특징이 장소와 공동체의 정체성을 만든다' → 우리 고장의 모습"],"g3-soc-02":["where","문화는 그곳 사람들이 함께 정한 살아가는 방식이다","미국 MBSP G3 · '세계 곳곳의 축제는 소중한 것을 표현한다' → 고장의 생활과 문화"],"g3-soc-03":["org","교통과 통신은 사람과 사람 사이를 좁힌다","호주 StM Y1&2 · '기술은 사람들이 소통하도록 돕는다' → 교통과 통신"],"g3-soc-04":["org","시장은 필요한 것을 사고파는 사람들의 만남이다","미국 MBSP G2 · '시장은 생산과 공급, 교환으로 움직인다' → 시장과 경제 활동"],"g3-sci-01":["world","물질의 쓰임은 그 성질이 정한다","싱가포르 Chatsworth Y1 · '물질이 무엇을 하는지 알면 쓰임을 정한다' → 물질의 성질"],"g3-sci-02":["world","빛이 있어야 그림자가 생기고, 그림자로 빛을 안다","싱가포르 Chatsworth Y2 · '과학적으로 생각하면 새 발견이 생긴다' → 빛과 그림자"],"g3-sci-03":["world","땅과 식물은 서로를 붙들고 산다","스위스 ISL Y3 · '자연 서식지와 만날 때 인간의 선택이 다른 생명에 영향을 준다' → 땅과 식물"],"g3-sci-04":["world","소리와 자석은 보이지 않는 힘으로 멀리 닿는다","스위스 ISL Y2 · '소리와 빛에 대한 이해로 소통한다' → 소리와 자석"],"g3-fut-01":["org","합리적 선택은 비교와 기준에서 나온다","싱가포르 Chatsworth Y5 · '금융 이해력이 미래를 설계한다' → 용돈과 선택"],"g3-fut-02":["org","가격은 원가와 수요와 기다림이 함께 만든다","스위스 ISL Y5 · '혁신·계획·시장 지식이 사업가를 만든다' → 가격 정하기"],"g3-fut-03":["share","작은 실천도 여럿이 하면 세상을 바꾼다","싱가포르 Chatsworth Y2 · '사람의 선택이 환경의 지속가능성에 영향을 준다' → 작은 실천"],"g3-fut-04":["expr","발표는 과정을 남에게 보여 주는 마지막 단계다","호주 StM Y3&4 · '창의력으로 세상을 바꿀 수 있다' → 결과 발표"],"g4-kor-01":["expr","인물의 선택이 사건을 만들고 사건이 인물을 바꾼다","스위스 ISL Y3 · '이야기는 타인의 관점과 역사를 담아 나를 이해하게 한다'"],"g4-kor-02":["expr","요약은 남길 것과 버릴 것을 가르는 일이다","싱가포르 Chatsworth Y2 · '효과적으로 소통하면 서로를 이해한다' → 요약"],"g4-kor-03":["expr","주장에는 근거가 따라야 한다","싱가포르 Chatsworth Y4 · '사람은 말과 그림으로 남에게 영향을 준다' → 근거 있는 주장"],"g4-kor-04":["expr","매체로 발표하면 말보다 많은 것이 전해진다","미국 MBSP G4 · '여러 형태의 매체가 사람의 행동에 영향을 준다' → 매체 발표"],"g4-mat-01":["world","큰 수는 자릿값이라는 약속 위에 서 있다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 자릿값과 각도"],"g4-mat-02":["world","나눗셈의 나머지는 수가 딱 떨어지지 않는 세상을 보여준다","싱가포르 Chatsworth Y4 · '물은 책임 있게 나눠 써야 하는 자원' → 나눠 갖기와 남는 것"],"g4-mat-03":["world","도형의 성질을 알면 세상을 더 정확히 그린다","스위스 ISL Y2 · '여러 요인이 건축가의 설계를 정한다' → 평면도형"],"g4-mat-04":["world","분수와 소수는 같은 값을 다르게 부르는 이름이다","스위스 ISL Y4 · '날씨는 개인과 공동체에 영향을 준다 — 재고 기록하기' → 소수로 재기"],"g4-eng-01":["expr","상황에 맞는 표현이 관계를 부드럽게 한다","미국 MBSP G1 · '공동체는 자리를 잡아 주는 규칙과 구조를 가진다' → 일상 표현"],"g4-eng-02":["where","위치를 말하는 법을 배우면 길을 잃지 않는다","호주 StM Y1&2 · '지역 환경이 사는 방식을 정한다' → 위치와 장소"],"g4-eng-03":["who","취미를 나누면 친구가 될 이유가 생긴다","호주 StM Foundation · '관계가 우리 삶을 이룬다' → 취미 묻고 답하기"],"g4-eng-04":["expr","같은 그림책도 읽는 사람마다 다른 느낌을 남긴다","미국 MBSP K · '그림은 생각을 표현하는 도구' → 느낌 말하기"],"g4-soc-01":["where","지도는 땅을 약속된 기호로 줄인 그림이다","호주 StM Y1&2 · '지역 환경이 사는 방식을 정한다' → 지도로 지역 읽기"],"g4-soc-02":["where","자연과 사람이 만나 지역의 성격이 만들어진다","미국 MBSP G1 · '지표는 자연과 인간 활동으로 변한다' → 자연과 인문 환경"],"g4-soc-03":["org","경제 활동은 자원을 골라 쓰는 선택의 연속이다","미국 MBSP G2 · '시장은 생산과 공급, 교환으로 움직인다' → 경제 활동"],"g4-soc-04":["share","사회 문제는 누가 무엇을 잃고 있는지에서 시작된다","싱가포르 Chatsworth Y2 · '사람의 선택이 환경의 지속가능성에 영향을 준다' → 사회 문제"],"g4-sci-01":["world","식물은 자기 자리에서 최선의 방법으로 산다","스위스 ISL Y4 · '생명은 환경에 적응하고 변하며 살아남는다' → 식물의 생활"],"g4-sci-02":["world","물은 상태를 바꾸며 세상을 순환한다","싱가포르 Chatsworth Y3 · '과학적 기능으로 물질이 여러 상태로 변함을 이해한다' → 물의 상태"],"g4-sci-03":["world","빛의 길을 알면 그림과 상을 만들 수 있다","스위스 ISL Y2 · '소리와 빛에 대한 이해로 소통한다' → 그림자와 거울"],"g4-sci-04":["world","지구는 지금도 모양을 바꾸고 있다","스위스 ISL Y5 · '지구의 변화가 공동체의 적응을 요구한다' → 화산과 지진"],"g4-fut-01":["org","가계부는 돈의 흐름을 보이게 하는 거울이다","싱가포르 Chatsworth Y5 · '금융 이해력이 미래를 설계한다' → 가계부"],"g4-fut-02":["org","가격은 사는 사람의 선택을 바꾸는 신호다","스위스 ISL Y5 · '혁신·계획·시장 지식이 사업가를 만든다' → 가격과 선택"],"g4-fut-03":["org","가게 하나에도 역할·원가·홍보가 함께 움직인다","스위스 ISL Y5 · '혁신·계획·시장 지식이 사업가를 만든다' → 작은 가게 기획"],"g4-fut-04":["share","캠페인은 사람들의 생각을 움직이는 설계다","싱가포르 Chatsworth Y4 · '사람은 말과 그림으로 남에게 영향을 준다' → 캠페인"],"g5-kor-01":["expr","글의 구조를 알면 빨리 읽고 정확히 기억한다","싱가포르 Chatsworth Y2 · '효과적으로 소통하면 서로를 이해한다' → 글의 구조"],"g5-kor-02":["expr","근거 없는 주장은 오래가지 못한다","싱가포르 Chatsworth Y4 · '사람은 말과 그림으로 남에게 영향을 준다' → 근거 있는 주장"],"g5-kor-03":["expr","감동은 오래 곱씹을 때 생각으로 자란다","스위스 ISL Y3 · '이야기는 타인의 관점과 역사를 담는다' → 감동과 성찰"],"g5-kor-04":["expr","매체는 골라 쓰는 도구이지 나를 대신하지 않는다","미국 MBSP G4 · '여러 형태의 매체가 사람의 행동에 영향을 준다' → 매체 소통"],"g5-mat-01":["world","계산 순서는 약속이지 취향이 아니다","호주 StM Y1&2 · '규칙은 관찰하고 예측할 수 있다' → 혼합계산 규칙"],"g5-mat-02":["world","통분은 서로 다른 이름을 같은 이름으로 맞추는 일이다","스위스 ISL Y2 · '여러 요인이 건축가의 설계를 정한다' → 같은 단위로 맞추기"],"g5-mat-03":["world","넓이는 공간을 숫자로 바꾸는 발명이다","스위스 ISL Y2 · '여러 요인이 건축가의 설계를 정한다' → 둘레와 넓이"],"g5-mat-04":["world","평균은 흩어진 값을 하나로 대표하게 한다","스위스 ISL Y4 · '날씨는 개인과 공동체에 영향을 준다 — 재고 기록하기' → 평균"],"g5-eng-01":["org","하루의 순서를 말할 수 있으면 시간을 계획할 수 있다","미국 MBSP G1 · '공동체는 자리를 잡아 주는 규칙과 구조를 가진다' → 하루 일과"],"g5-eng-02":["expr","비교하는 말은 차이를 정확하게 만든다","스위스 ISL Y3 · '다양한 특징이 장소와 공동체의 정체성을 만든다' → 비교 표현"],"g5-eng-03":["where","길을 묻는 말은 공간을 함께 그리는 일이다","호주 StM Y1&2 · '지역 환경이 사는 방식을 정한다' → 길 묻고 답하기"],"g5-eng-04":["expr","짧은 글은 생각을 골라 담는 연습이다","싱가포르 Chatsworth Y2 · '효과적으로 소통하면 서로를 이해한다' → 짧은 글 쓰기"],"g5-soc-01":["where","국토의 모양이 사람들의 삶의 방향을 정한다","호주 StM Y1&2 · '지역 환경이 사는 방식을 정한다' → 국토와 지형"],"g5-soc-02":["world","기후는 사람이 무엇을 입고 먹을지 정한다","스위스 ISL Y4 · '날씨는 개인과 공동체에 다양한 영향을 준다' → 기후와 생활"],"g5-soc-03":["org","시장은 서로 다른 필요를 가격으로 이어 붙인다","미국 MBSP G2 · '시장은 생산과 공급, 교환으로 움직인다' → 우리 경제와 시장"],"g5-soc-04":["share","권리는 싸워서 얻은 약속이고 지켜야 유지된다","호주 StM Y3&4 · '공동체는 규칙과 법으로 모양이 잡힌다' → 법과 인권"],"g5-sci-01":["world","녹는다는 것은 섞여도 사라지지 않는다는 뜻이다","싱가포르 Chatsworth Y3 · '물질이 여러 상태로 변함을 과학적 기능으로 이해한다' → 용해와 용액"],"g5-sci-02":["where","별을 보면 우리가 어디에 있는지 알 수 있다","미국 MBSP G3 · '지구는 우주라는 거대한 체계의 일부다' → 태양계와 별"],"g5-sci-03":["world","전기는 길을 따라 흐르고, 길이 끊기면 멈춘다","싱가포르 Chatsworth Y3 · '에너지는 여러 방식으로 생산되고 쓰인다' → 전기 회로"],"g5-sci-04":["share","생태계는 서로 먹고 먹히며 균형을 맞춘다","스위스 ISL Y3 · '자연 서식지와 만날 때 인간의 선택이 다른 생명에 영향을 준다' → 생태계"],"g5-fut-01":["org","예산은 쓰고 싶은 것과 쓸 수 있는 것을 맞추는 일이다","싱가포르 Chatsworth Y5 · '금융 이해력이 미래를 설계한다' → 용돈 예산"],"g5-fut-02":["org","이자는 기다림의 값이다","호주 StM Y5&6 · '금융·소비 결정이 개인과 공동체에 영향을 준다' → 이자와 저축"],"g5-fut-03":["org","아이디어는 검증을 통과해야 사업이 된다","스위스 ISL Y5 · '혁신·계획·시장 지식이 사업가를 만든다' → 아이디어 검증"],"g5-fut-04":["who","피드백은 내가 못 본 것을 남의 눈으로 보는 일이다","스위스 ISL Y4 · '관심과 재능으로 혁신하고 해결책을 설계한다' → 피드백"],"g6-kor-01":["expr","관점이 다르면 같은 사실도 다른 이야기가 된다","미국 MBSP G4 · '다른 문화의 믿음과 가치를 이해하면 국제적 사고가 자란다' → 관점 비교"],"g6-kor-02":["org","토론은 이기기가 아니라 더 나은 답을 찾는 절차다","호주 StM Y3&4 · '공동체는 규칙과 법으로 모양이 잡힌다' → 토론 규칙"],"g6-kor-03":["expr","문학은 남의 삶을 내 일처럼 겪게 한다","스위스 ISL Y3 · '이야기는 타인의 관점과 역사를 담아 나를 이해하게 한다' → 문학과 삶"],"g6-kor-04":["expr","매체로 쓰면 읽는 사람이 달라진다","미국 MBSP G4 · '여러 형태의 매체가 사람의 행동에 영향을 준다' → 매체 글쓰기"],"g6-mat-01":["world","나누는 일은 전체를 다시 세는 일이다","싱가포르 Chatsworth Y4 · '물은 책임 있게 나눠 써야 하는 자원' → 분수의 나눗셈"],"g6-mat-02":["world","비율은 서로 다른 크기를 견주게 하는 눈이다","스위스 ISL Y4 · '날씨는 개인과 공동체에 영향을 준다 — 재고 기록하기' → 비율로 비교"],"g6-mat-03":["world","입체의 부피는 평면이 쌓인 결과다","스위스 ISL Y2 · '여러 요인이 건축가의 설계를 정한다' → 입체도형"],"g6-mat-04":["world","비례식은 세상의 닮은꼴을 계산하는 도구다","미국 MBSP G2 · '시장은 생산과 공급, 교환으로 움직인다' → 비례와 환산"],"g6-eng-01":["where","경험을 말로 엮으면 내 역사가 된다","스위스 ISL Y3 · '이야기는 타인의 관점과 역사를 담는다' → 경험 말하기"],"g6-eng-02":["org","계획을 묻고 답하면 함께 움직일 수 있다","스위스 ISL Y2 · '행사를 기획하려면 조직과 협력이 필요하다' → 계획 묻고 답하기"],"g6-eng-03":["expr","의견을 말하려면 이유를 준비해야 한다","싱가포르 Chatsworth Y4 · '사람은 말과 그림으로 남에게 영향을 준다' → 의견 말하기"],"g6-eng-04":["expr","새 어휘는 더 넓은 세상을 읽는 열쇠다","스위스 ISL Y6 · '과학적 원리와 절차가 세상 이해를 깊게 한다' → 예습 어휘"],"g6-soc-01":["where","국경 너머에도 비슷한 삶의 모양이 있다","스위스 ISL Y6 · '인간의 이주는 사람과 장소에 계속 영향을 준다' → 세계 여러 나라"],"g6-soc-02":["share","지구촌 문제는 한 나라의 노력만으로 풀리지 않는다","싱가포르 Chatsworth Y2 · '사람의 선택이 환경의 지속가능성에 영향을 준다' → 지구촌 문제"],"g6-soc-03":["org","헌법은 국민이 권력을 묶어 둔 약속이다","스위스 ISL Y6 · '시민은 자신을 지배하는 체계에 영향을 줄 수 있다' → 헌법과 민주주의"],"g6-soc-04":["share","평화는 이기지 않고 함께 사는 방법을 찾는 일이다","싱가포르 Chatsworth Y6 · '평화 유지와 갈등 해결의 노력이 긍정적 결과를 만든다' → 통일과 평화"],"g6-sci-01":["world","빛은 꺾이며 길을 바꾸고, 그 성질이 기구를 만든다","스위스 ISL Y2 · '소리와 빛에 대한 이해로 소통한다' → 빛과 렌즈"],"g6-sci-02":["world","불은 산소와 연료가 만나야 타고, 끊으면 멈춘다","싱가포르 Chatsworth Y3 · '에너지는 여러 방식으로 생산되고 쓰인다' → 연소와 소화"],"g6-sci-03":["world","전기와 자기가 만나면 힘이 움직임으로 바뀐다","싱가포르 Chatsworth Y3 · '에너지는 여러 방식으로 생산되고 쓰인다' → 전자석"],"g6-sci-04":["share","생물은 환경과 주고받으며 살아남는다","스위스 ISL Y4 · '생명은 환경에 적응하고 변하며 살아남는다' → 생물과 환경"],"g6-fut-01":["org","신용은 미래의 돈을 오늘 쓰는 약속이다","호주 StM Y5&6 · '금융·소비 결정이 개인과 공동체에 영향을 준다' → 신용과 결제"],"g6-fut-02":["org","사업 계획서는 아이디어를 검증 가능한 문장으로 바꾼다","스위스 ISL Y5 · '혁신·계획·시장 지식이 사업가를 만든다' → 사업 계획서"],"g6-fut-03":["who","디지털 안전은 내 정보를 내가 지키는 규칙이다","미국 MBSP G4 · '여러 형태의 매체가 사람의 행동에 영향을 준다' → 디지털 안전"],"g6-fut-04":["who","진로는 잘하는 것과 세상이 필요한 것을 맞추는 일이다","스위스 ISL Y4 · '관심과 재능으로 혁신하고 해결책을 설계한다' → 진로 지도"]};
+function ibUnit(u){
+  var v=(typeof IBU!=="undefined")&&IBU[u.id]; if(!v) return null;
+  var t=IB6[v[0]]; return {k:v[0],en:t.en,ko:t.ko,q:t.q,ci:v[1],bp:v[2]};
+}
+function ibBadge(u){
+  var b=ibUnit(u); if(!b) return "";
+  return '<span class="ibp '+b.k+'">IB PYP · '+b.en+'</span>';
+}
+function ibStrip(u){
+  var b=ibUnit(u); if(!b) return "";
+  return '<div class="ibstrip"><div class="ibsh">'+ibBadge(u)+'<span class="ibko">'+esc(b.ko)+'</span><span class="ibmq2">주제 질문 · '+esc(b.q)+'</span></div>'+
+    '<p class="ibci"><b>중심 아이디어</b> '+esc(b.ci)+'</p>'+
+    '<p class="ibbp"><b>해외 POI</b> '+esc(b.bp)+'</p>'+
+    '<p class="iblink">Step 4의 <b>IB 탐구</b> 질문은 이 주제 질문에서 출발해요. 답이 아니라 근거를 남겨 보세요.</p></div>';
+}
+function ibSheetLine(u){
+  var b=ibUnit(u); if(!b) return "";
+  return '<div class="pib"><span class="ibp '+b.k+'">IB PYP · '+b.en+' · '+esc(b.ko)+'</span><span class="pibci">중심 아이디어 · '+esc(b.ci)+'</span></div>';
+}
+function ibParentBlock(u){
+  var b=ibUnit(u); if(!b) return "";
+  return '<div class="psec pibsec"><h3>IB PYP 주제 · 중심 아이디어</h3>'+
+    '<p class="pibx">'+ibBadge(u)+' <b>'+esc(b.ko)+'</b> — '+esc(b.d0||IB6[b.k].d)+'</p>'+
+    '<p class="pibx"><b>중심 아이디어</b> '+esc(b.ci)+'</p>'+
+    '<p class="pibx"><b>해외 POI 벤치마킹</b> '+esc(b.bp)+'</p>'+
+    '<p class="pibx"><b>주제 질문</b> '+esc(b.q)+'</p>'+
+    '<p class="pibx"><b>집에서 이어가기</b> '+esc(IB6[b.k].p)+'</p></div>';
+}
+function ibPanelBlock(u){
+  var b=ibUnit(u); if(!b) return "";
+  return '<div class="pg-sec ibpgs"><h4><span class="n">IB</span>이 단원의 IB PYP 주제</h4>'+
+    '<p class="ibpq">'+ibBadge(u)+' <b>'+esc(b.ko)+'</b></p>'+
+    '<p class="ibpl"><b>중심 아이디어</b> '+esc(b.ci)+'</p>'+
+    '<p class="ibpl"><b>해외 POI 벤치마킹</b> '+esc(b.bp)+'</p>'+
+    '<p class="ibpl"><b>주제 질문</b> '+esc(b.q)+'</p>'+
+    '<p class="ibpl"><b>집에서 이어가기</b> '+esc(IB6[b.k].p)+'</p></div>';
+}
+function ibCount(k,g){
+  var n=0; for(var i=0;i<UNITS.length;i++){ var v=IBU[UNITS[i].id]; if(v&&v[0]===k&&(!g||UNITS[i].g===g)) n++; }
+  return n;
+}
+function ibExamples(k){
+  var first="", last="";
+  for(var i=0;i<IBG.length;i++){
+    var g=IBG[i];
+    for(var j=0;j<UNITS.length;j++){
+      var u=UNITS[j], v=IBU[u.id];
+      if(v&&v[0]===k&&u.g===g){ if(!first) first=IBLB[g]+" '"+u.t+"'"; last=IBLB[g]+" '"+u.t+"'"; break; }
+    }
+  }
+  return first?(first+(first===last?"":" → "+last)):"";
+}
+function ibMapHTML(){
+  var keys=["who","where","expr","world","org","share"], h='';
+  h+='<div class="ibmh"><div class="ibmk">2026.12 · IB PYP POI 벤치마킹</div>'+
+     '<h3>🌍 유아~초6, 글로벌 IB PYP 6대 초학문 주제로 다시 걸어 보기</h3>'+
+     '<p class="ibmnote">스위스 <b>ISL(International School of Lausanne)</b>, 싱가포르 <b>Chatsworth International School</b>, 미국 <b>Miami Beach South Pointe Elementary</b>, 호주 <b>St Michael\u2019s College</b>가 공개한 POI(2026-12 확인)에서 <b>6대 주제·중심 아이디어·탐구 라인의 구조</b>만 가져왔습니다. 단원과 중심 아이디어는 한국 교과 198단원에 맞게 새로 지었고, 학교 이름은 구조 출처 표시입니다.</p></div>';
+  h+='<div class="ibmgrid">';
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i], t=IB6[k], n=ibCount(k,"");
+    h+='<div class="ibmcard"><div class="ibmct"><span class="ibp '+k+'">'+t.en+'</span><b>'+t.ko+'</b><span class="ibmn">'+n+'단원</span></div>'+
+       '<p class="ibmd">'+esc(t.d)+'</p><p class="ibmq">주제 질문 · '+esc(t.q)+'</p><div class="ibmrow">';
+    for(var g=0;g<IBG.length;g++){
+      var c=ibCount(k,IBG[g]);
+      h+='<span class="'+(c?"on":"off")+'">'+IBLB[IBG[g]]+' <b>'+c+'</b></span>';
+    }
+    h+='</div><p class="ibmex">'+esc(ibExamples(k))+'</p><p class="ibmproj"><b>집에서</b> '+esc(t.p)+'</p></div>';
+  }
+  h+='</div>';
+  h+='<div class="ibmfoot"><button class="btn mini ink" data-act="print-ib">🖨️ IB PYP 로드맵 프린트</button>'+
+     '<span class="ibmsrc">주제별 단원 수가 다른 것은 한국 교과가 과목 중심이라서입니다. 얇은 주제(공유하기·시공간)는 카드의 <b>집에서</b> 프로젝트로 채웁니다.</span></div>';
+  return h;
+}
+function renderIbMap(){
+  var el=document.getElementById("ibMap"); if(!el) return;
+  el.innerHTML=ibMapHTML();
+}
+function ibPrint(){
+  var keys=["who","where","expr","world","org","share"], h='<div class="psheet"><div class="phead"><div><div class="pk">IB PYP POI · parent map</div>'+
+    '<h1>유아~초6 글로벌 IB PYP 6대 초학문 주제 로드맵</h1><div class="pmeta">한국 교과 198단원 × IB PYP 주제 · 2026.12</div></div></div>'+
+    '<div class="psec"><h3>주제별 단원 배치</h3><div class="pa-wrap">';
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i], t=IB6[k];
+    h+='<div class="pa-q"><b>'+t.en+' · '+t.ko+'</b> ('+ibCount(k,"")+'단원)'+
+       '<span class="pa-x">'+esc(t.d)+'</span>'+
+       '<span class="pa-f">주제 질문 · '+esc(t.q)+'</span>'+
+       '<span class="pa-f">집에서 · '+esc(t.p)+'</span></div>';
+  }
+  h+='</div></div>';
+  for(var g=0;g<IBG.length;g++){
+    h+='<div class="psec"><h3>'+IBLB[IBG[g]]+'</h3><div class="pa-wrap">';
+    for(var i2=0;i2<keys.length;i2++){
+      var k2=keys[i2], c=ibCount(k2,IBG[g]);
+      if(!c) continue;
+      h+='<div class="pa-k"><b>'+IB6[k2].ko+'</b> · '+c+'단원 — '+esc(ibExamplesGrade(k2,IBG[g]))+'</div>';
+    }
+    h+='</div></div>';
+  }
+  h+='<div class="pfoot"><div class="pfine">2026.12.15 · heartney.github.io/edu · 구조 출처: ISL(스위스)·Chatsworth(싱가포르)·Miami Beach South Pointe(미국)·St Michael\u2019s College(호주) 공개 POI</div></div></div>';
+  return h;
+}
+function ibExamplesGrade(k,g){
+  var out=[];
+  for(var j=0;j<UNITS.length&&out.length<3;j++){
+    var u=UNITS[j], v=IBU[u.id];
+    if(v&&v[0]===k&&u.g===g) out.push(u.t);
+  }
+  return out.join(" · ");
+}
 function ibOf(u){
   var A=ANS[u.id];
   if(A&&A.ib) return A.ib;
@@ -5883,6 +6045,7 @@ function parentPanel(u){
   return '<div class="pg" id="parentGuide" hidden><div class="pg-head"><h3>📘 부모용 지도책</h3>'+
     '<span class="sm">'+esc(GMAP[u.g].n)+" "+esc(SMAP[u.g+"|"+u.s].n)+' · '+u.q+'분기</span>'+
     '<button class="btn mini close" data-act="parent-close">닫기</button></div>'+
+    ibPanelBlock(u)+
     '<div class="pg-sec"><h4><span class="n">1</span>이 단원은 이렇게 이어져요</h4><div class="chain">'+
     ch.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join("")+
     '</div></div>'+
@@ -5922,7 +6085,7 @@ function kidSheet(u){
   return '<div class="psheet">'+
     '<div class="phead"><div><div class="pk">큰 배움의 나무 · step-by-step worksheet no.'+no+'</div>'+
     '<h1>'+esc(u.t)+'</h1><div class="pmeta">'+esc(g.n)+' '+esc(s.n)+' · '+u.q+'분기('+QLABEL[u.q]+') · 읽고·보고·쓰는 학습지</div></div>'+
-    '<div class="pname">이름 <u>'+esc(kid)+'</u><br>날짜 <u></u></div></div>'+
+    '<div class="pname">이름 <u>'+esc(kid)+'</u><br>날짜 <u></u></div></div>'+ibSheetLine(u)+
 
     readStep(u)+
 
@@ -5970,7 +6133,7 @@ function parentSheet(u){
   var g=GMAP[u.g], s=SMAP[u.g+"|"+u.s], ch=chainOf(u), sc=PSCRIPT[famOf(u)], kid=cfgName();
   return '<div class="psheet"><div class="phead"><div><div class="pk">parent guide · 한 장 지도</div>'+
     '<h1>'+esc(u.t)+' · 부모용 지도책</h1><div class="pmeta">'+esc(g.n)+" "+esc(s.n)+' · '+u.q+'분기('+QLABEL[u.q]+')</div></div>'+
-    '<div class="pname">아이 <u>'+esc(kid)+'</u></div></div>'+
+    '<div class="pname">아이 <u>'+esc(kid)+'</u></div></div>'+ibParentBlock(u)+
     '<div class="psec"><h3>1. 이 단원은 이렇게 이어져요</h3><div class="pchain">'+
     ch.map(function(x){return '<div><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';}).join("")+'</div></div>'+
     '<div class="psec"><h3>2. 아이가 막혔을 때 — 정답 대신 묻는 말</h3><ol class="pscript">'+
@@ -6652,6 +6815,7 @@ document.addEventListener("click",function(e){
   if(act){
     var a=act.getAttribute("data-act");
     if(a==="pay"){ var pu=UMAP[path()[2]]; if(pu) openPay(pu); return; }
+    if(a==="print-ib"){ printHtml(ibPrint()); return; }
     if(a==="coach-copy"){ copyCoach(); return; }
     if(a==="pop-close"){ hideGrowPop(); return; }
     if(a==="photo-del"){
