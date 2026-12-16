@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v7.8 2026-12-15 · IB PYP 6대 초학문 주제 배지 + 중심 아이디어 + 해외 POI 벤치마킹 + 유아~초6 로드맵 / v7.7 4대 질문 / v7 숲 성장 배지 · v6 방사형 SVG 유지 -->
+<!-- v7.9 2026-12-16 · 역경 수습 3단(망친 상황 놀이) + 단원별 핀셋 3단 공식 / v7.8 2026-12-15 · IB PYP 6대 초학문 주제 배지 + 중심 아이디어 + 해외 POI 벤치마킹 + 유아~초6 로드맵 / v7.7 4대 질문 / v7 숲 성장 배지 · v6 방사형 SVG 유지 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -1291,6 +1291,130 @@
   }
   .pv-cta .pv-fine{font-size:11px;color:var(--ink3);line-height:1.55;margin:0;text-align:center}
   .pv-cta .pv-fine b{color:var(--ink2)}
+
+  /* ---------- v7.9 · 역경 수습 3단(코너 A) + 핀셋 3단 공식(코너 B) ---------- */
+  .rz,.pin3{scroll-margin-top:104px}
+  .rz,.pin3{margin:28px 0 0;border-top:3px solid var(--ink);padding-top:14px}
+  .rz-kick{display:inline-flex;align-items:center;gap:6px;font-family:var(--title);font-weight:900;font-size:11.5px;
+    letter-spacing:.06em;color:var(--ink);background:var(--my);border:1.5px solid var(--ink);border-radius:99px;padding:3px 10px}
+  .rz h2,.pin3 h2{margin:10px 0 0;font-family:var(--title);font-weight:900;font-size:clamp(21px,5.4vw,30px);line-height:1.24;letter-spacing:-.035em;color:var(--ink)}
+  .rz-lede,.pin3-lede{margin:8px 0 0;font-size:14.5px;line-height:1.62;color:var(--ink2);max-width:60ch}
+  .rz-lede b,.pin3-lede b{color:var(--ink);background:linear-gradient(transparent 60%,var(--my) 60%)}
+  .anno{display:block;margin-top:9px;font-size:12.4px;line-height:1.55;color:var(--ink2);
+    background:#F4F1E6;border-left:3px solid var(--ink3);border-radius:0 9px 9px 0;padding:7px 10px}
+  .anno b{color:var(--ink)}
+  .rz-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:13px 0 0}
+  .rz-flow div{display:flex;align-items:center;gap:8px;background:#fff;border:1.8px solid var(--ink);border-radius:10px;
+    padding:8px 10px;font-family:var(--title);font-weight:900;font-size:13px;line-height:1.3;letter-spacing:-.01em;min-width:0}
+  .rz-flow i{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-family:var(--num);font-size:13px;font-style:normal;font-weight:700}
+  .rz-guide{margin:12px 0 0;border:2px solid var(--ink);border-radius:12px;background:#FFF8DC;
+    padding:11px 12px;font-size:13.2px;line-height:1.62;color:var(--ink2);box-shadow:3px 3px 0 rgba(27,27,27,.10)}
+  .rz-guide b{color:var(--ink)}
+  .rz-guide .glab{display:inline-block;font-family:var(--title);font-weight:900;font-size:11px;letter-spacing:.08em;
+    background:var(--ink);color:#FFF3C9;border-radius:5px;padding:2px 7px;margin-bottom:5px}
+  .scn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px;margin:14px 0 0;min-width:0}
+  .scn{appearance:none;-webkit-appearance:none;cursor:pointer;text-align:left;font-family:var(--body);color:var(--ink);
+    display:flex;flex-direction:column;gap:2px;min-width:0;background:#fff;border:2px solid var(--ink);border-radius:12px;
+    padding:9px 11px 10px;box-shadow:3px 3px 0 rgba(27,27,27,.09);transition:transform .12s ease,background .12s ease}
+  .scn:hover{transform:translateY(-1px)}
+  .scn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .scn[aria-pressed="true"]{background:#FFF7D6;box-shadow:inset 0 0 0 2px var(--ink),3px 3px 0 rgba(27,27,27,.09)}
+  .scn .n{font-family:var(--num);font-weight:700;font-size:11.5px;letter-spacing:.06em;color:var(--acc)}
+  .scn .e{font-size:19px;line-height:1.1}
+  .scn .t{font-family:var(--title);font-weight:900;font-size:13.8px;line-height:1.26;letter-spacing:-.025em}
+  .scn .k{font-size:11.5px;line-height:1.35;color:var(--ink2);margin-top:1px}
+  .scn-panel{margin:10px 0 0;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:13px 13px 12px;
+    box-shadow:4px 4px 0 rgba(27,27,27,.08);min-width:0}
+  .scn-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:2px dashed rgba(27,27,27,.24);padding-bottom:9px}
+  .scn-head h3{margin:0;font-family:var(--title);font-weight:900;font-size:17.5px;line-height:1.25;letter-spacing:-.03em}
+  .scn-head .kidq{font-size:12.2px;color:var(--ink2)}
+  .step{margin-top:12px;padding-left:11px;border-left:4px solid var(--acc)}
+  .step.s2{border-left-color:#C98A00}
+  .step.s3{border-left-color:#1F6B4B}
+  .step-t{display:flex;align-items:center;gap:7px;font-family:var(--title);font-weight:900;font-size:14.2px;line-height:1.3;letter-spacing:-.02em}
+  .step-t i{flex:0 0 auto;width:21px;height:21px;border-radius:5px;background:var(--ink);color:#fff;display:grid;place-items:center;
+    font-family:var(--num);font-size:12.5px;font-style:normal;font-weight:700}
+  .step p{margin:6px 0 0;font-size:13.6px;line-height:1.62;color:var(--ink2)}
+  .step p b{color:var(--ink)}
+  .step p:last-child{margin-bottom:0}
+  .kidnote{margin-top:8px;background:#F7F5EC;border:1.4px dashed rgba(27,27,27,.3);border-radius:9px;padding:7px 10px;
+    font-size:12.7px;line-height:1.58;color:var(--ink2)}
+  .kidnote b{color:var(--ink)}
+  .nsay{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+  @media (min-width:580px){.nsay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .nsay .col{border:1.5px solid rgba(27,27,27,.22);border-radius:10px;padding:7px 10px 8px;background:#fff;min-width:0}
+  .nsay .col.bad{background:#FFF1EF;border-color:#D2543A}
+  .nsay .col.good{background:#F1FAEB;border-color:#4B8A2B}
+  .nsay .lab{display:block;font-family:var(--title);font-weight:900;font-size:11.2px;letter-spacing:.02em;margin-bottom:3px;color:var(--ink)}
+  .nsay ul{margin:0;padding-left:15px;font-size:12.8px;line-height:1.55;color:var(--ink2)}
+  .nsay .col.good ul{list-style:none;padding-left:0}
+  .stepopen{appearance:none;-webkit-appearance:none;cursor:pointer;margin-top:9px;display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--title);font-weight:900;font-size:13px;padding:9px 13px;border-radius:9px;border:1.9px solid var(--ink);
+    background:#FFFDF3;color:var(--ink);box-shadow:2px 2px 0 rgba(27,27,27,.10)}
+  .stepopen:active{transform:translate(1px,1px);box-shadow:none}
+  .chs{display:grid;gap:6px;margin-top:9px}
+  .ch{appearance:none;-webkit-appearance:none;cursor:pointer;text-align:left;display:flex;gap:8px;align-items:flex-start;min-width:0;
+    font-family:var(--body);font-size:13.4px;line-height:1.52;color:var(--ink);background:#fff;
+    border:1.7px solid var(--ink);border-radius:10px;padding:9px 11px}
+  .ch:hover{background:#FFFDF2}
+  .ch:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .ch .tag{flex:0 0 auto;font-family:var(--num);font-weight:700;font-size:12px;width:16px;text-align:center;color:var(--ink3)}
+  .ch[data-state="good"]{background:#EAF8E0;border-color:#3F7A22}
+  .ch[data-state="mid"]{background:#FFF6D6;border-color:#B08411}
+  .ch[data-state="bad"]{background:#FDE6E2;border-color:#BD4030}
+  .chfb{margin-top:8px;border:1.7px solid;border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.6;color:var(--ink)}
+  .chfb.good{background:#EAF8E0;border-color:#3F7A22}
+  .chfb.mid{background:#FFF6D6;border-color:#B08411}
+  .chfb.bad{background:#FDE6E2;border-color:#BD4030}
+  .chfb b{font-family:var(--title);font-weight:900}
+  .chfb .next{display:block;margin-top:4px;font-size:12px;color:var(--ink2)}
+  .quote{margin:8px 0 0;border:2px solid var(--ink);border-radius:12px;background:#FFFDF4;padding:10px 12px;
+    font-family:var(--title);font-weight:900;font-size:15.5px;line-height:1.42;letter-spacing:-.03em}
+  .quote small{display:block;margin-top:4px;font-family:var(--body);font-weight:600;font-size:11.8px;letter-spacing:0;color:var(--ink3)}
+  .silent{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink2)}
+  .praise{margin-top:8px;border-left:4px solid #1F6B4B;border-radius:0 10px 10px 0;background:#F1FAEB;padding:8px 11px;
+    font-size:13.5px;line-height:1.6;color:var(--ink)}
+  .praise span{display:block;font-family:var(--title);font-weight:900;font-size:11px;letter-spacing:.06em;color:#3F7A22;margin-bottom:2px}
+  .keep{margin-top:9px;background:var(--ink);color:#FFF8E7;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;line-height:1.5}
+  .keep span{display:block;font-size:10.8px;font-weight:800;letter-spacing:.1em;color:#F4C95D;margin-bottom:2px}
+  .pin-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+  @media (min-width:840px){.pin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .pin-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:2px solid var(--ink);border-radius:14px;
+    padding:12px 13px 13px;box-shadow:4px 4px 0 rgba(27,27,27,.08)}
+  .pin-k{align-self:flex-start;font-family:var(--title);font-weight:900;font-size:11.4px;letter-spacing:.02em;color:#fff;
+    background:var(--acc);border-radius:99px;padding:3px 10px}
+  .pin-card.c2 .pin-k{background:#2C5C8C}
+  .pin-card.c3 .pin-k{background:#1F6B4B}
+  .pin-h{margin:9px 0 0;font-family:var(--title);font-weight:900;font-size:16.5px;line-height:1.32;letter-spacing:-.03em;color:var(--ink)}
+  .pin-oneline{margin:6px 0 0;font-size:12.9px;line-height:1.55;color:var(--ink2)}
+  .pin-steps{display:grid;gap:5px;margin:10px 0 0}
+  .pin-steps div{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--ink2);min-width:0}
+  .pin-steps div b{color:var(--ink)}
+  .pin-steps i{flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:1.6px solid var(--ink);display:grid;place-items:center;
+    font-family:var(--num);font-size:11px;font-style:normal;font-weight:700;color:var(--ink)}
+  .pin-ex{margin-top:10px;border:1.5px dashed rgba(27,27,27,.34);border-radius:11px;background:#F8F7F0;padding:8px 10px 9px}
+  .pin-ex .u{display:inline-block;font-family:var(--title);font-weight:900;font-size:11px;color:var(--ink2);background:#fff;
+    border:1px solid rgba(27,27,27,.24);border-radius:99px;padding:2px 8px}
+  .pin-ex p{margin:6px 0 0;font-size:12.7px;line-height:1.6;color:var(--ink2)}
+  .pin-ex p b{color:var(--ink)}
+  .pin-ask{margin-top:auto;padding-top:10px;font-size:12.9px;line-height:1.5;color:var(--ink)}
+  .pin-ask span{display:block;font-family:var(--title);font-weight:900;font-size:10.6px;letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+  .pin-ask b{font-family:var(--title);font-weight:900;font-size:13.2px;line-height:1.4;letter-spacing:-.02em}
+  .pin-note{margin:13px 0 0;font-size:12.8px;line-height:1.62;color:var(--ink2)}
+  .pin-note b{color:var(--ink)}
+  .pin-note .btn.mini{margin-top:8px;font-size:12.5px;padding:7px 11px}
+  .rz-cta{margin:16px 0 0;border:2.5px solid var(--ink);border-radius:14px;background:#FFFDF4;padding:12px;
+    box-shadow:4px 4px 0 rgba(27,27,27,.10)}
+  .rz-cta b{display:block;font-family:var(--title);font-weight:900;font-size:15.5px;line-height:1.35;letter-spacing:-.03em;color:var(--ink)}
+  .rz-cta .sub{display:block;margin-top:4px;font-size:12.8px;line-height:1.55;color:var(--ink2)}
+  .rz-cta .btns{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:10px}
+  @media (min-width:640px){.rz-cta .btns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .rz-cta .pv-open{margin:0;max-width:none;font-size:13.5px;padding:11px 12px}
+  .rz-buy{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center;
+    font-family:var(--title);font-weight:900;font-size:14px;line-height:1.25;letter-spacing:-.01em;padding:12px;
+    border-radius:11px;color:#FFFDF7;background:linear-gradient(180deg,#1F6B4B,#14513A);border:1.6px solid #14513A}
+  .rz-buy:hover,.rz-buy:focus-visible{filter:brightness(1.06);outline:none}
 </style>
 </head>
 <body>
@@ -1367,6 +1491,8 @@
         <a class="chip" href="#/b">🌱 유아 뿌리부터</a>
         <a class="chip" href="#/g1">✏️ 초1 58단원</a>
         <a class="chip" href="#/forest">🌿 내 숲 도감</a>
+        <button class="chip" type="button" data-scroll="rz" style="appearance:none;cursor:pointer">🛡️ 망친 상황 수습 놀이</button>
+        <button class="chip" type="button" data-scroll="pin3" style="appearance:none;cursor:pointer">📌 단원별 핀셋 3개</button>
       </div>
     </div>
 
@@ -1413,6 +1539,89 @@
     </div>
 
     <div class="ibmap" id="ibMap"></div>
+
+    <!-- ===== v7.9 코너 A · 엄마가 대신 치워주지 않는 연습 (역경 수습 3단) ===== -->
+    <section class="rz" id="rz" aria-labelledby="rzTitle">
+      <span class="rz-kick">🛡️ 역경 수습 훈련 · 하루 5분</span>
+      <h2 id="rzTitle">엄마가 대신 치워주지 않는 연습</h2>
+      <p class="rz-lede">아이가 <b>망친 상황</b>에서 정답을 바로 주지 않고, 스스로 수습하게 하는 3단계예요. 여기서 기르는 건 성적이 아니라 <b>20살 이후에 쓰는 힘</b>입니다.</p>
+      <span class="anno"><b>회복탄력성</b> = 망친 뒤에 다시 일어서는 힘. 시험 잘 보는 힘과는 다른 힘이고, 문제집으로는 안 늘어요. 연습으로만 늘어납니다.</span>
+      <div class="rz-flow">
+        <div><i>1</i>지금 뭐가 걸렸지?</div>
+        <div><i>2</i>수습할 방법 고르기</div>
+        <div><i>3</i>복구 칭찬 한마디</div>
+      </div>
+      <div class="rz-guide">
+        <span class="glab">부모 가이드</span>
+        <b>결과가 아니라 ‘복구 과정’을 칭찬해 주세요.</b> “잘했어”보다 “네가 ○○한 게 좋았어”가 오래 남아요. 아이가 망친 걸 스스로 고치는 동안, 엄마는 <b>5분만</b> 기다립니다. 대신 치워주는 순간 다음엔 스스로 못 합니다.
+      </div>
+      <div class="scn-grid" id="scnGrid" aria-label="망친 상황 카드 5개"></div>
+      <div class="scn-panel" id="scnPanel" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== v7.9 코너 B · 단원별 핀셋 3단 공식 ===== -->
+    <section class="pin3" id="pin3" aria-labelledby="pinTitle">
+      <span class="rz-kick">📌 한 단원 = 딱 3개</span>
+      <h2 id="pinTitle">단원별 핀셋 3단 공식</h2>
+      <p class="pin3-lede">342단원을 다 외우게 하지 않습니다. 한 단원에서 <b>제일 중요한 3개만</b> 뽑아 질문해요. 나머지는 아이가 스스로 찾습니다.</p>
+      <div class="pin-grid">
+        <article class="pin-card c1">
+          <span class="pin-k">① 논리 사고력</span>
+          <h3 class="pin-h">오답은 계산이 아니라 ‘조건 읽기’에서 나옵니다</h3>
+          <p class="pin-oneline">문제집마다 유형은 달라도, 아이가 틀리는 자리는 늘 같아요.</p>
+          <div class="pin-steps">
+            <div><i>1</i><span>구하는 것에 동그라미 — 무엇을 물었나</span></div>
+            <div><i>2</i><span>조건에 밑줄 — 숫자·‘모두’·‘더’에 표시</span></div>
+            <div><i>3</i><span>답이 말이 되는지 확인 — 13명인데 30명이면 다시</span></div>
+          </div>
+          <div class="pin-ex">
+            <span class="u">초1 수학 · 6. 덧셈과 뺄셈(3)</span>
+            <p>받아올림은 <b>10 만들기</b> 하나로 끝나요. 8+5를 13으로 외운 아이는 8+7에서 무너집니다. <b>2+8, 3+7</b> — 10이 되는 짝만 몸에 붙으면 100문제가 한 문제가 됩니다.</p>
+          </div>
+          <div class="pin-ask"><span>부모가 물을 한마디</span><b>“이 문제에서 구하는 건 뭐야? 한 문장으로 말해봐.”</b></div>
+        </article>
+        <article class="pin-card c2">
+          <span class="pin-k">② IB 핵심 개념</span>
+          <h3 class="pin-h">단원마다 원인·관점·변화, 이 셋만 물어요</h3>
+          <span class="anno"><b>IB</b> = 질문으로 개념을 파고드는 국제 교육과정. 외우기보다 “왜·누구 눈으로·어떻게 달라지나”를 묻습니다.</span>
+          <div class="pin-steps">
+            <div><i>1</i><span><b>원인</b> — 왜 이렇게 됐지?</span></div>
+            <div><i>2</i><span><b>관점</b> — 누구 눈으로 보면 다를까?</span></div>
+            <div><i>3</i><span><b>변화</b> — 전과 후가 어떻게 달라?</span></div>
+          </div>
+          <div class="pin-ex">
+            <span class="u">초1 통합 · 하루</span>
+            <p>원인: 겨울 아침은 왜 더 어두울까? / 관점: 엄마의 아침과 내 아침은 뭐가 다를까? / 변화: 여름 하루와 겨울 하루에서 달라진 것 3개</p>
+          </div>
+          <div class="pin-ask"><span>부모가 물을 한마디</span><b>“이 단원에서 네가 제일 궁금한 ‘왜’는 뭐야?”</b></div>
+        </article>
+        <article class="pin-card c3">
+          <span class="pin-k">③ 하브루타 3단</span>
+          <h3 class="pin-h">사실 → 상상 → 생활, 그리고 아이가 엄마를 가르칩니다</h3>
+          <span class="anno"><b>하브루타</b> = 둘이 짝을 이뤄 묻고 답하며 답을 스스로 만드는 공부법. 전성수 선생님이 널리 알린 3단 질문 순서를 그대로 씁니다.</span>
+          <div class="pin-steps">
+            <div><i>1</i><span><b>사실</b> — 책에 뭐라고 썼지?</span></div>
+            <div><i>2</i><span><b>상상</b> — 만약 ~라면?</span></div>
+            <div><i>3</i><span><b>생활</b> — 오늘 어디서 써먹지?</span></div>
+            <div><i>↺</i><span><b>거꾸로</b> — 아이가 문제 내고, 엄마가 답하고, 채점도 아이가</span></div>
+          </div>
+          <div class="pin-ex">
+            <span class="u">초1 국어 · 1. 글자를 만들어요</span>
+            <p>사실: ㄱ+ㅏ는? / 상상: 모음이 하나도 없다면 내 이름은 어떻게 될까? / 생활: 내 이름에서 모음만 찾아보기 / 거꾸로: 엄마에게 “ㄴ+ㅓ” 문제 내고 채점</p>
+          </div>
+          <div class="pin-ask"><span>부모가 물을 한마디</span><b>“오늘 배운 걸 엄마한테 문제로 내볼래?”</b></div>
+        </article>
+      </div>
+      <p class="pin-note">사이트의 모든 단원이 이렇게 뽑혀 있어요. 학년 → 과목 → 단원을 누르면 그 단원의 질문 4가지(사고력 · 비판적 사고 · 하브루타 · IB)가 나옵니다.<br><button class="btn mini" type="button" data-grade="g1">✏️ 초1 58단원에서 바로 해보기</button></p>
+      <div class="rz-cta">
+        <b>이 3단계, 종이 학습지로 오늘 받아보세요</b>
+        <span class="sub">초1 전 과목 58단원 1페이지 학습지 + 부모 지도책 · 68쪽 PDF · 9,900원</span>
+        <div class="btns">
+          <button class="pv-open" type="button" data-open-preview>👀 무료로 5쪽 먼저 넘겨보기</button>
+          <a class="rz-buy" data-cta="edu_pin_buy" href="https://litt.ly/heartney20" target="_blank" rel="noopener">9,900원 바로 받기 ↗</a>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- ===== 2단: 학년 → 과목 ===== -->
@@ -1427,7 +1636,7 @@
   <section class="view" id="viewForest" hidden></section>
 
   <footer>
-    <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.15<br>
+    <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.16<br>
     무료 사이트 링크는 2026-12-13 직접 접속 확인 · <a href="https://heartney.github.io/edu/" target="_blank" rel="noopener">heartney.github.io/edu</a><br>
     <a data-cta="edu_pack_footer" href="https://litt.ly/heartney20" target="_blank" rel="noopener">📚 전 단원 PDF 묶음 · 부모 지도책 (9,900원)</a></p>
   </footer>
@@ -7019,6 +7228,163 @@ window.__EDU={UNITS:UNITS,SITES:SITES,SRC:SRC,GMAP:GMAP,UMAP:UMAP,isDone:isDone,
   isFreeUnit:isFreeUnit,growInfo:growInfo,badges:FOREST_BADGES,forestStats:forestStats,openPay:openPay,coachText:coachText,streakDays:streakDays,popSnapshot:popSnapshot,showGrowPop:showGrowPop};
 })();
 
+</script>
+<script>
+/* v7.9 · 코너 A — 망친 상황 수습 시뮬레이션 (1단계 → 2단계 → 3단계 순서로 열립니다) */
+(function(){
+  "use strict";
+  var SCN=[
+    {no:"1",e:"🎒",t:"준비물을 안 챙겼어요",kid:"“혼날까 봐 무서워요”",
+     stuck:["창피한 것보다 <b>혼날까 봐 무서운 것</b>이 먼저 걸려요. 그래서 말을 못 꺼내요.",
+            "말을 꺼내면 “내가 잘못했어요”를 인정하는 것 같아서 더 망설여요."],
+     note:"아이가 우는 건 준비물이 없어서가 아니라, 엄마 얼굴을 본 순간일 때가 많아요. 여기서 한 번 봐주면 다음부터는 숨깁니다.",
+     noSay:["또?","내가 아침에 챙겨줘야지","엄마가 갖다줄게"],
+     say:"엄마는 안 갖다줄게. 대신 오늘 네가 어떻게 했는지 저녁에 들려줘.",
+     choices:[
+       {t:"엄마가 지금 학교로 갖다준다",k:"bad",f:"준비물은 해결되지만 아이는 “망하면 누가 치워준다”를 배워요. 이게 20살까지 남는 습관이에요."},
+       {t:"선생님께 직접 가서 “제가 안 챙겼어요. 내일은 두 개로 가져와도 될까요?”라고 말한다",k:"good",f:"물건을 잃는 것보다 “물어보는 힘”이 남아요. 이 한마디가 진짜 수습이에요."},
+       {t:"친구 가방에서 몰래 꺼내 쓴다",k:"bad",f:"수습이 아니라 문제를 하나 더 만드는 쪽이에요. 나중에 더 큰일이 됩니다."},
+       {t:"저녁에 “내일 아침 몇 시에 챙길지” 한 줄 정해서 붙여둔다",k:"good",f:"다음번을 바꾸는 건 이 한 줄이에요. 결과가 아니라 ‘다음’을 남기는 게 수습입니다."}],
+     q:"오늘 네가 스스로 고친 게 뭐였어?",
+     silent:"질문은 한 번만 하고, 엄마는 5분 동안 아무 말도 하지 않아요. 아이가 먼저 입을 열 때까지 기다립니다.",
+     praise:"“준비물 없이도 학교에 온 너, 그게 용기야. 대신 선생님께 말한 그 한마디가 오늘 제일 잘한 일이야.”",
+     keep:"물건을 잃어도 사람은 안 무너진다 — 다시 물어보는 힘"},
+
+    {no:"2",e:"💔",t:"친구랑 다퉈서 속상해요",kid:"“내 편이 되어줘요”",
+     stuck:["걸린 건 다툼 자체가 아니라 <b>“친구가 나를 미워하게 될까 봐”</b>예요.",
+            "동시에 “내가 맞는데 왜 나만 참아야 하지”라는 억울함이 같이 있어요."],
+     note:"아이는 해결책보다 ‘내 편’을 먼저 확인받고 싶어 해요. 편이 되어주되 판결은 하지 마세요. 판결하면 다음부터 말을 안 합니다.",
+     noSay:["너도 잘못했잖아","먼저 그 애한테 사과해","엄마가 그 애 엄마한테 말할게"],
+     say:"네 얘기 들으니까 속상했겠다. 엄마는 네 편이야. 어떻게 할지는 네가 정해.",
+     choices:[
+       {t:"엄마가 그 친구 부모님께 직접 연락한다",k:"bad",f:"아이 싸움은 아이 것으로 남아야 해요. 어른이 들어오면 아이는 ‘내가 푸는 법’을 못 배워요."},
+       {t:"아이가 “그때 나는 ○○해서 속상했어”를 한 문장으로 말해본다",k:"good",f:"감정을 말로 바꾸는 게 첫 수습이에요. 말로 바꾸면 머리로 생각할 수 있게 됩니다."},
+       {t:"“계속 놀기 / 거리 두기 / 내가 먼저 말 걸기” 중에 아이가 고른다",k:"good",f:"선택지를 주면 아이가 자기 일로 느껴요. 엄마가 고르면 엄마 일이 됩니다."},
+       {t:"그날은 아무 말 없이 넘어간다",k:"mid",f:"그날은 그냥 넘어가도 괜찮아요. 대신 다음 날 한 번 더 물어봐 주세요. 안 물으면 그냥 잊혀요."}],
+     q:"네가 그 애한테 바라는 게 뭐야? 그걸 그 애도 알까?",
+     silent:"아이가 말하는 동안 끊지 마세요. “그래서?”를 5분 뒤에 한 번만 물어봅니다.",
+     praise:"“속상한 걸 속상하다고 말한 너, 그게 제일 어려운 거야. 그 말 들으니까 엄마도 마음이 놓였어.”",
+     keep:"갈등에서 도망치지 않고 ‘내가 원하는 것’을 말하는 힘"},
+
+    {no:"3",e:"🪙",t:"용돈을 하루 만에 다 썼어요",kid:"“들킬까 봐 말을 못 해요”",
+     stuck:["아이는 이미 자기가 망쳤다는 걸 알아요. 걸린 건 <b>“들킬까 봐”</b>예요.",
+            "그래서 남은 6일 계획보다 “엄마한테 어떻게 말하지”가 더 무서워요."],
+     note:"혼내면 다음부터 돈 이야기를 숨겨요. 돈을 숨기는 아이는 20살에도 카드값을 숨깁니다.",
+     noSay:["그래서 내가 아껴 쓰라고 했지","이번만 특별히 줄게","돈 없으면 그냥 참아"],
+     say:"다 쓴 건 괜찮아. 대신 남은 6일을 어떻게 보낼지 같이 종이에 적어보자.",
+     choices:[
+       {t:"모자란 만큼 엄마가 더 준다",k:"bad",f:"돈은 다시 생긴다는 걸 배워요. 다음 달에도 하루 만에 다 씁니다."},
+       {t:"남은 기간에 ‘안 사는 것’ 목록을 적어 벽에 붙인다",k:"good",f:"계획을 눈에 보이게 만드는 게 진짜 수습이에요. 머릿속 계획은 3일을 못 갑니다."},
+       {t:"집안일 중 하나를 골라 정해진 값에 하고, 그 돈으로 메꾼다",k:"good",f:"빌린 돈이 아니라 ‘내가 만든 돈’으로 메꾸는 경험이에요. 이게 제일 오래 남습니다."},
+       {t:"아무것도 안 하고 다음 용돈 날을 기다린다",k:"mid",f:"모자란 6일이 가장 좋은 선생님이에요. 단, 끼니는 굶기지 마세요."}],
+     q:"다시 그날 아침으로 돌아가면, 뭘 안 샀을 것 같아?",
+     silent:"아이 답이 “몰라”여도 괜찮아요. 5분 뒤에 “그럼 제일 아까운 건 뭐였어?” 한 번만 더 물어보세요.",
+     praise:"“다 쓴 걸 숨기지 않고 말한 것, 그게 어른이 하는 일이야.”",
+     keep:"돈이 없을 때 무너지지 않고 ‘다음 계획’을 세우는 힘"},
+
+    {no:"4",e:"📐",t:"어려운 문제를 틀려서 화가 나요",kid:"“나는 왜 이것도 못하지”",
+     stuck:["틀린 문제가 걸린 게 아니에요. <b>“나는 왜 이것도 못하지”</b>라는 생각이 걸려 있어요.",
+            "그래서 화가 나요. 문제가 아니라 나 자신한테요."],
+     note:"이때 답을 알려주면 문제는 풀리지만, ‘나는 못한다’는 기억은 그대로 남아요.",
+     noSay:["이게 왜 어려워?","엄마가 풀어줄게","다음엔 잘하면 되지"],
+     say:"안 풀려도 괜찮아. 어디까지 알겠는지 같이 찾아보자.",
+     choices:[
+       {t:"답부터 알려준다",k:"bad",f:"문제는 풀리지만 ‘막혔던 기억’이 지워져요. 다음에 또 막히면 또 무너집니다."},
+       {t:"“어디까지는 알겠어?”를 묻고 그 앞까지 다시 짚는다",k:"good",f:"막힌 지점을 찾는 게 진짜 실력이에요. 시험장에서 답을 알려줄 사람은 없어요."},
+       {t:"종이를 반으로 나눠 ‘아는 것 / 모르는 것’을 적는다",k:"good",f:"모른다고 말할 수 있으면 혼자서도 공부할 수 있어요. 이게 자기주도학습의 시작입니다."},
+       {t:"10분 쉬고 다시 온다",k:"mid",f:"화를 식히는 시간도 실력이에요. 단, 덮어버리면 안 되고 꼭 돌아와야 해요."}],
+     q:"틀리기 전에, 네 머릿속에서 무슨 일이 있었던 것 같아?",
+     silent:"“몰라”가 나오면 “그럼 어디서부터 헷갈렸어?”로 한 번만 바꿔 물어보세요. 5분은 그대로 기다립니다.",
+     praise:"“안 풀렸는데 덮지 않고 다시 본 너, 그게 공부야.”",
+     keep:"모르는 것을 모른다고 말하고, 막힌 곳을 스스로 찾는 힘"},
+
+    {no:"5",e:"⏰",t:"약속 시간에 늦었어요",kid:"“혼날 것 같아서 더 급해요”",
+     stuck:["늦은 게 걸린 게 아니라 <b>“혼날 것 같아서”</b> 급해요.",
+            "급하면 신발을 못 찾고, 그러면 더 늦어요."],
+     note:"엄마가 대신 챙기면 ‘시간은 원래 늦을 수 있는 것’이 돼요. 늦은 걸 인정하는 연습이 먼저입니다.",
+     noSay:["빨리빨리!","엄마가 신발 챙길게","선생님한테는 엄마가 말할게"],
+     say:"늦었어. 그런데 늦었다고 말하는 게 더 중요해. 한마디 해보자.",
+     choices:[
+       {t:"엄마가 차로 데려다준다",k:"bad",f:"오늘은 괜찮아도 ‘늦으면 누가 해결해 준다’가 남아요. 다음에도 늦습니다."},
+       {t:"도착해서 “늦어서 미안해요”를 아이가 직접 말한다",k:"good",f:"늦은 것보다 안 말하는 게 더 나빠요. 먼저 말하는 사람이 신뢰를 얻습니다."},
+       {t:"“다음엔 몇 시에 나설래?”를 정하고 알람을 아이가 맞춘다",k:"good",f:"시간을 자기 것으로 만드는 연습이에요. 엄마 알람은 엄마 것이에요."},
+       {t:"아무 말 없이 조용히 들어간다",k:"bad",f:"‘숨기면 넘어간다’를 배워요. 이건 학교에서도, 회사에서도 그대로 갑니다."}],
+     q:"오늘 아침에 딱 하나만 바꾼다면, 뭐를 바꿀래?",
+     silent:"아이가 답할 때까지 기다리고, 답이 나오면 “그거 내일 해볼래?” 한 번만 물어보세요.",
+     praise:"“늦은 것보다, 늦었다고 먼저 말한 네가 더 어른이야.”",
+     keep:"실수를 감추지 않고 먼저 말하는 사람이 신뢰를 얻는다"}
+  ];
+
+  var grid=document.getElementById("scnGrid"), panel=document.getElementById("scnPanel");
+  if(!grid||!panel) return;
+  var cur=0, o2={}, o3={}, pick={};
+
+  function fbLab(k){
+    return k==="good"?"✅ 이게 수습이에요.":(k==="bad"?"⚠️ 이건 수습이 아니에요.":"🟡 반은 맞아요.");
+  }
+  function cards(){
+    grid.innerHTML=SCN.map(function(s,i){
+      return '<button class="scn" type="button" data-scn="'+i+'" aria-pressed="'+(i===cur?'true':'false')+'" aria-controls="scnPanel">'+
+        '<span class="n">상황 '+s.no+'</span><span class="e" aria-hidden="true">'+s.e+'</span>'+
+        '<span class="t">'+s.t+'</span><span class="k">'+s.kid+'</span></button>';
+    }).join("");
+  }
+  function draw(){
+    var s=SCN[cur], pi=(pick[cur]===undefined?null:pick[cur]);
+    var show2=!!o2[cur], show3=(!!o3[cur])||(pi!==null);
+    var h='<div class="scn-head"><h3>'+s.e+' '+s.t+'</h3><span class="kidq">아이 속마음 — '+s.kid+'</span></div>';
+    h+='<div class="step s1"><div class="step-t"><i>1</i>지금 뭐가 걸렸지?</div>'+
+      s.stuck.map(function(x){ return '<p>· '+x+'</p>'; }).join("")+
+      '<div class="kidnote"><b>부모 메모</b> — '+s.note+'</div>'+
+      '<div class="nsay"><div class="col bad"><span class="lab">✕ 하면 안 되는 말</span><ul>'+
+      s.noSay.map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ul></div>'+
+      '<div class="col good"><span class="lab">✓ 대신 이 한마디</span><ul><li>'+s.say+'</li></ul></div></div></div>';
+    h+='<div class="step s2"><div class="step-t"><i>2</i>수습할 방법 골라보기</div>';
+    if(!show2){
+      h+='<p>아이가 먼저 고르게 하고, 고른 다음에 이유를 같이 읽어 보세요.</p>'+
+         '<button class="stepopen" type="button" data-open="2">방법 '+s.choices.length+'개 펼치기 ▾</button>';
+    }else{
+      h+='<div class="chs">'+s.choices.map(function(c,j){
+        var st=(pi===j)?' data-state="'+c.k+'"':'';
+        return '<button class="ch" type="button" data-pick="'+j+'"'+st+'><span class="tag">'+String.fromCharCode(65+j)+'</span><span>'+c.t+'</span></button>';
+      }).join("")+'</div>';
+      if(pi!==null){
+        h+='<div class="chfb '+s.choices[pi].k+'"><b>'+fbLab(s.choices[pi].k)+'</b> '+s.choices[pi].f+
+           (show3?'<span class="next">↓ 3단계가 열렸어요. 엄마의 질문 하나만 던져 보세요.</span>':'')+'</div>';
+      }
+    }
+    h+='</div>';
+    h+='<div class="step s3"><div class="step-t"><i>3</i>엄마의 5분 침묵 질문 &amp; 복구 칭찬</div>';
+    if(!show3){
+      h+='<p>2단계에서 방법을 하나 고르면 이 단계가 열려요. 급하면 지금 열어도 됩니다.</p>'+
+         '<button class="stepopen" type="button" data-open="3">3단계 열기 ▾</button>';
+    }else{
+      h+='<div class="quote">“'+s.q+'”<small>이 질문 하나만. 5분은 엄마가 먼저 침묵합니다.</small></div>'+
+         '<p class="silent">'+s.silent+'</p>'+
+         '<div class="praise"><span>복구 칭찬 한마디</span>'+s.praise+'</div>'+
+         '<div class="keep"><span>20살에 남는 것</span>'+s.keep+'</div>';
+    }
+    h+='</div>';
+    panel.innerHTML=h;
+  }
+  grid.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-scn]"):null; if(!b) return;
+    var i=parseInt(b.getAttribute("data-scn"),10); if(isNaN(i)) return;
+    cur=i; cards(); draw();
+  });
+  panel.addEventListener("click",function(e){
+    var o=e.target.closest?e.target.closest("[data-open]"):null;
+    if(o){ var n=o.getAttribute("data-open"); if(n==="2") o2[cur]=true; else if(n==="3") o3[cur]=true; draw(); return; }
+    var p=e.target.closest?e.target.closest("[data-pick]"):null;
+    if(p){ var j=parseInt(p.getAttribute("data-pick"),10); if(isNaN(j)) return; pick[cur]=j; o3[cur]=true; draw(); }
+  });
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-scroll]"):null; if(!b) return;
+    var el=document.getElementById(b.getAttribute("data-scroll"));
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:"smooth",block:"start"}); }
+  });
+  cards(); draw();
+})();
 </script>
 <!-- CTA 클릭 계측: 링크의 UTM은 고정값, 클릭 수만 무료 카운터로 기록(실패해도 이동에 영향 없음) -->
 <script>
