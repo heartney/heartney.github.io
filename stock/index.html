@@ -9,17 +9,17 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png?v=3">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=3">
-<meta name="description" content="'지금 사라'던 채널, 따라했으면 얼마 남았을까. 공개 영상 발언을 그날 종가에 기록하고 실제 지수와 채점한 성적표입니다.">
+<meta name="description" content="공개 방송에서 밝힌 시장 방향과 그 뒤 실제 지수 마감치를 나란히 놓고 방향만 단순 대조한 참고 기록입니다. 투자 권유나 특정인에 대한 평가·비방 목적이 아닙니다.">
 <meta name="author" content="하트니">
 <link rel="canonical" href="https://heartney.github.io/stock/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="하트니 생활·재테크 도구 연구소">
 <meta property="og:title" content="유튜버 시장뷰 성적표">
-<meta property="og:description" content="'지금 사라'던 채널, 따라했으면 얼마 남았을까. 공개 영상 발언을 그날 종가에 기록하고 실제 지수와 채점한 성적표입니다.">
+<meta property="og:description" content="공개 방송에서 밝힌 시장 방향과 그 뒤 실제 지수 마감치를 나란히 놓고 방향만 단순 대조한 참고 기록입니다. 투자 권유나 특정인에 대한 평가·비방 목적이 아닙니다.">
 <meta property="og:url" content="https://heartney.github.io/stock/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="유튜버 시장뷰 성적표">
-<meta name="twitter:description" content="'지금 사라'던 채널, 따라했으면 얼마 남았을까. 공개 영상 발언을 그날 종가에 기록하고 실제 지수와 채점한 성적표입니다.">
+<meta name="twitter:description" content="공개 방송에서 밝힌 시장 방향과 그 뒤 실제 지수 마감치를 나란히 놓고 방향만 단순 대조한 참고 기록입니다. 투자 권유나 특정인에 대한 평가·비방 목적이 아닙니다.">
 <style>
   :root{
     --paper:#FBF9F2;
@@ -301,6 +301,38 @@
   }
   .empty{padding:26px 10px;text-align:center;color:var(--ink-faint);font-size:12.5px}
 
+  /* ---------- 산정 기준 · 고지 ---------- */
+  .notice{
+    margin:12px 0 0;padding:10px 12px;border:1px dashed var(--rule-2);border-radius:3px;
+    background:var(--paper-2);font-size:11.5px;line-height:1.6;color:var(--ink-soft);
+  }
+  .notice b{color:var(--ink)}
+  .basisbox{
+    margin:10px 0 0;padding:12px 13px;border:1px solid var(--rule-2);border-radius:3px;
+    background:var(--card);box-shadow:var(--shadow);
+  }
+  .basisbox h2{
+    font-family:var(--font-title);font-weight:400;font-size:14px;margin:0 0 7px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .basisbox h2 em{font-style:normal;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-faint)}
+  .basisbox ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+  .basisbox li{display:flex;gap:7px;font-size:11.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
+  .basisbox li .k{
+    flex:none;min-width:52px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;
+    color:var(--ink);border:1px solid var(--rule);border-radius:3px;background:var(--paper-2);
+    padding:1px 5px;height:17px;line-height:15px;text-align:center;
+  }
+  .basisbox li b{color:var(--ink);font-weight:700}
+  .card-basis{
+    margin:0 0 8px;padding:6px 8px;border:1px dashed var(--rule);border-radius:3px;
+    background:var(--paper-2);font-size:10.5px;line-height:1.55;color:var(--ink-soft);word-break:keep-all;
+  }
+  .card-basis b{color:var(--ink);font-weight:700}
+  .card-basis .mono{font-family:var(--font-mono);font-size:10px}
+  .rebut{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:var(--ink-faint)}
+  .rebut a{color:var(--blue);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--blue) 35%, transparent)}
+
   /* ---------- 거시경제 뷰로 넘기는 한 줄 링크 ---------- */
   .xref{
     display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0 0;
@@ -333,10 +365,22 @@
       <span style="flex:0 0 auto">· 공개 무료 영상 · 투자 권유 아님</span>
     </div>
     <h1>유튜버<br><span class="mark">시장뷰 성적표</span></h1>
-    <p class="sub">"지금 사라"던 채널, 따라했으면 <b>얼마 남았을까?</b> 공개 영상 발언을 그날 종가에 기록하고, 실제 지수와 채점합니다.</p>
+    <p class="sub">공개 방송에서 밝힌 <b>시장 방향</b>과 그 뒤 <b>실제 지수 마감치</b>를 같은 표에 놓고 방향만 단순 대조했습니다. 누가 맞았는지를 논하기보다, 말과 숫자를 나란히 두고 직접 보시라는 기록입니다.</p>
 
     <div class="strip" id="market"></div>
     <div class="headline" id="headline"></div>
+
+    <p class="notice">※ 본 자료는 공개 방송 발언과 시장 마감 수치를 단순 대조한 참고용 데이터이며, 투자 권유나 특정인에 대한 평가·비방 목적이 아닙니다.</p>
+
+    <section class="basisbox" aria-label="산정 기준">
+      <h2>산정 기준 <em>METHOD</em></h2>
+      <ul>
+        <li><span class="k">발언일</span><span>공개 영상이 게시된 날짜·영상 내 발언 시각(각 카드에 표기). 비공개·멤버십 전용 영상은 다루지 않습니다.</span></li>
+        <li><span class="k">기준</span><span><b>기준가</b>는 발언일 직전 거래일 종가, <b>판정가</b>는 최근 거래일(<span id="basisAsOf">2026-12-15</span>) 종가입니다. 코스피·코스닥 15:30, 나스닥 미국장 종가, 비트코인 UTC 일봉 기준.</span></li>
+        <li><span class="k">방식</span><span>발언을 <b>강세·약세·관측 유보</b>로 분류한 뒤, 지수 등락 <b>방향만</b> 단순 대조합니다. 종목·비중·목표가 추천은 다루지 않습니다.</span></li>
+        <li><span class="k">출처</span><span>각 카드의 <b>원본 보기</b> 링크(공개 영상·공개 발언 기록 사이트)와 하단 출처 목록.</span></li>
+      </ul>
+    </section>
 
     <a class="xref" href="https://heartney.github.io/macro/?utm_source=heartney_web&utm_medium=internal&amp;utm_campaign=stock_to_macro&utm_content=stock_header_link">
       <span>🌐</span>
@@ -350,7 +394,7 @@
   <section class="sec">
     <div class="sec-h">
       <h2>한눈에 랭킹</h2>
-      <span class="note" id="boardnote">1,000만 원 추종 기준</span>
+      <span class="note" id="boardnote">1,000만 원 단순 환산 · 참고</span>
     </div>
     <div class="board" id="board"></div>
   </section>
@@ -363,14 +407,15 @@
     <div id="timeline"></div>
   </section>
 
-  <section class="method">
+  <section class="method" id="method">
     <h3>이 성적표를 읽는 법</h3>
     <ol>
       <li><b>기준가</b>는 발언 시점의 직전 거래일 종가, <b>판정가</b>는 가장 최근 거래일 종가입니다. (코스피·코스닥 15:30, 나스닥은 미국장 종가, 비트코인은 UTC 일봉)</li>
-      <li><b>따라했으면 수익률</b> — 강세면 매수 후 보유, 약세면 현금 보유로 손실을 피한 몫, 관망은 0%로 계산합니다. 1,000만 원 기준 손익을 함께 표시합니다.</li>
-      <li><b>채점</b>은 방향만 봅니다. 강세인데 올랐으면 적중, 약세인데 내렸으면 적중. 발언이 아직 채점 전이면 '대기'로 남깁니다.</li>
+      <li><b>방향 환산</b> — 강세로 분류된 발언은 지수 상승분, 약세로 분류된 발언은 지수 하락분을 부호만 바꿔 놓은 값입니다. 1,000만 원을 곱해 크기를 가늘적으로 보여줄 뿐, 실제 매매·추종 수익률이 아닙니다.</li>
+      <li><b>대조</b>는 방향만 봅니다. 강세인데 지수가 올랐으면 ‘일치’, 내렸으면 ‘불일치’로 적습니다. 발언이 아직 지나지 않았거나 기준가만 있으면 ‘대기’로 남깁니다.</li>
       <li>채널의 모든 발언이 아니라 <b>공개 영상에 남은 방향성 발언 중 확인 가능한 것</b>만 담았습니다. 표본이 적어 순위는 참고용입니다.</li>
       <li>멤버십·유료 전용 영상은 수집하지 않습니다. 영상 제목·자막 인용은 원본 링크로 확인할 수 있습니다.</li>
+      <li>발언은 <b>공개된 방송·영상의 원문 그대로</b> 옮겼습니다. 조건이 붙은 발언은 조건과 함께 읽어야 합니다.</li>
     </ol>
     <div class="srcs">
       <a href="https://www.yna.co.kr/view/AKR20261215140300008" target="_blank" rel="noopener">연합뉴스 12/15 마감</a>
@@ -380,8 +425,10 @@
       <a href="https://www.bok.or.kr/" target="_blank" rel="noopener">한국은행 금융시장 지표</a>
     </div>
     <p class="disc">
-      <b>고지.</b> 본 성적표는 공개 무료 영상과 실제 시장 지표를 비교한 데이터 기록이며 투자 권유가 아닙니다. 인용된 발언은 해당 채널의 견해이고, 조건이 붙은 발언은 조건과 함께 읽어야 합니다. 과거의 적중이 미래를 보장하지 않습니다.
+      ※ 본 자료는 공개 방송 발언과 시장 마감 수치를 단순 대조한 참고용 데이터이며, 투자 권유나 특정인에 대한 평가·비방 목적이 아닙니다.<br>
+      인용된 발언은 해당 채널·발언자의 견해이고, 이 페이지는 그 견해에 대한 판단을 하지 않습니다. 과거의 흐름이 미래를 보장하지 않습니다. 이 페이지에는 매수·매도·종목권유 문구가 없으며, 매매 판단의 근거로 쓰실 수 없습니다.
     </p>
+    <p class="rebut">발언자·관계자께서 인용 내용의 정정이나 반론을 요청하시면 사실 확인 후 해당 카드에 함께 표기하거나 상단에 고지합니다. 요청·정정: <a href="mailto:doraemon028@naver.com">doraemon028@naver.com</a></p>
   </section>
 </div>
 
@@ -390,7 +437,7 @@
     <a class="btn ghost" href="https://www.threads.com/@heartney20" target="_blank" rel="noopener">스레드에서 보기</a>
     <a class="btn" href="https://heartney20.tistory.com" target="_blank" rel="noopener">전체 기록 보기</a>
   </div>
-  <span class="fine">매일 아침 8시 갱신 · 공개 영상 vs 실제 지수 · 투자 권유 아님</span>
+  <span class="fine">매일 아침 8시 갱신 · 공개 방송 발언 vs 시장 마감치 단순 대조 · 투자 권유 아님</span>
 </div>
 
 <!-- ===== DATA BLOCK: 08:00 루틴이 이 JSON만 교체하면 화면이 갱신됩니다 ===== -->
@@ -736,7 +783,7 @@
       "base": null,
       "base_date": "2026-12-11",
       "now": null,
-      "source": "인플루스탠스 (섹터 발언 · 지수 채점 대상 아님)",
+      "source": "인플루스탠스 (섹터 발언 · 지수 대조 대상 아님)",
       "url": "https://influstance.co.kr/people/park-byeongchang/"
     },
     {
@@ -919,6 +966,7 @@
 
   // ---- header ----
   document.getElementById('asof').textContent = data.as_of_label + ' 기준';
+  var basEl = document.getElementById('basisAsOf'); if (basEl) basEl.textContent = data.as_of;
 
   var mk = document.getElementById('market');
   mk.innerHTML = data.market.map(function(m){
@@ -939,10 +987,9 @@
   var dtxt = data.as_of.slice(5).replace('-', '/') + ' 코스피 ' +
     (dchg > 0 ? '+' : '−') + Math.abs(dchg).toFixed(2) + '% ' + (dchg > 0 ? '반등' : '하락') + ' 마감';
   document.getElementById('headline').innerHTML =
-    '<div class="k">이번 주 채점 결과</div>' +
-    '<p>강세 콜 ' + bulls.length + '건 중 적중 <em>' + bullHit + '건</em>. ' +
-    dtxt + '. 가장 잘한 채널은 <em>' + best.who + ' ' + pct(best.avg, 1) + '</em>, ' +
-    '가장 아픈 곳은 <em>' + worst.who + ' ' + pct(worst.avg, 1) + '</em>.</p>';
+    '<div class="k">이번 주 방향 대조 결과</div>' +
+    '<p>강세로 분류된 발언 ' + bulls.length + '건 중 지수도 상승한 경우 <em>' + bullHit + '건</em>. ' +
+    dtxt + '. 방향 환산 값이 가장 높은 채널은 <em>' + best.who + ' ' + pct(best.avg, 1) + '</em>, 가장 낮은 채널은 <em>' + worst.who + ' ' + pct(worst.avg, 1) + '</em>입니다. 지수 등락을 방향으로만 대조한 값이고, 매매 추천이 아닙니다.</p>';
 
   // ---- tabs ----
   var assets = ['전체'];
@@ -994,7 +1041,7 @@
     });
     var board = document.getElementById('board');
     if (!rows.length){
-      board.innerHTML = '<div class="empty">이 자산군의 채점 기록이 아직 없습니다.</div>';
+      board.innerHTML = '<div class="empty">이 자산군의 대조 기록이 아직 없습니다.</div>';
     } else {
       board.innerHTML = rows.map(function(ch, i){
         var cls = ch.avg > 0 ? 'pos' : (ch.avg < 0 ? 'neg' : '');
@@ -1019,11 +1066,11 @@
           '</div>' +
           '<div class="num">' +
             '<div class="big ' + cls + '">' + sign + Math.abs(ch.avg*100).toFixed(1) + '%</div>' +
-            '<div class="won">1,000만 원 → ' + (ch.won > 0 ? '+' : (ch.won < 0 ? '−' : '')) + (Math.abs(ch.won)/10000).toFixed(1) + '만 원</div>' +
+            '<div class="won">1,000만 원 단순 환산(참고) ' + (ch.won > 0 ? '+' : (ch.won < 0 ? '−' : '')) + (Math.abs(ch.won)/10000).toFixed(1) + '만 원</div>' +
             '<div class="squares">' + sqs + '</div>' +
           '</div>' +
           '<div class="rowfoot">' +
-            '<div class="rate">적중 <b>' + ch.hits + '/' + ch.scored + '</b>' + (ch.pending ? ' · 대기 ' + ch.pending : '') +
+            '<div class="rate">방향 일치 <b>' + ch.hits + '/' + ch.scored + '</b>' + (ch.pending ? ' · 대기 ' + ch.pending : '') +
               ' · ' + Math.round(ch.rate*100) + '%</div>' +
             '<div class="chart">' + spark(tk, fd, 190, 26, chartColor) + '</div>' +
           '</div>' +
@@ -1044,24 +1091,27 @@
         '<div class="t">' + ch.who + ' <span>' + ch.name + '</span></div></div>';
       calls.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
       calls.forEach(function(c){
-        var stampTxt = c.verdict === 'hit' ? '적중' : (c.verdict === 'miss' ? '빗나감' : '대기');
+        var stampTxt = c.verdict === 'hit' ? '일치' : (c.verdict === 'miss' ? '불일치' : '대기');
+        var basisLine = '<p class="card-basis">산정 기준 — 발언 <b>' + c.date + (c.ts ? ' ' + c.ts : '') + '</b> 공개 · 기준 ' +
+          (c.base_date ? '<b>' + c.ticker + ' ' + c.base_date + ' 종가 ' + sq(c.base) + '</b>' : '<b>' + c.ticker + ' (섹터 발언 · 지수 대조 대상 아님)</b>') +
+          ' → 판정 <b>' + (c.now != null ? c.ticker + ' ' + data.as_of + ' 종가 ' + sq(c.now) : data.as_of + ' · 대기') + '</b> · 방향만 단순 대조</p>';
         var figs;
         if (c.base == null){
           figs = '<div class="fig"><div class="k">기준</div><div class="v">—</div></div>' +
                  '<div class="fig"><div class="k">현재</div><div class="v">—</div></div>' +
                  '<div class="fig"><div class="k">변동</div><div class="v">—</div></div>' +
-                 '<div class="fig"><div class="k">따라했으면</div><div class="v r">—</div></div>';
+                 '<div class="fig"><div class="k">방향 환산</div><div class="v r">—</div></div>';
         } else if (c.now == null){
           figs = '<div class="fig"><div class="k">기준 ' + c.base_date.slice(5) + '</div><div class="v">' + sq(c.base) + '</div></div>' +
-                 '<div class="fig"><div class="k">판정</div><div class="v">미채점</div></div>' +
+                 '<div class="fig"><div class="k">판정</div><div class="v">대기</div></div>' +
                  '<div class="fig"><div class="k">방향</div><div class="v">' + c.stance + '</div></div>' +
-                 '<div class="fig"><div class="k">따라했으면</div><div class="v r">—</div></div>';
+                 '<div class="fig"><div class="k">방향 환산</div><div class="v r">—</div></div>';
         } else {
           var move = (c.now - c.base) / c.base;
           figs = '<div class="fig"><div class="k">기준 ' + c.base_date.slice(5) + '</div><div class="v">' + sq(c.base) + '</div></div>' +
                  '<div class="fig"><div class="k">' + data.as_of.slice(5) + '</div><div class="v">' + sq(c.now) + '</div></div>' +
                  '<div class="fig"><div class="k">지수 변동</div><div class="v ' + (move >= 0 ? 'up' : 'down') + '">' + pct(move) + '</div></div>' +
-                 '<div class="fig"><div class="k">따라했으면</div><div class="v r ' + (c.result >= 0 ? 'up' : 'down') + '">' + pct(c.result) + '</div></div>';
+                 '<div class="fig"><div class="k">방향 환산</div><div class="v r ' + (c.result >= 0 ? 'up' : 'down') + '">' + pct(c.result) + '</div></div>';
         }
         var chartColor = c.verdict === 'hit' ? 'var(--hit)' : (c.verdict === 'miss' ? 'var(--miss)' : 'var(--ink-faint)');
         html += '<article class="card v-' + c.verdict + '">' +
@@ -1072,6 +1122,7 @@
           '</div>' +
           '<h3 class="ttl">' + c.title + '</h3>' +
           '<blockquote>“' + c.quote + '”<span class="ts">' + c.ts + '</span></blockquote>' +
+          basisLine +
           (c.base != null && c.now != null ? '<div class="chartbox">' + spark(c.ticker, c.base_date, 320, 58, chartColor) + '</div>' : '') +
           '<div class="figs">' + figs + '</div>' +
           '<div class="src">출처 ' + c.source + ' · <a href="' + c.url + '" target="_blank" rel="noopener">원본 보기</a></div>' +
@@ -1081,7 +1132,7 @@
     });
     tl.innerHTML = html || '<div class="empty">이 자산군의 발언 기록이 아직 없습니다.</div>';
 
-    document.getElementById('boardnote').textContent = '1,000만 원 추종 기준 · 채점 ' +
+    document.getElementById('boardnote').textContent = '1,000만 원 단순 환산 · 대조 ' +
       data.calls.filter(function(c){ return c.verdict !== 'pending'; }).length + '건';
   }
 

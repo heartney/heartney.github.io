@@ -410,6 +410,36 @@
   .fix:hover .go svg{transform:translateX(3px)}
   .fix-note{margin:1px 2px 0;font-size:9px;line-height:1.4;color:var(--on-desk-soft);text-align:center}
 
+  /* ---------- 결과 바로 아래 단 하나의 CTA (흰 바탕 · 고대비) ---------- */
+  .cta1{
+    background:#FFF;border:2px solid #16241F;border-radius:16px;padding:14px 14px 13px;
+    box-shadow:0 10px 24px rgba(22,36,31,.12);
+  }
+  .cta1 .c1-reason{
+    margin:0 0 10px;display:flex;gap:6px;align-items:flex-start;
+    font-size:12.5px;font-weight:700;line-height:1.5;color:#16241F;word-break:keep-all;
+  }
+  .cta1 .c1-reason .n{
+    flex:none;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+    color:#FFF;background:#D9482B;border-radius:4px;padding:2px 5px;margin-top:1px;line-height:1.3;
+  }
+  .cta1 .c1-btn{
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    text-decoration:none;background:#16241F;color:#FFF;border-radius:12px;
+    padding:14px 12px;font-size:14px;font-weight:900;line-height:1.35;letter-spacing:-.02em;
+    text-align:center;word-break:keep-all;overflow-wrap:anywhere;
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .cta1 .c1-btn:active{transform:translateY(1px)}
+  .cta1 .c1-btn:hover{box-shadow:0 12px 26px rgba(22,36,31,.22)}
+  .cta1 .c1-sub{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:#6B7A71;text-align:center;word-break:keep-all}
+  @media (max-width:430px){
+    .cta1{padding:12px 11px 11px}
+    .cta1 .c1-reason{font-size:12px}
+    .cta1 .c1-btn{font-size:13px;padding:13px 10px;gap:3px;letter-spacing:-.01em}
+    .cta1 .c1-sub{font-size:10px}
+  }
+
   /* ---------- basis ---------- */
   details.basis{
     border-radius:14px;border:1px solid rgba(255,255,255,.12);
@@ -458,9 +488,6 @@
     .page{padding:26px 26px calc(48px + env(safe-area-inset-bottom))}
     .layout{grid-template-columns:minmax(0,338px) minmax(0,1fr);gap:22px;align-items:start}
     .col-input{position:sticky;top:22px}
-    .col-result .fixes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .col-result .fix-head,.col-result .fix-note{grid-column:1/-1}
-    .col-result .fix h3{font-size:15px}
     .receipt{max-width:none}
     h1{font-size:52px}
   }
@@ -471,13 +498,13 @@
     .col-result{
       display:grid;
       grid-template-columns:minmax(0,1fr) 344px;
-      grid-template-areas:"result receipt" "alert receipt" "fixes fixes" "basis basis";
+      grid-template-areas:"result receipt" "alert receipt" "cta receipt" "basis basis";
       gap:16px 18px;align-items:start;
     }
     .col-result .result{grid-area:result}
     .col-result .alert{grid-area:alert}
+    .col-result .cta1{grid-area:cta}
     .col-result .receipt{grid-area:receipt;max-width:none}
-    .col-result .fixes{grid-area:fixes}
     .col-result details.basis{grid-area:basis}
   }
   @media (min-width:880px) and (max-width:1120px){
@@ -727,6 +754,13 @@
     <div class="ye-coach" id="yeCoach"></div>
   </section>
 
+  <!-- 결과 바로 아래 단 하나의 CTA -->
+  <section class="cta1" aria-label="절세 키트 바로 받기">
+    <p class="c1-reason"><span class="n">TIP</span><span>12월 31일 전 마지막 점검, 내 통장·카드·세금 일정을 1장 표로 관리하세요.</span></p>
+    <a class="c1-btn" data-cta="tax_kit_littly_ye" href="https://litt.ly/heartney20" target="_blank" rel="noopener">👉 2027 현금흐름 &amp; 절세 체크리스트 키트 바로 받기 (리틀리)</a>
+    <p class="c1-sub">14,900원 · 결제 후 바로 내려받기 (엑셀·구글시트 + 사용 가이드)</p>
+  </section>
+
   <section class="ye-card">
     <div class="ye-sec-head">
       <span class="ye-sec-no">02</span>
@@ -751,13 +785,6 @@
     </ol>
     <p class="src">근거: 조세특례제한법 제126조의2와 같은 법 시행령 제121조의2(2026년 귀속), 국세청 연말정산 안내. 이 계산기는 참고용이며 확정 세액이 아닙니다.</p>
   </details>
-
-  <section class="ye-cta">
-    <h3>신고 순서까지 정리한 표가 필요하면</h3>
-    <p>계산은 무료로 끝내고, 12월에 뭘 먼저 손대야 하는지는 순서표로 보세요.</p>
-    <a href="https://www.postype.com/@heartney20/post/23858408" target="_blank" rel="noopener">2027 현금흐름·절세 관리 키트 <span class="p">14,900원</span></a>
-    <a href="https://heartney.github.io/edu/" target="_blank" rel="noopener">초1 58단원 생각 통장 워크북 <span class="p">9,900원</span></a>
-  </section>
 
   <p class="ye-foot">만든 사람 <b>하트니</b> · 문의 doraemon028@naver.com<br>광고·수수료 없이 직접 만든 무료 계산기입니다.</p>
 </div>
@@ -1057,6 +1084,13 @@
         <p id="alertTxt">지금 안 챙기면 2027년 신고 때 그대로 날아갑니다.</p>
       </div>
 
+      <!-- 결과 바로 아래 단 하나의 CTA -->
+      <section class="cta1" aria-label="절세 키트 바로 받기">
+        <p class="c1-reason"><span class="n">TIP</span><span>12월 31일 전 마지막 점검, 내 통장·카드·세금 일정을 1장 표로 관리하세요.</span></p>
+        <a class="c1-btn" data-cta="tax_kit_littly_biz" href="https://litt.ly/heartney20" target="_blank" rel="noopener">👉 2027 현금흐름 &amp; 절세 체크리스트 키트 바로 받기 (리틀리)</a>
+        <p class="c1-sub">14,900원 · 결제 후 바로 내려받기 (엑셀·구글시트 + 사용 가이드)</p>
+      </section>
+
       <section class="receipt" id="receipt" aria-label="월 누수 영수증">
         <div class="rc-head">
           <p class="rc-title">세금누수영수증</p>
@@ -1079,33 +1113,6 @@
         <p class="rc-note">* 2026년 세법 상수와 입력값으로 낸 참고용 추정치입니다.</p>
         <div class="barcode"></div>
         <div class="bc-num" id="bcNum">2027 0000 0313</div>
-      </section>
-
-      <section class="fixes">
-        <div class="fix-head"><span class="sec-no">02</span><h2>이 누수를 막는 방법</h2></div>
-
-        <a class="fix primary" data-cta="tax_kit_primary" href="https://www.postype.com/@heartney20/post/23858408?utm_source=heartney_web&utm_medium=cta&utm_campaign=tax_leak_kit&utm_content=result_kit_primary" target="_blank" rel="noopener">
-          <div class="fix-top">
-            <span class="tag">바로 적용</span>
-            <span class="price num">14,900<span>원</span></span>
-          </div>
-          <h3>2027 현금흐름 · 세금 관리 키트</h3>
-          <p>엑셀 5시트 + 가이드. 부가세·종소세 적립액까지 자동 계산.</p>
-          <span class="go">키트 받으러 가기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 5.5 6.5 6.5-6.5 6.5"/></svg>
-          </span>
-        </a>
-
-        <a class="fix ghost" data-cta="tax_kmong_ghost" href="https://kmong.com/@%ED%95%98%ED%8A%B8%EB%8B%88%EC%9E%90%EB%8F%99%ED%99%94%EC%97%B0%EA%B5%AC%EC%86%8C?utm_source=heartney_web&utm_medium=cta&utm_campaign=kmong_automation&utm_content=result_kmong_ghost" target="_blank" rel="noopener">
-          <div class="fix-top">
-            <span class="tag">맞춤 제작</span>
-          </div>
-          <h3>내 업종에 맞춰 자동화 구축</h3>
-          <p>주문·정산·리포트 요약까지, 쓰는 시트 그대로 자동화.</p>
-          <span class="go">크몽에서 상담하기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 5.5 6.5 6.5-6.5 6.5"/></svg>
-          </span>
-        </a>
       </section>
 
       <details class="basis">
