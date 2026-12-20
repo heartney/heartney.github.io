@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v8.0 2026-12-20 · 탐구 노트 3코너(한자·어휘 열쇠 · 하브루타·머스크 독서 탐구 노트 · 문해력 도서 지도) + 무료 꿀사이트 29곳(번호·과목 아이콘·나이 배지 타일) · 3단 계단(기초 육하원칙 → 하브루타 → Astra Nova) / v7.9 2026-12-16 · 역경 수습 3단(망친 상황 놀이) + 단원별 핀셋 3단 공식 -->
+<!-- v8.1 2026-12-20 · 첫 화면 마스터 페이지(시작 허브): 1줄 선언 + 4대 길(오늘의 추천 1단원 · 어휘·독서 탐구 · 무료 꿀사이트 29곳 · 전체 커리큘럼 지도) / v8.0 2026-12-20 · 탐구 노트 3코너(한자·어휘 열쇠 · 하브루타·머스크 독서 탐구 노트 · 문해력 도서 지도) + 무료 꿀사이트 29곳(번호·과목 아이콘·나이 배지 타일) · 3단 계단(기초 육하원칙 → 하브루타 → Astra Nova) / v7.9 2026-12-16 · 역경 수습 3단(망친 상황 놀이) + 단원별 핀셋 3단 공식 -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -594,12 +594,18 @@
   }
   @media (min-width:1000px){
     #viewTree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);column-gap:26px;align-items:start}
-    #viewTree .hero{grid-column:1;grid-row:1;position:sticky;top:112px;padding-top:34px}
+    #viewTree .master-wrap{grid-column:1;grid-row:1/5;align-self:stretch;min-width:0}
+    #viewTree .master{position:sticky;top:108px;padding-top:24px}
     #viewTree .tree-stage{grid-column:2;grid-row:1;margin:0 auto;width:100%}
-    #viewTree .grow-card{grid-column:2;grid-row:2;margin-top:14px}
-    #viewTree .legend{grid-column:2;grid-row:3;margin-top:10px}
-    #viewTree .below-tree{grid-column:1/3;grid-row:4}
-    #viewTree .ibmap{grid-column:2;grid-row:5;margin-top:18px}
+    #viewTree .tree-cap{grid-column:2;grid-row:2;margin-top:8px}
+    #viewTree .grow-card{grid-column:2;grid-row:3;margin:12px auto 0;width:100%;max-width:640px}
+    #viewTree .legend{grid-column:2;grid-row:4;margin-top:10px}
+    #viewTree .mz-extra{grid-column:1/3;grid-row:5;margin-top:20px}
+    #viewTree .below-tree{grid-column:1/3;grid-row:6}
+    #viewTree .mz-more{grid-column:1/3;grid-row:7;margin-top:12px}
+    #viewTree .ibmap{grid-column:1/3;grid-row:8;width:100%;max-width:920px;margin:22px auto 4px}
+    #viewTree .rz{grid-column:1/3;grid-row:9;width:100%;max-width:920px;margin:28px auto 0}
+    #viewTree .pin3{grid-column:1/3;grid-row:10;width:100%;max-width:920px;margin:30px auto 0}
   }
   @media (min-width:980px){
     .tree-stage{max-width:700px}
@@ -1419,8 +1425,6 @@
     border-radius:11px;color:#FFFDF7;background:linear-gradient(180deg,#1F6B4B,#14513A);border:1.6px solid #14513A}
   .rz-buy:hover,.rz-buy:focus-visible{filter:brightness(1.06);outline:none}
   @media (min-width:1000px){
-    #viewTree .rz{grid-column:2;grid-row:6;margin-top:26px}
-    #viewTree .pin3{grid-column:2;grid-row:7;margin-top:30px}
     #viewTree .scn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   /* ---------- v8.0 · 탐구 노트 (① 어휘 열쇠 ② 독서 탐구 노트 ③ 문해력 도서 지도) ---------- */
@@ -1709,6 +1713,64 @@
   .qw6 span:nth-child(1){background:#FFE9DE}.qw6 span:nth-child(2){background:#FFF3C9}.qw6 span:nth-child(3){background:#E4F4EC}
   .qw6 span:nth-child(4){background:#E8EEFB}.qw6 span:nth-child(5){background:#F3E9FB}.qw6 span:nth-child(6){background:#F6F2E6}
 
+  /* ---------- v8.1 · 마스터 페이지(시작 허브) ---------- */
+  .master{padding:14px 0 2px;min-width:0}
+  .m-h1{font-family:var(--title);font-weight:900;font-size:clamp(24px,6.3vw,34px);line-height:1.2;letter-spacing:-.025em;margin:0;word-break:keep-all}
+  .m-sub{margin:7px 0 0;font-family:var(--hand);font-weight:600;font-size:12.8px;line-height:1.45;color:var(--ink2)}
+  .m-sub b{color:var(--ink);font-weight:800}
+  .m-paths{display:grid;gap:9px;margin:12px 0 0;max-width:560px}
+  .mpath{
+    appearance:none;-webkit-appearance:none;position:relative;display:flex;align-items:center;gap:10px;
+    width:100%;min-height:76px;padding:11px 12px;text-align:left;text-decoration:none;cursor:pointer;
+    font-family:inherit;color:var(--ink);background:var(--white);
+    border:2.2px solid var(--ink);border-radius:15px 10px 16px 11px;
+    box-shadow:3px 3px 0 rgba(27,27,27,.10);
+    transition:transform .13s ease,box-shadow .13s ease;
+  }
+  .mpath:hover,.mpath:focus-visible{transform:translateY(-2px);box-shadow:5px 6px 0 rgba(27,27,27,.15);outline:none}
+  .mpath:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(27,27,27,.10)}
+  .mpath .mp-no{
+    flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;
+    background:var(--ink);color:#FFFDF6;border-radius:10px 7px 11px 8px;
+    font-family:var(--num);font-weight:700;font-size:19px;line-height:1
+  }
+  .mpath .mp-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .mpath .mp-t{font-family:var(--title);font-weight:900;font-size:clamp(16px,4.35vw,18px);line-height:1.27;letter-spacing:-.025em;word-break:keep-all}
+  .mpath .mp-s{font-family:var(--hand);font-weight:600;font-size:12.4px;line-height:1.42;color:var(--ink2);word-break:keep-all}
+  .mpath .mp-go{flex:0 0 auto;font-family:var(--num);font-weight:600;font-size:21px;line-height:1;color:var(--ink);opacity:.55}
+  .mpath.m1{background:linear-gradient(135deg,#FFFDF2,#FFF1C4)}
+  .mpath.m2{background:linear-gradient(135deg,#FFFFFF,#E8F5FE)}
+  .mpath.m3{background:linear-gradient(135deg,#FFFFFF,#FFEFEA)}
+  .mpath.m4{background:linear-gradient(135deg,#FFFFFF,#EDF7E2)}
+  html[data-tier="high"] .mpath{border-width:1.5px;border-radius:8px;box-shadow:none}
+
+  .mz-extra{display:grid;gap:10px;width:100%;max-width:780px;margin:16px auto 0;min-width:0}
+  .mz-extra .mz-buy{display:grid;gap:10px;min-width:0}
+  .mz-extra .hero-pack{margin:0;max-width:none}
+  .mz-extra .pv-open{margin:0;max-width:none}
+  .mz-extra .stats{margin:0}
+  @media (min-width:760px){ .mz-extra .mz-buy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+
+  .mz-more{width:100%;max-width:920px;margin:14px auto 0;min-width:0;
+    background:linear-gradient(180deg,#FFFDF7,#FBF5E6);
+    border:1.5px solid rgba(58,47,33,.42);border-radius:15px 10px 16px 11px;
+    box-shadow:0 5px 14px rgba(92,68,34,.08)}
+  .mz-more>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 10px;cursor:pointer;padding:10px 14px 11px;
+    font-family:var(--hand);font-weight:600;font-size:12.6px;line-height:1.4;color:var(--ink2)}
+  .mz-more>summary::-webkit-details-marker{display:none}
+  .mz-more>summary b{grid-column:1;grid-row:1;font-family:var(--title);font-weight:900;font-size:14.5px;color:var(--ink);letter-spacing:-.02em}
+  .mz-more>summary>span:not(.mzm-go){grid-column:1/3;grid-row:2;min-width:0}
+  .mz-more>summary .mzm-go{grid-column:2;grid-row:1;justify-self:end;font-family:var(--hand);font-weight:700;font-size:12px;color:var(--ink);white-space:nowrap}
+  .mz-more>summary .mzm-go i{display:inline-block;font-style:normal;margin-left:3px;transition:transform .18s ease}
+  .mz-more[open]>summary .mzm-go i{transform:rotate(180deg)}
+  .mz-more-body{padding:4px 14px 14px;border-top:1.5px dashed rgba(58,47,33,.22)}
+  .mz-old-t{font-family:var(--title);font-weight:900;font-size:clamp(20px,4.6vw,26px);line-height:1.2;letter-spacing:-.02em;margin:12px 0 6px}
+  .mz-more-body .hero-links{margin-top:11px}
+
+  .tree-stage{scroll-margin-top:104px}
+  @keyframes mzFlash{0%{box-shadow:0 0 0 0 rgba(228,87,46,0)}22%{box-shadow:0 0 0 6px rgba(228,87,46,.38)}100%{box-shadow:0 0 0 0 rgba(228,87,46,0)}}
+  .tree-stage.mz-flash{border-radius:16px;animation:mzFlash 1.4s ease}
+
 </style>
 </head>
 <body>
@@ -1766,34 +1828,37 @@
 
   <!-- ===== 1단: 큰 나무 ===== -->
   <section class="view" id="viewTree">
-    <div class="hero">
-      <div class="kicker"><i></i>2026.12 · sketch note no.1</div>
-      <h1>큰 배움의 나무,<br><span class="hl">1페이지 생각 통장</span></h1>
-      <p class="lede">뿌리(유아)에서 초1~6, 중등·고등까지 <b>나무를 타고 내려가면</b> 단원 하나가 나옵니다.
-        단원마다 딱 한 페이지 — 지문·그림·연습·질문까지, 끝낸 만큼 나무에 <b>열매</b>가 달려요.</p>
-      <div class="stats" id="treeStats"></div>
-      <a class="hero-pack" data-cta="edu_pack_hero" href="https://litt.ly/heartney20" target="_blank" rel="noopener">
-        <span class="hp-ico" aria-hidden="true">📚</span>
-        <span class="hp-tx"><b>초1 전 과목 58단원 + 부모 지도책 한 권</b><span>PDF 묶음으로 받기 · 단원당 약 170원</span></span>
-        <span class="hp-price">9,900원</span>
-        <span class="hp-go" aria-hidden="true">↗</span>
-      </a>
-      <button class="pv-open" type="button" data-open-preview>
-        <span>👀 무료로 5쪽 먼저 넘겨보기<span class="pv-open-sub">표지 · 사용법 · 목차 · 부모 지도 · 실제 학습지 1장</span></span>
-      </button>
-      <div class="hero-links">
-        <a class="chip lab-chip" href="#/lab/vocab">🔑 한자·어휘 열쇠 18</a>
-        <a class="chip lab-chip" href="#/lab/read">📖 독서 탐구 노트</a>
-        <a class="chip lab-chip" href="#/lab/books">📚 문해력 도서 지도</a>
-        <a class="chip" href="#/free">🎁 무료 꿀사이트 29곳</a>
-        <a class="chip" href="#/b">🌱 유아 뿌리부터</a>
-        <a class="chip" href="#/g1">✏️ 초1 58단원</a>
-        <a class="chip" href="#/forest">🌿 내 숲 도감</a>
-        <button class="chip" type="button" data-scroll="rz" style="appearance:none;cursor:pointer">🛡️ 망친 상황 수습 놀이</button>
-        <button class="chip" type="button" data-scroll="pin3" style="appearance:none;cursor:pointer">📌 단원별 핀셋 3개</button>
-      </div>
+    <!-- v8.1 · 마스터 페이지(시작 허브): 첫 화면에는 1줄 선언 + 4개 길만 -->
+    <div class="master-wrap">
+    <div class="master" id="master">
+      <h1 class="m-h1">오늘 아이와 딱 10분,<br><span class="hl">어디부터 시작할까요?</span></h1>
+      <p class="m-sub">처음이면 <b>1번</b>부터. 하나만 골라 누르면 바로 열려요.</p>
+      <nav class="m-paths" aria-label="시작 길 4개">
+        <a class="mpath m1" id="mpToday" href="#/g1/kor/g1-kor-02">
+          <span class="mp-no" aria-hidden="true">1</span>
+          <span class="mp-tx"><b class="mp-t">🎒 오늘의 추천 1단원 바로 시작</b><span class="mp-s" id="mpTodaySub">예비초1·초1 · 국어 「1. 글자를 만들어요」</span></span>
+          <span class="mp-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpath m2" href="#/lab">
+          <span class="mp-no" aria-hidden="true">2</span>
+          <span class="mp-tx"><b class="mp-t">🔑 어휘 · 독서 10분 탐구</b><span class="mp-s">한자 어휘 18개 · 독서 노트 · 도서 지도 45권</span></span>
+          <span class="mp-go" aria-hidden="true">→</span>
+        </a>
+        <a class="mpath m3" href="#/free">
+          <span class="mp-no" aria-hidden="true">3</span>
+          <span class="mp-tx"><b class="mp-t">🎁 초·중·고 무료 꿀사이트 29곳</b><span class="mp-s">직접 접속해 확인한 29곳 · 나이별로 골라 보기</span></span>
+          <span class="mp-go" aria-hidden="true">→</span>
+        </a>
+        <button class="mpath m4" type="button" data-scroll="treeStage" aria-controls="treeStage">
+          <span class="mp-no" aria-hidden="true">4</span>
+          <span class="mp-tx"><b class="mp-t">🌳 전체 커리큘럼 지도 <br>(유아~고등 342단원)</b><span class="mp-s">아래 큰 나무에서 학년을 눌러 시작해요</span></span>
+          <span class="mp-go" aria-hidden="true">↓</span>
+        </button>
+      </nav>
+    </div>
     </div>
 
+    <!-- ===== 4번 길 목적지: 기존 큰 나무(학년 선택 지도) ===== -->
     <div class="tree-stage" id="treeStage">
       <img class="tree-photo" id="treePhoto" alt="수채화와 펜선으로 그린 큰 배움의 나무 — 뿌리에서 여섯 가지, 그리고 넓은 나뭇잎 수관" width="900" height="1200" decoding="async">
 
@@ -1822,6 +1887,22 @@
       <span><i></i>빈 열매 = 아직 남은 페이지</span>
     </div>
 
+    <!-- 학부모 보조: 학습지 묶음 · 무료 5쪽 미리보기 · 오늘 현황 (첫 화면에서는 내림) -->
+    <div class="mz-extra">
+      <div class="mz-buy">
+        <a class="hero-pack" data-cta="edu_pack_hero" href="https://litt.ly/heartney20" target="_blank" rel="noopener">
+          <span class="hp-ico" aria-hidden="true">📚</span>
+          <span class="hp-tx"><b>초1 전 과목 58단원 + 부모 지도책 한 권</b><span>PDF 묶음으로 받기 · 단원당 약 170원</span></span>
+          <span class="hp-price">9,900원</span>
+          <span class="hp-go" aria-hidden="true">↗</span>
+        </a>
+        <button class="pv-open" type="button" data-open-preview>
+          <span>👀 무료로 5쪽 먼저 넘겨보기<span class="pv-open-sub">표지 · 사용법 · 목차 · 부모 지도 · 실제 학습지 1장</span></span>
+        </button>
+      </div>
+      <div class="stats" id="treeStats"></div>
+    </div>
+
     <div class="below-tree">
       <div class="grade-note" style="margin-top:12px">
         <b>이렇게 쓰세요.</b> ① 학년 고르기 → ② 과목 고르기 → ③ 분기·단원 고르기 → ④ 한 페이지를 공책에 풀고 사진·한 줄 남기고 도장 찍기.
@@ -1835,6 +1916,27 @@
         <div class="cfg-note" id="cfgNote">기본 500P · 편의점 포인트처럼 아이와 이름을 정해 보세요.</div>
       </div>
     </div>
+
+    <!-- 처음 온 부모용 소개 + 예전 첫 화면의 칩 모음 (접어 둠) -->
+    <details class="mz-more" id="mzMore">
+      <summary><b>🌱 처음 오신 분께</b><span>배움의 나무 소개 · 더 많은 길 모아보기</span><span class="mzm-go" aria-hidden="true">더 보기 <i>▾</i></span></summary>
+      <div class="mz-more-body">
+        <h2 class="mz-old-t">큰 배움의 나무, <span class="hl">1페이지 생각 통장</span></h2>
+        <p class="lede">뿌리(유아)에서 초1~6, 중등·고등까지 <b>나무를 타고 내려가면</b> 단원 하나가 나옵니다.
+          단원마다 딱 한 페이지 — 지문·그림·연습·질문까지, 끝낸 만큼 나무에 <b>열매</b>가 달려요.</p>
+        <div class="hero-links">
+          <a class="chip lab-chip" href="#/lab/vocab">🔑 한자·어휘 열쇠 18</a>
+          <a class="chip lab-chip" href="#/lab/read">📖 독서 탐구 노트</a>
+          <a class="chip lab-chip" href="#/lab/books">📚 문해력 도서 지도</a>
+          <a class="chip" href="#/free">🎁 무료 꿀사이트 29곳</a>
+          <a class="chip" href="#/b">🌱 유아 뿌리부터</a>
+          <a class="chip" href="#/g1">✏️ 초1 58단원</a>
+          <a class="chip" href="#/forest">🌿 내 숲 도감</a>
+          <button class="chip" type="button" data-scroll="rz" style="appearance:none;cursor:pointer">🛡️ 망친 상황 수습 놀이</button>
+          <button class="chip" type="button" data-scroll="pin3" style="appearance:none;cursor:pointer">📌 단원별 핀셋 3개</button>
+        </div>
+      </div>
+    </details>
 
     <div class="ibmap" id="ibMap"></div>
 
@@ -5278,6 +5380,31 @@ function afterRender(el){
   curWires=run;
 }
 
+/* ---------- v8.1 · 마스터 페이지 '오늘의 추천 1단원': 예비초1·초1 대표 무료 단원을 순서대로, 아직 안 끝낸 첫 단원 (모두 끝냈으면 날짜별 순환) ---------- */
+var TODAY_PICKS=[
+  ["g1-kor-02","예비초1·초1 · 국어 「1. 글자를 만들어요」"],
+  ["g1-mat-01","예비초1·초1 · 수학 「1. 9까지의 수」"],
+  ["g1-eng-02","예비초1·초1 · 영어 「Hello, 인사 말하기」"],
+  ["g1-int-01","예비초1·초1 · 통합교과 「학교」"],
+  ["g1-eco-01","예비초1·초1 · 어린이 경제 「돈이란 무엇일까」"],
+  ["g1-start-01","예비초1·초1 · 어린이 창업 「우리 반 불편한 것 찾기」"],
+  ["g1-ib-01","예비초1·초1 · IB 탐구 「탐구 질문 만들기」"]
+];
+function paintTodayPick(){
+  var a=document.getElementById("mpToday"), sub=document.getElementById("mpTodaySub");
+  if(!a||!TODAY_PICKS.length) return;
+  var n=TODAY_PICKS.length, pick=null;
+  for(var i=0;i<n;i++){ var c=TODAY_PICKS[i]; if(UMAP[c[0]] && !isDone(c[0])){ pick=c; break; } }
+  if(!pick){
+    var now=new Date(), day=Math.floor((now.getTime()-now.getTimezoneOffset()*60000)/86400000);
+    pick=TODAY_PICKS[((day%n)+n)%n];
+  }
+  var u=UMAP[pick[0]]; if(!u) return;
+  a.setAttribute("href","#/"+u.g+"/"+u.s+"/"+u.id);
+  if(sub) sub.textContent=pick[1];
+  a.setAttribute("aria-label","오늘의 추천 1단원 바로 시작: "+pick[1]);
+}
+
 /* ---------- 1단: 나무 ---------- */
 function tierOf(gk){
   if(!gk) return "kids";
@@ -5292,6 +5419,7 @@ function renderTree(){
   showOnly(viewTree); backBtn.hidden=true; setTier("");
   crumbs.innerHTML='<span class="now">큰 배움의 나무</span>';
   setTabs("tree");
+  paintTodayPick();
   var ph=document.getElementById("treePhoto");
   if(ph && !ph.getAttribute("data-loaded")){
     ph.src=(typeof TREE_BG!=="undefined"&&TREE_BG)?TREE_BG:"tree-bg.webp";
@@ -7711,8 +7839,11 @@ window.__EDU={UNITS:UNITS,SITES:SITES,SRC:SRC,GMAP:GMAP,UMAP:UMAP,isDone:isDone,
   });
   document.addEventListener("click",function(e){
     var b=e.target.closest?e.target.closest("[data-scroll]"):null; if(!b) return;
-    var el=document.getElementById(b.getAttribute("data-scroll"));
-    if(el){ e.preventDefault(); el.scrollIntoView({behavior:"smooth",block:"start"}); }
+    var sid=b.getAttribute("data-scroll");
+    var el=document.getElementById(sid);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:"smooth",block:"start"});
+      if(sid==="treeStage"){ el.classList.remove("mz-flash"); void el.offsetWidth; el.classList.add("mz-flash"); setTimeout(function(){ el.classList.remove("mz-flash"); },1500); }
+    }
   });
   cards(); draw();
 })();
