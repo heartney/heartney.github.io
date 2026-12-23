@@ -410,34 +410,31 @@
   .fix:hover .go svg{transform:translateX(3px)}
   .fix-note{margin:1px 2px 0;font-size:9px;line-height:1.4;color:var(--on-desk-soft);text-align:center}
 
-  /* ---------- 결과 바로 아래 단 하나의 CTA (흰 바탕 · 고대비) ---------- */
+  /* ---------- v2 · 결과 바로 아래 단 하나의 CTA (빨강 강조 박스, 2026-12-23) ---------- */
+  .maker-note{margin:2px 4px 0;text-align:center;font-size:13px;line-height:1.55;font-weight:600;color:#5A6B62;word-break:keep-all}
+  body[data-mode="biz"] .maker-note{color:var(--on-desk-soft)}
+  body[data-mode="biz"] .maker-note b{color:var(--on-desk)}
+  .maker-note b{color:#16241F;font-weight:800}
   .cta1{
-    background:#FFF;border:2px solid #16241F;border-radius:16px;padding:14px 14px 13px;
-    box-shadow:0 10px 24px rgba(22,36,31,.12);
+    background:#FEF2F2;border:2px solid #DC2626;border-radius:14px;padding:22px 18px 20px;
+    box-shadow:0 10px 24px rgba(220,38,38,.10);text-align:center;
   }
-  .cta1 .c1-reason{
-    margin:0 0 10px;display:flex;gap:6px;align-items:flex-start;
-    font-size:12.5px;font-weight:700;line-height:1.5;color:#16241F;word-break:keep-all;
-  }
-  .cta1 .c1-reason .n{
-    flex:none;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
-    color:#FFF;background:#D9482B;border-radius:4px;padding:2px 5px;margin-top:1px;line-height:1.3;
-  }
+  .cta1 .c1-badge{display:inline-block;margin:0 0 8px;font-size:12.5px;font-weight:800;color:#B91C1C;letter-spacing:-.01em}
+  .cta1 .c1-title{margin:0 0 8px;font-size:clamp(19px,5vw,22px);line-height:1.3;font-weight:900;letter-spacing:-.03em;color:#111827;word-break:keep-all;text-wrap:balance}
+  .cta1 .c1-desc{margin:0 0 16px;font-size:14px;line-height:1.55;color:#4B5563;font-weight:600;word-break:keep-all}
   .cta1 .c1-btn{
     display:flex;align-items:center;justify-content:center;gap:5px;
-    text-decoration:none;background:#16241F;color:#FFF;border-radius:12px;
-    padding:14px 12px;font-size:14px;font-weight:900;line-height:1.35;letter-spacing:-.02em;
+    text-decoration:none;background:#DC2626;color:#FFF;border:2px solid #B91C1C;border-radius:10px;
+    min-height:56px;padding:15px 14px;font-size:clamp(14px,4vw,16px);font-weight:900;line-height:1.35;letter-spacing:-.02em;
     text-align:center;word-break:keep-all;overflow-wrap:anywhere;
-    transition:transform .16s ease,box-shadow .16s ease;
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
   }
-  .cta1 .c1-btn:active{transform:translateY(1px)}
-  .cta1 .c1-btn:hover{box-shadow:0 12px 26px rgba(22,36,31,.22)}
-  .cta1 .c1-sub{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:#6B7A71;text-align:center;word-break:keep-all}
+  .cta1 .c1-btn:active{transform:translateY(1px);background:#B91C1C}
+  .cta1 .c1-btn:hover{box-shadow:0 12px 26px rgba(220,38,38,.26)}
+  .cta1 .c1-sub{margin:9px 0 0;font-size:12px;line-height:1.5;color:#4B5563;font-weight:600;text-align:center;word-break:keep-all}
   @media (max-width:430px){
-    .cta1{padding:12px 11px 11px}
-    .cta1 .c1-reason{font-size:12px}
-    .cta1 .c1-btn{font-size:13px;padding:13px 10px;gap:3px;letter-spacing:-.01em}
-    .cta1 .c1-sub{font-size:10px}
+    .cta1{padding:20px 14px 18px}
+    .cta1 .c1-btn{font-size:15px;padding:14px 10px;gap:3px;letter-spacing:-.015em}
   }
 
   /* ---------- basis ---------- */
@@ -603,32 +600,35 @@
   .ye-chips button[aria-pressed="true"]{background:#16241F;border-color:#16241F;color:#FFF}
 
   /* ---------- result ---------- */
-  .ye-result{background:#16241F;color:#F3EFE2;border-radius:20px;padding:20px 17px;margin-bottom:14px}
-  .ye-result .cap{font-size:11.5px;font-weight:700;color:#9CB0A4;letter-spacing:.02em}
-  .ye-result .big{font-size:40px;font-weight:900;letter-spacing:-.045em;line-height:1.08;margin:6px 0 4px;color:#FFD37A}
-  .ye-result .big small{font-size:19px;font-weight:800;margin-left:2px;vertical-align:2px}
-  .ye-result .big-note{font-size:11.5px;color:#B9C7BE;font-weight:600}
-  .ye-metrics{margin-top:16px;border-top:1px solid rgba(255,255,255,.13);padding-top:12px;display:grid;gap:9px}
+  /* 흰 바탕 · 놓치는 환급금 숫자를 빨강으로 크게 (다 챙기면 초록으로 바뀜) */
+  .ye-result{background:#FFF;color:#16241F;border:2px solid #FCA5A5;border-radius:20px;padding:20px 17px;margin-bottom:14px;box-shadow:0 10px 26px rgba(220,38,38,.10)}
+  .ye-result.is-ok{border-color:#6EE7B7;box-shadow:0 10px 26px rgba(5,150,105,.10)}
+  .ye-result .cap{font-size:12.5px;font-weight:800;color:#B91C1C;letter-spacing:-.01em}
+  .ye-result .big{font-size:46px;font-weight:900;letter-spacing:-.045em;line-height:1.08;margin:6px 0 4px;color:#DC2626}
+  .ye-result .big small{font-size:20px;font-weight:800;margin-left:2px;vertical-align:2px}
+  .ye-result.is-ok .big,.ye-result.is-ok .big small{color:#059669}
+  .ye-result .big-note{font-size:12px;color:#475569;font-weight:600}
+  .ye-metrics{margin-top:16px;border-top:1px solid #F1E4E4;padding-top:12px;display:grid;gap:9px}
   .ye-metric{display:flex;align-items:baseline;gap:8px;font-size:12.5px}
-  .ye-metric .k{color:#B9C7BE;font-weight:600}
-  .ye-metric .d{color:#6E8479;font-size:10.5px;font-weight:600}
-  .ye-metric .v{margin-left:auto;font-weight:900;font-size:15px;color:#FFF}
-  .ye-metric.total .k{color:#F3EFE2;font-weight:800}
-  .ye-metric.total .v{color:#FFD37A;font-size:17px}
+  .ye-metric .k{color:#475569;font-weight:600}
+  .ye-metric .d{color:#94A3B8;font-size:10.5px;font-weight:600}
+  .ye-metric .v{margin-left:auto;font-weight:900;font-size:15px;color:#0F172A}
+  .ye-metric.total .k{color:#0F172A;font-weight:800}
+  .ye-metric.total .v{color:#059669;font-size:17px}
 
-  .ye-bar{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin:12px 0 7px}
-  .ye-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#107A57,#3FBF8C);border-radius:99px;transition:width .25s ease}
-  .ye-bar i.miss{background:linear-gradient(90deg,#B5381F,#E06A46)}
-  .ye-bar .tick{position:absolute;top:0;bottom:0;width:2px;background:#FFD37A;left:25%;opacity:.9}
-  .ye-bar-cap{display:flex;justify-content:space-between;font-size:10.5px;color:#9CB0A4;font-weight:600}
+  .ye-bar{position:relative;height:14px;border-radius:99px;background:#F1E9E9;overflow:hidden;margin:12px 0 7px}
+  .ye-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#059669,#34D399);border-radius:99px;transition:width .25s ease}
+  .ye-bar i.miss{background:linear-gradient(90deg,#B91C1C,#EF4444)}
+  .ye-bar .tick{position:absolute;top:0;bottom:0;width:2px;background:#DC2626;left:25%;opacity:.9}
+  .ye-bar-cap{display:flex;justify-content:space-between;font-size:10.5px;color:#64748B;font-weight:600}
 
   .ye-coach{display:grid;gap:9px;margin-top:14px}
   .ye-coach .co{
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:11px 12px;
+    background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:11px 12px;
   }
-  .ye-coach .co b{display:block;font-size:12.5px;font-weight:800;color:#FFF;margin-bottom:3px}
-  .ye-coach .co p{margin:0;font-size:11.5px;line-height:1.6;color:#C6D2CA;font-weight:500}
-  .ye-coach .co p em{font-style:normal;color:#FFD37A;font-weight:800}
+  .ye-coach .co b{display:block;font-size:12.5px;font-weight:800;color:#0F172A;margin-bottom:3px}
+  .ye-coach .co p{margin:0;font-size:11.5px;line-height:1.6;color:#475569;font-weight:500}
+  .ye-coach .co p em{font-style:normal;color:#DC2626;font-weight:800}
 
   .ye-facts{display:grid;gap:8px}
   .ye-fact{display:flex;gap:10px;font-size:12px;line-height:1.6;color:#3C4A42}
@@ -673,15 +673,15 @@
 <div class="ye-wrap" id="yeApp">
 
   <div class="ye-strip">
-    <b>연말정산 미리보기 12.18(금) 마감</b>
+    <b>2026년 연말정산 시즌</b>
     <span class="dot"></span>
-    <span>카드·연금은 <b>12.31</b>까지</span>
+    <span>카드·연금은 <b>12.31</b>까지 · 남은 12월에 바꾸면 환급금이 달라집니다</span>
   </div>
 
   <div class="ye-head">
-    <div class="ye-kicker">2026 연말정산 미리보기</div>
-    <h1>새는 돈,<br><span class="hl">10초</span> 만에 찾습니다</h1>
-    <p class="ye-lede">총급여와 카드 사용액, 연금 납입액만 넣으면 올해 공제와 예상 절세액이 바로 나옵니다. 로그인 없음.</p>
+    <div class="ye-kicker">2026 연말정산 · 무료 10초 진단</div>
+    <h1>2026년 연말정산,<br><span class="hl">10초</span> 만에<br>'내가 놓치는 환급금' 찾기</h1>
+    <p class="ye-lede"><b>모르면 그대로 국세청에 기부하는 숨은 공제 항목 10초 진단.</b> 총급여와 카드 사용액, 연금 납입액만 넣으면 바로 나옵니다. 로그인 없음.</p>
   </div>
 
   <section class="ye-card">
@@ -738,7 +738,7 @@
   </section>
 
   <section class="ye-result" aria-live="polite">
-    <div class="cap">12월 31일 전에 바꾸면 더 받는 돈</div>
+    <div class="cap">💸 내가 놓치는 예상 환급금</div>
     <div class="big"><span id="yeExtra" class="ye-num">0</span><small>원</small></div>
     <div class="big-note" id="yeExtraNote">아래 두 칸을 바꾸면 바로 줄어듭니다</div>
 
@@ -754,11 +754,14 @@
     <div class="ye-coach" id="yeCoach"></div>
   </section>
 
-  <!-- 결과 바로 아래 단 하나의 CTA -->
+  <!-- 결과 바로 아래 단 하나의 CTA (실제 라이브: 리틀리 14,900원 2027 현금흐름·절세 관리 키트) -->
+  <p class="maker-note"><b>만든 사람 한마디:</b> 세금은 어렵게 쓰지 않으려고 계산기부터 만들었습니다.</p>
   <section class="cta1" aria-label="절세 키트 바로 받기">
-    <p class="c1-reason"><span class="n">TIP</span><span>12월 31일 전 마지막 점검, 내 통장·카드·세금 일정을 1장 표로 관리하세요.</span></p>
-    <a class="c1-btn" data-cta="tax_kit_littly_ye" href="https://litt.ly/heartney20" target="_blank" rel="noopener">👉 2027 현금흐름 &amp; 절세 체크리스트 키트 바로 받기 (리틀리)</a>
-    <p class="c1-sub">14,900원 · 결제 후 바로 내려받기 (엑셀·구글시트 + 사용 가이드)</p>
+    <p class="c1-badge">💰 2026 연말정산 · 숨은 공제 10초 진단</p>
+    <h2 class="c1-title">2026년 연말정산 세금 누수 10초 계산기</h2>
+    <p class="c1-desc">내가 놓치고 있는 숨은 환급금이 얼마인지 10초 만에 확인하세요.</p>
+    <a class="c1-btn" data-cta="tax_kit_littly_ye_v2" href="https://litt.ly/heartney20" target="_blank" rel="noopener">14,900원에 2027 현금흐름·절세 관리 키트 받기&nbsp;→</a>
+    <p class="c1-sub">2027 현금흐름·절세 관리 키트 · 결제 후 바로 내려받기 (엑셀·구글시트 + 사용 가이드)</p>
   </section>
 
   <section class="ye-card">
@@ -880,6 +883,8 @@
     $('yeExtraNote').textContent = extra>0
       ? '12월 31일 전에 아래 할 일을 끝내면 이만큼 돌아옵니다'
       : '지금 조건에서는 카드·연금에서 더 찾을 돈이 없습니다';
+    var resBox=document.querySelector('.ye-result');
+    if(resBox) resBox.classList.toggle('is-ok', !(extra>0));
 
     var pct=Math.min(100,(total/Math.max(threshold,1))*100);
     var fill=$('yeBarFill');
@@ -1084,11 +1089,14 @@
         <p id="alertTxt">지금 안 챙기면 2027년 신고 때 그대로 날아갑니다.</p>
       </div>
 
-      <!-- 결과 바로 아래 단 하나의 CTA -->
+      <!-- 결과 바로 아래 단 하나의 CTA (실제 라이브: 리틀리 14,900원 2027 현금흐름·절세 관리 키트) -->
+      <p class="maker-note"><b>만든 사람 한마디:</b> 세금은 어렵게 쓰지 않으려고 계산기부터 만들었습니다.</p>
       <section class="cta1" aria-label="절세 키트 바로 받기">
-        <p class="c1-reason"><span class="n">TIP</span><span>12월 31일 전 마지막 점검, 내 통장·카드·세금 일정을 1장 표로 관리하세요.</span></p>
-        <a class="c1-btn" data-cta="tax_kit_littly_biz" href="https://litt.ly/heartney20" target="_blank" rel="noopener">👉 2027 현금흐름 &amp; 절세 체크리스트 키트 바로 받기 (리틀리)</a>
-        <p class="c1-sub">14,900원 · 결제 후 바로 내려받기 (엑셀·구글시트 + 사용 가이드)</p>
+        <p class="c1-badge">💰 1인사업자·프리랜서 · 세금 누수 진단</p>
+        <h2 class="c1-title">2026년 연말정산 세금 누수 10초 계산기</h2>
+        <p class="c1-desc">내가 놓치고 있는 숨은 환급금이 얼마인지 10초 만에 확인하세요.</p>
+        <a class="c1-btn" data-cta="tax_kit_littly_biz_v2" href="https://litt.ly/heartney20" target="_blank" rel="noopener">14,900원에 2027 현금흐름·절세 관리 키트 받기&nbsp;→</a>
+        <p class="c1-sub">2027 현금흐름·절세 관리 키트 · 결제 후 바로 내려받기 (엑셀·구글시트 + 사용 가이드)</p>
       </section>
 
       <section class="receipt" id="receipt" aria-label="월 누수 영수증">

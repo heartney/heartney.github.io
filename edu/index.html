@@ -1771,6 +1771,27 @@
   @keyframes mzFlash{0%{box-shadow:0 0 0 0 rgba(228,87,46,0)}22%{box-shadow:0 0 0 6px rgba(228,87,46,.38)}100%{box-shadow:0 0 0 0 rgba(228,87,46,0)}}
   .tree-stage.mz-flash{border-radius:16px;animation:mzFlash 1.4s ease}
 
+  /* ---------- v9 · 겨울방학 훅 + 첫 화면 결과물 미리보기 + 단일 CTA (2026-12-23) ---------- */
+  .m-hook{font-family:var(--title);font-weight:900;font-size:clamp(23px,6.1vw,33px);line-height:1.23;letter-spacing:-.03em;margin:0;word-break:keep-all}
+  .m-hook .hl{background-image:linear-gradient(transparent 58%,#BFDBFE 58%,#BFDBFE 95%,transparent 95%)}
+  .m-hooksub{margin:10px 0 0;font-family:var(--hand);font-weight:700;font-size:14px;line-height:1.55;color:var(--ink2);word-break:keep-all;max-width:560px}
+  .hero-shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 0;max-width:560px}
+  .hero-shot{display:flex;flex-direction:column;padding:0;border:2px solid var(--ink);border-radius:13px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;box-shadow:3px 4px 0 rgba(27,27,27,.10);transition:transform .12s ease}
+  .hero-shot:active{transform:translate(1px,1px)}
+  .hero-shot img{display:block;width:100%;height:auto;aspect-ratio:880/1245;object-fit:cover;object-position:top center}
+  .hero-shot span{display:block;padding:6px 8px 7px;font-family:var(--title);font-weight:800;font-size:11.5px;line-height:1.3;letter-spacing:-.02em;color:var(--ink);background:#F4F8FF;border-top:1.5px solid var(--ink)}
+  .hero-shot-note{margin:7px 0 0;font-family:var(--hand);font-weight:600;font-size:11.5px;color:var(--ink3)}
+
+  .maker-note{margin:24px 0 0;padding:0 15px;text-align:center;font-family:var(--hand);font-weight:700;font-size:13px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+  .maker-note b{color:var(--ink);font-weight:900}
+  .edu-cta{margin:10px 0 8px;padding:22px 18px 20px;background:#F0F7FF;border:2px solid #2563EB;border-radius:14px;text-align:center;box-shadow:0 10px 24px rgba(37,99,235,.10)}
+  .edu-cta .ec-badge{display:inline-block;margin:0 0 8px;font-family:var(--title);font-size:12.5px;font-weight:800;color:#1D4ED8;letter-spacing:-.01em}
+  .edu-cta .ec-title{margin:0 0 8px;font-family:var(--title);font-size:clamp(19px,5vw,22px);line-height:1.3;font-weight:900;letter-spacing:-.03em;color:#111827;word-break:keep-all}
+  .edu-cta .ec-desc{margin:0 0 16px;font-size:14px;line-height:1.55;color:#4B5563;font-weight:600;word-break:keep-all}
+  .edu-cta .ec-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:15px 14px;background:#2563EB;color:#fff;font-family:var(--title);font-size:clamp(14.5px,4.1vw,16.5px);font-weight:900;letter-spacing:-.02em;text-decoration:none;border-radius:10px;border:2px solid #1D4ED8;box-shadow:0 8px 18px rgba(37,99,235,.25);word-break:keep-all;transition:transform .12s ease,background .12s}
+  .edu-cta .ec-btn:active{transform:translateY(1px);background:#1D4ED8}
+  .edu-cta .ec-fine{margin:9px 0 0;font-size:12px;line-height:1.5;color:#4B5563;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -1831,8 +1852,19 @@
     <!-- v8.1 · 마스터 페이지(시작 허브): 첫 화면에는 1줄 선언 + 4개 길만 -->
     <div class="master-wrap">
     <div class="master" id="master">
-      <h1 class="m-h1">오늘 아이와 딱 10분,<br><span class="hl">어디부터 시작할까요?</span></h1>
-      <p class="m-sub">처음이면 <b>1번</b>부터. 하나만 골라 누르면 바로 열려요.</p>
+      <h1 class="m-hook">겨울방학, 학원 하나 더 보내기 전에<br><span class="hl">'이것' 10분만</span> 시켜보세요.</h1>
+      <p class="m-hooksub">우리 아이 현재 위치 진단부터 하루 10분 문해력 루틴까지 — 엄마가 직접 짜주는 로드맵</p>
+      <div class="hero-shots" aria-label="결과물 미리보기 — 누르면 5쪽 전체가 열려요">
+        <button type="button" class="hero-shot" data-open-preview aria-label="무료 미리보기 열기 — 하루 10분 로드맵">
+          <img src="edu-preview-4.webp" alt="하루 10분, 학원 없이 사고력을 키우는 순서 — 부모 사용 설명서 로드맵" width="880" height="1245" loading="eager">
+          <span>① 하루 10분 로드맵</span>
+        </button>
+        <button type="button" class="hero-shot" data-open-preview aria-label="무료 미리보기 열기 — 실제 학습지 1장">
+          <img src="edu-preview-5.webp" alt="초1 국어 01/58 한글 놀이 실제 학습지" width="880" height="1245" loading="eager">
+          <span>② 실제 학습지 1장</span>
+        </button>
+      </div>
+      <p class="hero-shot-note">👆 누르면 72쪽 PDF 중 앞 5쪽을 무료로 넘겨볼 수 있어요.</p>
       <nav class="m-paths" aria-label="시작 길 4개">
         <a class="mpath m1" id="mpToday" href="#/g1/kor/g1-kor-02">
           <span class="mp-no" aria-hidden="true">1</span>
@@ -1890,12 +1922,6 @@
     <!-- 학부모 보조: 학습지 묶음 · 무료 5쪽 미리보기 · 오늘 현황 (첫 화면에서는 내림) -->
     <div class="mz-extra">
       <div class="mz-buy">
-        <a class="hero-pack" data-cta="edu_pack_hero" href="https://litt.ly/heartney20" target="_blank" rel="noopener">
-          <span class="hp-ico" aria-hidden="true">📚</span>
-          <span class="hp-tx"><b>초1 전 과목 58단원 + 부모 지도책 한 권</b><span>PDF 묶음으로 받기 · 단원당 약 170원</span></span>
-          <span class="hp-price">9,900원</span>
-          <span class="hp-go" aria-hidden="true">↗</span>
-        </a>
         <button class="pv-open" type="button" data-open-preview>
           <span>👀 무료로 5쪽 먼저 넘겨보기<span class="pv-open-sub">표지 · 사용법 · 목차 · 부모 지도 · 실제 학습지 1장</span></span>
         </button>
@@ -2004,14 +2030,16 @@
         </article>
       </div>
       <p class="pin-note">사이트의 모든 단원이 이렇게 뽑혀 있어요. 학년 → 과목 → 단원을 누르면 그 단원의 질문 4가지(사고력 · 비판적 사고 · 하브루타 · IB)가 나옵니다.<br><button class="btn mini" type="button" data-grade="g1">✏️ 초1 58단원에서 바로 해보기</button></p>
-      <div class="rz-cta">
-        <b>이 3단계, 종이 학습지로 오늘 받아보세요</b>
-        <span class="sub">초1 전 과목 58단원 1페이지 학습지 + 부모 지도책 · 72쪽 PDF · 9,900원</span>
-        <div class="btns">
-          <button class="pv-open" type="button" data-open-preview>👀 무료로 5쪽 먼저 넘겨보기</button>
-          <a class="rz-buy" data-cta="edu_pin_buy" href="https://litt.ly/heartney20" target="_blank" rel="noopener">9,900원 바로 받기 ↗</a>
-        </div>
-      </div>
+    </section>
+
+    <!-- v9 · 하단 단일 메인 CTA (실제 라이브: 리틀리 9,900원 초1 58단원 + 부모 지도책) -->
+    <p class="maker-note"><b>만든 사람 한마디:</b> 하루 10분이면 끝나는 한 장 학습지로 만들었습니다. 무료 5쪽부터 먼저 보세요.</p>
+    <section class="edu-cta" aria-label="겨울방학 10분 학습 로드맵 자료 받기">
+      <p class="ec-badge">🌳 예비초1·초1 · 58단원 1페이지 학습지 72쪽</p>
+      <h2 class="ec-title">우리 아이 겨울방학 10분 학습 로드맵 진단</h2>
+      <p class="ec-desc">학원 뺑뺑이 대신, 아이 성향에 딱 맞는 가정교육 루틴을 바로 확인하세요.</p>
+      <a class="ec-btn" data-cta="edu_main_cta_v2" href="https://litt.ly/heartney20" target="_blank" rel="noopener">9,900원에 72쪽 전체 + 부모 지도책 받기&nbsp;→</a>
+      <p class="ec-fine">초1 전 과목 58단원 1페이지 생각 통장 + 부모 지도책 · 결제 후 바로 내려받기</p>
     </section>
   </section>
 
@@ -2030,8 +2058,7 @@
 
   <footer>
     <p><b style="font-family:var(--brush);font-size:14px;color:var(--ink2)">큰 배움의 나무</b> · 수채화 원화와 1페이지 생각 통장 · 2026.12.20<br>
-    무료 사이트 링크는 2026-12-13 직접 접속 확인 · <a href="https://heartney.github.io/edu/" target="_blank" rel="noopener">heartney.github.io/edu</a><br>
-    <a data-cta="edu_pack_footer" href="https://litt.ly/heartney20" target="_blank" rel="noopener">📚 전 단원 PDF 묶음 · 부모 지도책 (9,900원)</a></p>
+    무료 사이트 링크는 2026-12-13 직접 접속 확인 · <a href="https://heartney.github.io/edu/" target="_blank" rel="noopener">heartney.github.io/edu</a></p>
   </footer>
 </main>
 
