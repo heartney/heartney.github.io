@@ -691,6 +691,194 @@
   .mtr-cap{margin-top:9px;font-size:11px;color:var(--ink-soft);line-height:1.55;word-break:keep-all}
   .mtr-cap b{color:var(--ink)}
   @media (min-width:760px){ .lights{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch} }
+
+  /* ---------- ⑧ 아파트 경매 (밝은 크림옐로 · 소프트블루 · 로즈) ---------- */
+  .sec-h .auc-no{
+    align-self:center;flex:0 0 auto;display:inline-grid;place-items:center;
+    width:24px;height:24px;border-radius:5px;background:#FFF3C4;color:#92400E;
+    border:1.5px solid #F59E0B;font-family:var(--font-mono);font-size:12px;font-weight:800;line-height:1;
+  }
+  .auc-card{
+    border:1.5px solid #CBD5E1;background:#fff;border-radius:8px;overflow:hidden;
+    box-shadow:var(--shadow-soft);margin-top:10px;min-width:0;
+  }
+  .auc-card.flow{background:#F8FAFC}
+  .auc-hd{
+    display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;
+    border-bottom:1.5px solid #E2E8F0;min-width:0;
+  }
+  .auc-hd .sp{
+    flex:0 0 auto;font-family:var(--font-mono);font-size:11px;font-weight:800;
+    background:#FFF3C4;color:#92400E;border:1.5px solid #F59E0B;
+    padding:1px 6px;border-radius:4px;white-space:nowrap;line-height:1.4;
+  }
+  .auc-hd .sp.blue{background:#EAF2FF;color:#1D4ED8;border-color:#93C5FD}
+  .auc-hd h3{
+    font-family:var(--font-title);font-weight:400;font-size:19px;margin:0;
+    letter-spacing:-.01em;white-space:nowrap;color:#111827;
+  }
+  .auc-hd .sn{margin-left:auto;font-size:10px;font-weight:800;color:#6B7280;white-space:nowrap}
+  @media (max-width:470px){ .auc-hd .sn{display:none} }
+
+  /* 1장 결론 배지 */
+  .auc-concl{
+    background:#FFF8DB;color:#111827;border:2px solid #F59E0B;border-radius:6px;
+    margin:10px 10px 4px;padding:11px 12px 12px;
+  }
+  .auc-concl .c-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .auc-concl .c-q{font-size:12.5px;font-weight:900;color:#B45309;letter-spacing:-.01em}
+  .auc-concl .c-warn{
+    margin-left:auto;font-size:9px;font-weight:800;color:#6B7280;border:1px solid #D1D5DB;
+    border-radius:3px;padding:1px 5px;white-space:nowrap;background:#fff;
+  }
+  .auc-concl .c-main{
+    font-family:var(--font-title);font-weight:400;
+    font-size:clamp(19px,5.3vw,26px);line-height:1.26;margin:6px 0 0;
+    letter-spacing:-.01em;word-break:keep-all;color:#111827;
+  }
+  .auc-concl .c-main .am{color:#B45309}
+  .auc-concl .c-main .ro{color:#E11D48}
+  .auc-concl .c-main .bl{color:#1D4ED8}
+  .auc-concl .c-why{margin:6px 0 0;font-size:11.5px;font-weight:700;color:#374151;line-height:1.5;word-break:keep-all}
+  .auc-concl .c-why b{color:#111827;font-weight:900}
+
+  /* 1장 숫자 표 */
+  .auc-tbl{width:100%;border-collapse:collapse}
+  .auc-tbl thead th{
+    background:#FFF3C4;color:#92400E;font-size:11px;font-weight:900;text-align:left;
+    padding:7px 8px;letter-spacing:-.01em;white-space:nowrap;border-bottom:1.5px solid #F59E0B;
+  }
+  .auc-tbl .h-name{width:29%}
+  .auc-tbl .h-prev{width:15%}
+  .auc-tbl .h-now{width:16%}
+  .auc-tbl .h-eval{width:40%}
+  .auc-tbl tbody th,.auc-tbl tbody td{
+    padding:8px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;
+  }
+  .auc-tbl tbody tr:first-child th,.auc-tbl tbody tr:first-child td{border-top:0}
+  .auc-tbl .a-name{font-size:13px;font-weight:900;line-height:1.4;letter-spacing:-.02em;word-break:keep-all;color:#111827}
+  .auc-tbl .a-prev{font-size:12px;font-weight:700;color:#4B5563;line-height:1.45;white-space:nowrap}
+  .auc-tbl .a-arrow{display:none}
+  .auc-tbl .a-now{font-family:var(--font-num);font-size:17px;font-weight:400;line-height:1.25;white-space:nowrap;letter-spacing:-.01em}
+  .auc-tbl .a-now.cool{color:#2563EB}
+  .auc-tbl .a-now.hot{color:#E11D48}
+  .auc-tbl .a-now.ink{color:#111827}
+  .auc-tbl .a-eval{font-size:11.5px;font-weight:600;color:#4B5563;line-height:1.5;word-break:keep-all}
+  .auc-tbl .a-eval b{color:#111827;font-weight:800}
+  @media (max-width:619px){
+    .auc-tbl thead{display:none}
+    .auc-tbl,.auc-tbl tbody{display:block;width:100%}
+    .auc-tbl tbody tr{
+      display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);
+      align-items:end;column-gap:6px;padding:10px 11px 11px;border-top:1.5px solid #E2E8F0;
+    }
+    .auc-tbl tbody tr:first-child{border-top:0}
+    .auc-tbl tbody th,.auc-tbl tbody td{display:block;border:0;padding:0}
+    .auc-tbl .a-name{grid-column:1 / -1;font-size:14px;margin-bottom:5px}
+    .auc-tbl .a-prev{grid-column:1}
+    .auc-tbl .a-arrow{display:block;grid-column:2;justify-self:center;font-family:var(--font-mono);font-size:12px;color:#64748B;padding-bottom:3px}
+    .auc-tbl .a-now{grid-column:3;font-size:17px}
+    .auc-tbl .a-eval{grid-column:1 / -1;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}
+    .auc-tbl .a-prev::before,.auc-tbl .a-now::before,.auc-tbl .a-eval::before{
+      content:attr(data-label);display:block;font-size:9.5px;font-weight:800;color:#4B5563;
+      font-family:var(--font-body);letter-spacing:.01em;margin-bottom:1px;
+    }
+  }
+  .auc-src{
+    margin:0;padding:8px 11px 10px;border-top:1.5px solid #E2E8F0;background:#F8FAFC;
+    font-size:10.5px;line-height:1.6;color:#4B5563;word-break:keep-all;
+  }
+  .auc-src b{color:#111827}
+
+  /* 지역별 낙찰가율 */
+  .reg-grid{display:grid;gap:12px;padding:11px 11px 4px}
+  @media (min-width:680px){ .reg-grid{grid-template-columns:1.25fr 1fr;gap:16px} }
+  .reg-col{min-width:0}
+  .reg-cap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:10.5px;font-weight:800;color:#6B7280}
+  .reg-chip{
+    font-size:10px;font-weight:900;padding:1px 6px;border-radius:3px;
+    border:1.5px solid #CBD5E1;white-space:nowrap;line-height:1.4;
+  }
+  .reg-chip.hot{background:#FFE9EC;color:#BE123C;border-color:#FB7185}
+  .reg-chip.cool{background:#EAF2FF;color:#1D4ED8;border-color:#93C5FD}
+  .rg-row{display:grid;grid-template-columns:82px minmax(0,1fr) 54px;gap:6px;align-items:center;padding:3.5px 0}
+  .rg-n{font-size:12px;font-weight:800;color:#111827;white-space:nowrap;letter-spacing:-.02em}
+  .rg-track{
+    position:relative;display:block;height:14px;border-radius:4px;
+    background:#F1F5F9;border:1px solid #E2E8F0;min-width:0;
+  }
+  .rg-track::after{
+    content:"";position:absolute;left:83.33%;top:-3px;bottom:-3px;
+    border-left:1.5px dashed #64748B;pointer-events:none;
+  }
+  .rg-fill{display:block;height:100%;border-radius:3px}
+  .rg-fill.hot{background:linear-gradient(90deg,#FB7185,#E11D48)}
+  .rg-fill.cool{background:linear-gradient(90deg,#93C5FD,#2563EB)}
+  .rg-v{font-family:var(--font-mono);font-size:11.5px;font-weight:800;text-align:right;letter-spacing:-.03em;white-space:nowrap}
+  .rg-v.hot{color:#BE123C}
+  .rg-v.cool{color:#1D4ED8}
+  .rg-row.pend{grid-template-columns:82px minmax(0,1fr)}
+  .rg-row.pend .rg-v{
+    justify-self:start;font-family:var(--font-body);font-size:11px;font-weight:800;
+    background:#FFF8DB;color:#92400E;border:1px dashed #F59E0B;border-radius:3px;padding:1px 6px;text-align:left;
+  }
+  .rg-pendnote{margin:2px 0 0;font-size:10px;line-height:1.5;color:#6B7280;word-break:keep-all}
+  .auc-note{
+    margin:0;padding:8px 11px 10px;border-top:1px dashed #E2E8F0;
+    font-size:10.5px;color:#4B5563;line-height:1.55;word-break:keep-all;
+  }
+  .auc-note b{color:#111827}
+
+  /* 12월 실제 사례 */
+  .auc-cases{display:grid;gap:8px;padding:10px}
+  @media (min-width:740px){ .auc-cases{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  .case{border:1.5px solid #CBD5E1;border-radius:6px;background:#fff;padding:10px 11px;min-width:0}
+  .case-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .case-nm{font-size:14px;font-weight:900;letter-spacing:-.02em;color:#111827;line-height:1.35;word-break:keep-all}
+  .case-tag{
+    margin-left:auto;flex:0 0 auto;font-size:9.5px;font-weight:900;padding:1px 6px;
+    border-radius:3px;border:1.5px solid #CBD5E1;white-space:nowrap;
+  }
+  .case-tag.cool{background:#EAF2FF;color:#1D4ED8;border-color:#93C5FD}
+  .case-tag.hot{background:#FFE9EC;color:#BE123C;border-color:#FB7185}
+  .case-meta{font-size:10.5px;font-weight:700;color:#6B7280;margin-top:2px}
+  .case-price{display:flex;flex-direction:column;gap:1px;margin-top:7px}
+  .case-price .from{font-size:11.5px;font-weight:700;color:#6B7280}
+  .case-price .to{font-size:15px;font-weight:900;color:#111827;letter-spacing:-.02em}
+  .case-gauge{
+    position:relative;height:13px;border-radius:7px;background:#F1F5F9;
+    border:1px solid #E2E8F0;margin-top:7px;
+  }
+  .case-gauge::after{
+    content:"";position:absolute;left:83.33%;top:-3px;bottom:-3px;
+    border-left:1.5px dashed #64748B;
+  }
+  .case-gauge i{display:block;height:100%;border-radius:6px}
+  .case-gauge i.cool{background:linear-gradient(90deg,#93C5FD,#2563EB)}
+  .case-gauge i.hot{background:linear-gradient(90deg,#FB7185,#E11D48)}
+  .case-bot{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:4px}
+  .case-pct{font-family:var(--font-num);font-size:22px;line-height:1;letter-spacing:-.01em}
+  .case-pct.cool{color:#2563EB}
+  .case-pct.hot{color:#E11D48}
+  .case-vs{font-size:11px;font-weight:800;color:#374151;text-align:right;line-height:1.4;word-break:keep-all}
+  .case-vs b{color:#111827;font-weight:900}
+  .case-note{margin:6px 0 0;font-size:10.5px;color:#4B5563;line-height:1.5;word-break:keep-all}
+
+  /* 2장 생각 흐름 */
+  .auc-flow-body{padding:9px 11px 10px}
+  .fl-row{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;align-items:start}
+  .fl-k{font-size:10px;font-weight:900;color:#4B5563;line-height:1.5;letter-spacing:-.02em;padding-top:2px;white-space:nowrap}
+  .fl-v{font-size:13px;font-weight:700;color:#111827;line-height:1.5;letter-spacing:-.02em;word-break:keep-all;min-width:0}
+  .fl-v b{color:#1D4ED8;font-weight:900}
+  .fl-ar{font-family:var(--font-mono);font-size:11px;color:#94A3B8;line-height:1;padding:3px 0 3px 20px}
+  .fl-row.fin{
+    margin-top:2px;background:#FFE9EC;border:1.5px solid #FDA4AF;border-left:4px solid #E11D48;
+    padding:8px 9px 8px 8px;border-radius:4px;
+    grid-template-columns:41px minmax(0,1fr);gap:6px;
+  }
+  .fl-row.fin .fl-k{color:#BE123C;padding-top:3px}
+  .fl-row.fin .fl-v{color:#111827;font-weight:900}
+  .fl-row.fin .fl-v b{color:#BE123C}
 </style>
 </head>
 <body>
@@ -1166,7 +1354,18 @@
     </div>
   </section>
 
-  <!-- ============ 8. CTA / SOURCES ============ -->
+  <!-- ============ 8. 아파트 경매 (서울·송파·경기 낙찰가율 · 유찰 사례) ============ -->
+  <section class="sec" id="auction">
+    <div class="sec-h">
+      <span class="auc-no">8</span>
+      <h2>아파트 경매</h2>
+      <span class="note">🔨 서울·송파·경기 · 지지옥션 2026년 11월·12월 초</span>
+    </div>
+    <p class="gloss"><b>낙찰가율</b> = <i>감정가의 몇 %에 낙찰됐나</i>. <b>100% 아래</b>면 감정가보다 싸게, <b>위</b>면 비싸게 팔린 경매입니다. <b>유찰</b>은 입찰자가 없어 다음 기일로 넘어간 것.</p>
+    <div id="auctionBox"></div>
+  </section>
+
+  <!-- ============ 9. CTA / SOURCES ============ -->
   <div class="ctas">
     <a class="cta threads" href="https://www.threads.com/@heartney20">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c-4.5 0-7 3-7 9s2.5 9 7 9c4 0 6-2.2 6-5 0-2.4-1.8-4-5-4-2.6 0-4 1.2-4 3 0 1.6 1.2 2.6 3 2.6 2.4 0 4-2 4-5.6C16 6.6 14.4 3 12 3z"/></svg>
@@ -1195,6 +1394,7 @@
       <li>국회 2026-12-02 본회의 — 종부세 기본공제 14억(실거주)·최고세율 2028년 5.0%·공정시장가액 70%, 장기보유특별공제 2029년 거주공제 전환(한도 10억), 다주택 양도세 중과 2027~28년 한시 완화.</li>
       <li>지방세법 — 취득세 6억 이하 1%, 6~9억 1~3%, 9억 초과 3%, 조정대상 2주택 8%, 지방교육세 본세의 10%, 85㎡ 초과 농특세 0.2%.</li>
       <li>유튜버 발언 — 부읽남 2026-05-13(유튜브), 빠숑 김학렬 2026-06-19(프리진경제 6-20 보도), 너나위 2026-10-30(뉴시스 11-01 보도), 송희구 2026-11-06 촬영(유튜브 11-14). 12/19 입장 변화: 김학렬 강세 전환(유튜브 「집주인들 못버팁니다」), 이장원 약세 전환·한문도 약세(인플루스탠스 12-20 정리).</li>
+      <li>아파트 경매(⑧) — 지지옥션 2026년 11월 경매동향(12-07 발표), 뉴스1·한국경제·머니투데이·매일경제·아시아투데이 12-07~12 보도: 서울 낙찰가율 94.4%(10월 100.1%), 평균 응찰자 4.0명(5.5명), 25억 초과 응찰자 1.7명(7.7명)·낙찰가율 90.8%(97.1%), 15억 이하 낙찰가율 100.0%(103.6%), 경기 86.8%(10월 87.3%, 3개월 연속 하락). 구별 강세 성동 114.4·동대문 107.5·강동 107.2·영등포 105.8·노원 103.6%, 약세 강남 93.1·양천 83.1·서초 65.0%(14건 중 3건 낙찰), 경기 광명 111.0·화성 동탄 107.7·용인 수지 105.6·수원 영통 103.1%. 송파는 구별 평균 미발표(개별 표본 별도 확인). 12월 사례는 대법원 법원경매정보 매각 결과 — 래미안대치팰리스 1단지 84㎡(서울중앙지법 12-10, 2025타경104308) 감정 50억 7,000만→2회 유찰→33억 123만(65.1%, 실거래 44억 대비 −11억), 반포센트럴자이 84㎡(서울중앙지법 12-09) 감정 52억 5,000만→2회 유찰→38억 9,900만(74.3%, 실거래 45억 대비 −6억), 전농SK 114㎡(서울북부지법 12-01, 2025타경11860) 감정 9억 3,000만→11억 5,276만(124.0%, 8명 응찰).</li>
     </ul>
   </details>
 
@@ -1338,6 +1538,53 @@ const ZONES = [
  {g:'부산', n:'토지거래허가구역 재지정 (2026.04.29·06.24 공고) · 반여농산물도매시장 이전사업(06.10)', per:'공고 원문', memo:'부산시공고 2026-1460·2011·1832호 · 대상 지번은 토지조서에만 있어 미확인'},
  {g:'전국', n:'서울·경기·인천 일부 외국인 토지거래허가구역', per:'2026.08.26~2027.08.25', memo:'국토부공고 2026-1105호 재지정'}
 ];
+
+/* ===== ⑧ 아파트 경매 (지지옥션 2026년 11월 경매동향 · 12월 초 실제 낙찰, 2026.12.27 확인) =====
+   지지옥션 11월 발표(12/7) · 뉴스1·한국경제·머니투데이·매일경제·아시아투데이 12/7~12 보도 · 위 매각 사례는 대법원 법원경매정보 매각 결과 */
+const AUCTION = {
+  badge: '25억↑ 고가 아파트는 유찰 늘며 할인 낙찰 · 15억↓는 감정가 100% 방어',
+  table: [
+    {k:'서울 전체 낙찰가율', prev:'100.1%', now:'94.4%', tone:'cool', eval:'<b>1년 9개월 최저</b> (−5.7%p)'},
+    {k:'평균 응찰자 수', prev:'5.5명', now:'4.0명', tone:'cool', eval:'<b>4년 만에 최소</b> (−1.5명)'},
+    {k:'25억 초과 응찰자', prev:'7.7명', now:'1.7명', tone:'cool', eval:'<b>경쟁 급감</b> (−77.9%)'},
+    {k:'25억 초과 낙찰가율', prev:'97.1%', now:'90.8%', tone:'cool', eval:'<b>유찰 후 할인 낙찰</b>'},
+    {k:'15억 이하 낙찰가율', prev:'103.6%', now:'100.0%', tone:'hot', eval:'<b>중저가 수요 버팀</b> · 응찰 5.6→4.3명'},
+    {k:'경기 전체 낙찰가율', prev:'87.3%', now:'86.8%', tone:'cool', eval:'<b>3개월 연속 하락</b> (−0.5%p)'}
+  ],
+  regions: {
+    strong: [
+      {n:'성동', v:114.4}, {n:'경기 광명', v:111.0}, {n:'화성 동탄', v:107.7},
+      {n:'동대문', v:107.5}, {n:'강동', v:107.2}, {n:'영등포', v:105.8},
+      {n:'용인 수지', v:105.6}, {n:'노원', v:103.6}, {n:'수원 영통', v:103.1}
+    ],
+    weak: [
+      {n:'강남', v:93.1}, {n:'양천', v:83.1}, {n:'서초', v:65.0}
+    ],
+    pending: { n:'송파', label:'미발표', note:'구별 낙찰가율 평균은 공개 자료에 없음 · 개별 낙찰 표본은 별도 확인' }
+  },
+  cases: [
+    { n:'래미안대치팰리스 1단지 84㎡', loc:'강남구 대치동', court:'서울중앙지법', date:'12/10', fails:'2회 유찰',
+      appr:'50억 7,000만', bid:'33억 123만', rate:65.1,
+      vs:'실거래 44억 대비 <b>−11억</b>',
+      note:'감정가가 시세보다 6억↑ 높게 잡혀 2회 유찰 → 최저가 32억 4,480만(64%)에 2명 응찰.' },
+    { n:'반포센트럴자이 84㎡', loc:'서초구 잠원동', court:'서울중앙지법', date:'12/9', fails:'2회 유찰',
+      appr:'52억 5,000만', bid:'38억 9,900만', rate:74.3,
+      vs:'실거래 45억 대비 <b>−6억</b>',
+      note:'감정가 52억 5,000만 → 2회 유찰 끝에 감정가의 74.3%에 낙찰.' },
+    { n:'전농SK 114㎡', loc:'동대문구 전농동', court:'서울북부지법', date:'12/1', fails:'신건 낙찰',
+      appr:'9억 3,000만', bid:'11억 5,276만', rate:124.0,
+      vs:'감정가 대비 <b>+2억 2,276만</b>',
+      note:'8명 응찰 · 유찰 없이 첫 기일에 감정가를 24% 웃돌며 낙찰(중저가 강세 예).' }
+  ],
+  flow: [
+    {k:'원인', v:'대출 규제 · 보유세 부담'},
+    {k:'반응', v:'고가 아파트 응찰자 급감 (<b>7.7명 → 1.7명</b>)'},
+    {k:'결과', v:'유찰 쌓임 → <b>할인 낙찰</b>'},
+    {k:'그래서', v:'자금 여력 있는 실수요자에겐 <b>시세 대비 수억 할인 기회</b>'}
+  ],
+  src: '지지옥션 2026년 11월·12월 경매 동향 · 뉴스1 / 한국경제 / 머니투데이 / 서울경제 · 대법원 법원경매정보(courtauction.go.kr) 참고 · 투자 권유 아님',
+  caveat: '낙찰가율은 감정가 기준이라 실거래가와 다릅니다. 감정가가 시세보다 높게 잡힌 물건은 할인 폭이 커 보일 수 있습니다.'
+};
 
 /* ================= HELPERS ================= */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1762,6 +2009,83 @@ function renderZones(){
   }).join('');
 }
 
+/* ================= ⑧ 아파트 경매 ================= */
+function renderAuction(){
+  const a = AUCTION;
+  const MAXR = 120;   /* 막대 눈금: 감정가 100%가 점선(83.33%) 위치 */
+  const strong = a.regions.strong.slice().sort(function(x, y){ return y.v - x.v; });
+  const weak = a.regions.weak.slice().sort(function(x, y){ return x.v - y.v; });
+  function rgRow(r, tone){
+    const w = Math.min(100, r.v / MAXR * 100).toFixed(1);
+    return '<div class="rg-row"><span class="rg-n">' + r.n + '</span>' +
+      '<span class="rg-track"><i class="rg-fill ' + tone + '" style="width:' + w + '%"></i></span>' +
+      '<span class="rg-v ' + tone + '">' + r.v.toFixed(1) + '%</span></div>';
+  }
+  const regHTML = '<div class="reg-grid">' +
+    '<div class="reg-col"><div class="reg-cap"><span class="reg-chip hot">▲ 100% 웃돈 강세</span><span>서울 · 경기 ' + strong.length + '곳</span></div>' +
+      strong.map(function(r){ return rgRow(r, 'hot'); }).join('') + '</div>' +
+    '<div class="reg-col"><div class="reg-cap"><span class="reg-chip cool">▼ 100% 못 미친 약세</span><span>서울 ' + weak.length + '곳</span></div>' +
+      weak.map(function(r){ return rgRow(r, 'cool'); }).join('') +
+      '<div class="rg-row pend"><span class="rg-n">' + a.regions.pending.n + '</span><span class="rg-v">' + a.regions.pending.label + '</span></div>' +
+      '<p class="rg-pendnote">' + a.regions.pending.n + ' — ' + a.regions.pending.note + '</p>' +
+    '</div></div>' +
+    '<p class="auc-note"><b>점선 ┆</b> = 감정가 100%. 막대가 점선 왼쪽이면 감정가보다 싸게(파랑), 오른쪽이면 비싸게(로즈) 낙찰됐습니다.</p>';
+
+  const casesHTML = '<div class="auc-cases">' + a.cases.map(function(c){
+    const hot = c.rate >= 100;
+    const tone = hot ? 'hot' : 'cool';
+    const w = Math.min(100, c.rate / MAXR * 100).toFixed(1);
+    return '<div class="case"><div class="case-hd"><span class="case-nm">' + c.n + '</span>' +
+      '<span class="case-tag ' + tone + '">' + c.fails + '</span></div>' +
+      '<div class="case-meta">' + c.loc + ' · ' + c.court + ' · ' + c.date + '</div>' +
+      '<div class="case-price"><span class="from">감정 ' + c.appr + '</span><span class="to">→ 낙찰 ' + c.bid + '</span></div>' +
+      '<div class="case-gauge"><i class="' + tone + '" style="width:' + w + '%"></i></div>' +
+      '<div class="case-bot"><span class="case-pct ' + tone + '">' + c.rate.toFixed(1) + '%</span><span class="case-vs">' + c.vs + '</span></div>' +
+      '<p class="case-note">' + c.note + '</p></div>';
+  }).join('') + '</div>';
+
+  const flowHTML = '<div class="auc-flow-body">' + a.flow.map(function(f, i){
+    const last = i === a.flow.length - 1;
+    return (i ? '<div class="fl-ar">↓</div>' : '') +
+      '<div class="fl-row' + (last ? ' fin' : '') + '"><span class="fl-k">' + f.k + '</span><span class="fl-v">' + f.v + '</span></div>';
+  }).join('') + '</div>';
+
+  $('#auctionBox').innerHTML =
+    '<div class="auc-card">' +
+      '<div class="auc-hd"><span class="sp">1장</span><h3>숫자 표</h3><span class="sn">결과부터 · 3초</span></div>' +
+      '<div class="auc-concl"><div class="c-top"><span class="c-q">🔨 결론</span><span class="c-warn">지지옥션 · 11월·12월 초 · 투자 권유 아님</span></div>' +
+        '<p class="c-main"><span class="am">25억↑ 고가 아파트</span>는 유찰 늘며 <span class="bl">할인 낙찰</span> · <span class="am">15억↓</span>는 <span class="ro">감정가 100% 방어</span></p>' +
+        '<p class="c-why">고가 경매 응찰자가 <b>7.7명 → 1.7명</b>으로 줄며 감정가 아래로 낙찰됐고, 중저가 경매는 감정가를 지켰습니다.</p></div>' +
+      '<table class="auc-tbl" aria-label="서울·경기 아파트 경매 지표 10월 대비 11월">' +
+        '<thead><tr><th class="h-name">구분</th><th class="h-prev">이전 (10월)</th><th class="h-now">최신 (11월)</th><th class="h-eval">평가</th></tr></thead>' +
+        '<tbody>' + a.table.map(function(r){
+          return '<tr><th scope="row" class="a-name">' + r.k + '</th>' +
+            '<td class="a-prev" data-label="이전 (10월)">' + r.prev + '</td>' +
+            '<td class="a-arrow">→</td>' +
+            '<td class="a-now ' + r.tone + '" data-label="최신 (11월)">' + r.now + '</td>' +
+            '<td class="a-eval" data-label="평가">' + r.eval + '</td></tr>';
+        }).join('') + '</tbody></table>' +
+      '<p class="auc-src">출처: 지지옥션 2026년 11월 경매동향(12/7 발표) · 한국경제·뉴스1·머니투데이·매일경제·아시아투데이 12/7~12 보도. 경기 10월 낙찰가율 87.3%는 매일경제 12/8 보도.</p>' +
+    '</div>' +
+
+    '<div class="auc-card">' +
+      '<div class="auc-hd"><span class="sp blue">지역</span><h3>지역별 낙찰가율</h3><span class="sn">한눈에 비교</span></div>' +
+      regHTML +
+    '</div>' +
+
+    '<div class="auc-card">' +
+      '<div class="auc-hd"><span class="sp">12월</span><h3>실제 유찰·할인 낙찰 사례</h3><span class="sn">법원경매정보 · 12/1~12/10</span></div>' +
+      casesHTML +
+      '<p class="auc-src">출처: 대법원 법원경매정보 매각 결과 · 지지옥션 · 서울경제(12/14) · 뉴스1(12/20) 보도. 낙찰가율 = 낙찰가 ÷ 감정가.</p>' +
+    '</div>' +
+
+    '<div class="auc-card flow">' +
+      '<div class="auc-hd"><span class="sp blue">2장</span><h3>생각 흐름</h3><span class="sn">왜 이렇게 됐나 · 3줄</span></div>' +
+      flowHTML +
+      '<p class="auc-src"><b>' + a.src + '</b><br>' + a.caveat + '</p>' +
+    '</div>';
+}
+
 /* 기간 표를 농도로 읽기 (숫자 옆에 색 밀도) */
 function decorateBench(){
   $$('.bench2 tbody td').forEach(function(td){
@@ -1792,6 +2116,7 @@ renderProvStrip();
 renderBoard();
 renderDeals();
 renderZones();
+renderAuction();
 decorateBench();
 
 /* ================= INIT ================= */
