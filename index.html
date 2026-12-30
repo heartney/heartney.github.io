@@ -111,6 +111,7 @@
   /* ── tool cards ─────────────────────── */
   .tools{display:grid;grid-template-columns:1fr;gap:10px}
   @media(min-width:620px){.tools{grid-template-columns:1fr 1fr}}
+  .tools.one{grid-template-columns:1fr}
 
   a.tool{
     display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:13px;
@@ -156,6 +157,7 @@
   .ico.macro{background:#EDF3FE;border-color:#D3E1FA}
   .ico.edu{background:#F0F0FB;border-color:#DEDEF5}
   .ico.game{background:#EAF7F1;border-color:#CFE9DD}
+  .ico.updates{background:#FFEFF5;border-color:#F7C5D7}
 
   /* ── paid block ─────────────────────── */
   .paid-grid{display:grid;grid-template-columns:1fr;gap:10px}
@@ -218,6 +220,23 @@
 
   <div class="sec-head">
     <span class="num">01</span>
+    <h2>오늘의 신상</h2>
+    <span class="note">매일 갱신 · 12/30 6건</span>
+  </div>
+
+  <div class="tools one">
+    <a class="tool" href="/updates/">
+      <div class="ico updates">🛍️</div>
+      <div class="t-body">
+        <div class="t-title"><strong>전국 신상 피드</strong><span class="tag new">NEW</span></div>
+        <p class="t-desc">디저트·콜라보·뷰티·패션·팝업</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="sec-head">
+    <span class="num">02</span>
     <h2>돈 되는 계산기</h2>
     <span class="note">10초면 끝</span>
   </div>
@@ -243,7 +262,7 @@
   </div>
 
   <div class="sec-head">
-    <span class="num">02</span>
+    <span class="num">03</span>
     <h2>시장 뷰</h2>
     <span class="note">매일 아침 8시 갱신</span>
   </div>
@@ -278,7 +297,7 @@
   </div>
 
   <div class="sec-head">
-    <span class="num">03</span>
+    <span class="num">04</span>
     <h2>사람·일상 도구</h2>
     <span class="note">가볍게 한 번</span>
   </div>
@@ -331,7 +350,7 @@
   </div>
 
   <div class="sec-head">
-    <span class="num">04</span>
+    <span class="num">05</span>
     <h2>더 깊이 파고 싶을 때</h2>
     <span class="note">유료 자료</span>
   </div>
