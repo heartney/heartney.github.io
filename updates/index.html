@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FFFFFF">
+<title>하트니 전국 신상 피드 · 2026-12-30 총 6건</title>
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta name="description" content="2026년 12월 30일 전국 신상 1~3회차 6건 — 파리바게뜨 복떡이 케이크, 투썸 생딸기 음료, 우마무스메×GS25, 바이오던스×해리포터, 아누아 배리어 리부트, T1×OHTNYC. 일정·장소·핵심 포인트·공식 출처를 한 장에.">
+<meta name="author" content="하트니">
+<link rel="canonical" href="https://heartney.github.io/updates/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하트니 전국 신상 피드">
+<meta property="og:title" content="하트니 전국 신상 피드 · 2026-12-30 총 6건">
+<meta property="og:description" content="오늘 나온 전국 신상·콜라보·팝업 6건을 회차·카테고리·지역으로 골라 보는 피드.">
+<meta property="og:url" content="https://heartney.github.io/updates/">
+<style>
+  :root{
+    --bg:#ffffff;
+    --card:#ffffff;
+    --fill:#f8f9fb;
+    --line:#e6e7eb;
+    --ink:#111111;
+    --sub:#4b5563;
+    --quiet:#6b7280;
+    --rose:#e85d8f;
+    --rose-deep:#d13f76;
+    --rose-ink:#a41a45;
+    --rose-tint:#fff1f6;
+    --rose-line:#f7c5d7;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px;line-height:1.55;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:16px 16px calc(44px + env(safe-area-inset-bottom))}
+
+  /* ---------- top / hero ---------- */
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+  .navlink{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:800;text-decoration:none;color:#374151;line-height:1}
+  .navlink.primary{background:var(--rose-tint);border-color:var(--rose-line);color:var(--rose-ink)}
+  .hero{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+  .datechip{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:var(--rose-tint);border:1px solid var(--rose-line);color:var(--rose-ink);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;line-height:1.2}
+  h1{margin:0;font-size:clamp(28px,7vw,40px);line-height:1.16;letter-spacing:-.035em;font-weight:900;text-wrap:balance}
+  .lead{margin:0;font-size:15px;line-height:1.6;color:var(--sub);font-weight:500}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:2px}
+  .stat{background:var(--fill);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+  .stat b{display:block;font-size:21px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+  .stat span{display:block;font-size:12px;color:var(--quiet);font-weight:700;margin-top:1px}
+  .stat.hot b{color:var(--rose-deep)}
+
+  /* ---------- controls ---------- */
+  .controls{background:#fff;padding:12px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:10px}
+  .search{position:relative}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--quiet)}
+  .search input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px 0 42px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:#fff;outline:none}
+  .search input::placeholder{color:#9aa1ac;font-weight:600}
+  .search input:focus{border-color:var(--rose)}
+  .frow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:start}
+  .flabel{font-size:12px;font-weight:900;color:var(--quiet);line-height:36px;letter-spacing:-.01em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:800;color:#374151;display:inline-flex;align-items:center;gap:5px;line-height:1;letter-spacing:-.01em;transition:background .12s,color .12s,border-color .12s}
+  .chip .n{font-size:11.5px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 6px;line-height:1.2}
+  .chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+  .chip[aria-pressed="true"] .n{background:rgba(255,255,255,.24);color:#fff}
+  .chip:active{background:var(--rose-tint)}
+  .countline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 10px;font-size:13px;color:var(--sub);font-weight:700}
+  .countline b{color:var(--rose-deep);font-size:15px;font-weight:900}
+  .countline button{border:none;background:none;color:var(--rose-deep);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:2px;min-height:36px;padding:0 2px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px rgba(17,17,17,.03);min-width:0}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+  .b-slot{background:var(--rose);color:#fff;font-size:12px;font-weight:900;padding:4px 9px;border-radius:999px;line-height:1.2;white-space:nowrap}
+  .b-cat{background:var(--rose-tint);border:1px solid var(--rose-line);color:var(--rose-ink);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.2;white-space:nowrap}
+  .region{flex:0 0 auto;max-width:48%;text-align:center;font-size:12px;font-weight:800;color:#374151;background:var(--fill);border:1px solid var(--line);padding:4px 9px;border-radius:12px;line-height:1.3}
+  .title{margin:0 0 8px;font-size:20px;line-height:1.32;font-weight:900;letter-spacing:-.025em}
+  .summary{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#374151;font-weight:500}
+  .meta{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+  .mrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:9px 12px;align-items:start;background:var(--fill);border-top:1px solid var(--line)}
+  .mrow:first-child{border-top:0}
+  .mrow .k{font-size:12px;font-weight:900;color:var(--rose-deep);line-height:1.6}
+  .mrow .v{font-size:13.5px;font-weight:700;color:#1f2329;line-height:1.5}
+  .hl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+  .hl li{position:relative;padding-left:16px;font-size:14px;line-height:1.55;font-weight:600;color:#1f2329}
+  .hl li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--rose)}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+  .tags span{font-size:12.5px;font-weight:700;color:var(--rose-ink);background:var(--rose-tint);border-radius:8px;padding:3px 7px;line-height:1.35}
+  .src{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline;font-size:13px;line-height:1.6;color:var(--sub);font-weight:600}
+  .src .k{font-size:12px;font-weight:900;color:var(--ink);background:var(--fill);border:1px solid var(--line);border-radius:8px;padding:2px 7px;line-height:1.4}
+  .src .sv{min-width:0}
+  .src a{color:var(--rose-deep);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+  .empty{display:none;text-align:center;padding:36px 16px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--sub);font-weight:700;font-size:14.5px;line-height:1.6}
+  .empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+
+  /* ---------- footer ---------- */
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
+  .notice{background:var(--fill);border:1px solid var(--line);border-radius:16px;padding:13px 14px;font-size:13px;line-height:1.6;color:var(--sub);font-weight:600}
+  .notice b{color:var(--ink);font-weight:900}
+  .footlinks{display:flex;flex-wrap:wrap;gap:8px}
+  .footlinks a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font-size:13.5px;font-weight:800;text-decoration:none;color:#374151}
+  .footlinks a.primary{background:var(--rose-tint);border-color:var(--rose-line);color:var(--rose-ink)}
+  .stamp{font-size:12px;color:var(--quiet);font-weight:600;line-height:1.6}
+
+  /* ---------- wide ---------- */
+  @media (min-width:820px){
+    .wrap{padding:28px 24px 56px}
+    .controls{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);margin:0 -24px;padding-left:24px;padding-right:24px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .stats{max-width:460px}
+  }
+  @media (max-width:380px){
+    .stat b{font-size:19px}
+    .chip{font-size:13px;padding:0 10px}
+    .title{font-size:18.5px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topline">
+    <a class="navlink" href="/">← 홈</a>
+    <a class="navlink primary" href="https://litt.ly/heartney20" target="_blank" rel="noopener">litt.ly/heartney20 ↗</a>
+  </div>
+
+  <header class="hero">
+    <span class="datechip">@heartney20 · 2026-12-30 기준 · 총 6건</span>
+    <h1>하트니 전국 신상 피드</h1>
+    <p class="lead">오늘 나온 전국 신상 6건 — 디저트·카페, 덕질템·콜라보, 뷰티·패션, 팝업스토어. 어디서 언제 살 수 있는지 한 장에 정리했습니다.</p>
+    <div class="stats" aria-label="회차별 건수">
+      <div class="stat hot"><b>6</b><span>전체</span></div>
+      <div class="stat"><b>2</b><span>1회차</span></div>
+      <div class="stat"><b>2</b><span>2회차</span></div>
+      <div class="stat"><b>2</b><span>3회차</span></div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="검색과 필터">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="검색 — 파리바게뜨, 딸기, 성수, 해리포터…" aria-label="신상 검색">
+    </div>
+    <div id="filters"></div>
+  </section>
+
+  <div class="countline">
+    <span><b id="shown">6</b>건 표시 중 · 2026-12-30 기준</span>
+    <button type="button" id="reset">필터 초기화</button>
+  </div>
+
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <div class="empty" id="empty"><b>조건에 맞는 신상이 없어요</b>검색어를 줄이거나 ‘전체’로 돌아가 보세요.</div>
+
+  <footer class="foot">
+    <p class="notice"><b>가격·재고·운영 일정은 공식 출처와 매장 기준이며 변동될 수 있습니다.</b> 방문·구매 전 각 공식 채널에서 일정과 재고를 한 번 더 확인하세요.</p>
+    <div class="footlinks">
+      <a class="primary" href="https://litt.ly/heartney20" target="_blank" rel="noopener">litt.ly/heartney20</a>
+      <a href="mailto:doraemon028@naver.com">문의 doraemon028@naver.com</a>
+      <a href="/">홈으로</a>
+    </div>
+    <span class="stamp">2026-12-30 기준 · 총 6건 · @heartney20 · 문의 doraemon028@naver.com · litt.ly/heartney20</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 데이터: 2026-12-30 전국 신상 1~3회차 6건 ---------- */
+  var ITEMS = [
+    {
+      "id": "20261230-slot1-parisbaguette-boktteok-cake",
+      "category": "디저트",
+      "categories": ["디저트", "베이커리", "신상"],
+      "region": "전국",
+      "slot": "1회차",
+      "date": "2026-12-30",
+      "title": "파리바게뜨, 2027년 새해 기념 한복 모양 '복(福)떡이 케이크' 출시",
+      "summary": "파리바게뜨가 2027년 '붉은 양의 해'를 맞아 찹쌀떡 속에 바닐라·딸기 무스와 치즈 큐브를 채운 한복 모양의 떡 케이크 '복(福)떡이 케이크'를 12월 30일 출시합니다.",
+      "location": "전국 파리바게뜨 매장",
+      "schedule": "2026.12.30 출시 발표 / 춘식이 키링 세트 사전예약 ~2027.01.03",
+      "highlights": [
+        "배씨댕기·저고리 모양 장식의 찹쌀떡 케이크(딸기 무스·치즈 큐브 속재료)",
+        "금박 '새해 福 많이 받으세양' 데코픽: 케이크 구매 시 1,000원 추가",
+        "양 옷 춘식이 키링 세트: 카카오프렌즈 제품 포함 2만 원 이상 구매 시 9,900원",
+        "케이크 단품 가격은 매장·공식 앱 확인"
+      ],
+      "tags": ["파리바게뜨", "복떡이케이크", "떡케이크", "새해디저트", "전국베이커리"],
+      "imageUrl": "",
+      "sourceNote": "매일경제 (https://www.mk.co.kr/news/business/12245834)"
+    },
+    {
+      "id": "20261230-slot1-twosome-strawberry-drinks",
+      "category": "카페",
+      "categories": ["카페", "음료", "시즌한정"],
+      "region": "전국",
+      "slot": "1회차",
+      "date": "2026-12-30",
+      "title": "투썸플레이스, 당류 75% 낮춘 '생딸기 라떼' 등 겨울 딸기 음료 4종 출시 예고",
+      "summary": "투썸플레이스가 1월 4일 전국 매장에서 제철 스트로베리 음료 4종을 시즌 한정 출시하며, 1월 3일까지 투썸하트 앱 사전알림 신청 시 10% 할인 쿠폰을 전원 증정합니다.",
+      "location": "전국 투썸플레이스 매장 (일부 매장 판매 여부 상이)",
+      "schedule": "사전알림 2026.12.28 ~ 2027.01.03 / 전국 출시 2027.01.04",
+      "highlights": [
+        "생딸기 라떼(신메뉴): 작년 시즌 딸기 라떼(R) 대비 당류 약 75% 저감",
+        "생딸기 주스(지난 시즌 약 73만 잔 판매)·딸기 요거트 드링크·딸기 돌체 라떼 포함 4종",
+        "앱 사전알림 신청 전원 10% 할인 쿠폰(택1) + 추첨 100명 무료 음료 쿠폰",
+        "메뉴별 가격은 전국 매장·투썸하트 앱 확인"
+      ],
+      "tags": ["투썸플레이스", "생딸기라떼", "생딸기주스", "카페신메뉴", "할인쿠폰"],
+      "imageUrl": "",
+      "sourceNote": "뉴스와이어 보도자료 (https://www.newswire.co.kr/newsRead.php?no=1050324)"
+    },
+    {
+      "id": "20261230-slot2-umamusume-gs25",
+      "category": "덕질템",
+      "categories": ["덕질템", "콜라보", "굿즈"],
+      "region": "전국",
+      "slot": "2회차",
+      "date": "2026-12-30",
+      "title": "우마무스메 프리티 더비 × GS25 전국 콜라보 시작 (포토카드 34종)",
+      "summary": "카카오게임즈의 '우마무스메 프리티 더비'와 GS25의 한국 첫 대형 콜라보가 12월 30일 전국 매장에서 시작됐습니다. 콜라보 햄버거 4종·포토카드 34종과 도시락 5종 인게임 쿠폰을 선보입니다.",
+      "location": "전국 GS25 매장",
+      "schedule": "2026.12.30(수) ~ 2027.02.09(화) (도시락 5종 쿠폰: 2026.12.30 ~ 2027.01.26)",
+      "highlights": [
+        "콜라보 햄버거 4종 및 포토카드 34종 구성",
+        "도시락 5종 구매 시 인게임 쿠폰 제공",
+        "GS Pay 결제 및 우리동네GS 앱 연계 한정 굿즈 이벤트",
+        "세부 품목별 가격은 전국 GS25 매장 확인"
+      ],
+      "tags": ["우마무스메", "GS25", "캐릭터콜라보", "포토카드", "한정굿즈"],
+      "imageUrl": "",
+      "sourceNote": "우마무스메 공식 카페 (https://m.cafe.daum.net/umamusume-kor/Z4os/818), 아이러브PC방 (https://www.ilovepcbang.com/news/articleView.html?idxno=204335)"
+    },
+    {
+      "id": "20261230-slot2-biodance-harrypotter",
+      "category": "콜라보",
+      "categories": ["콜라보", "굿즈", "팝업스토어", "뷰티"],
+      "region": "전국 / 서울 성수",
+      "slot": "2회차",
+      "date": "2026-12-30",
+      "title": "바이오던스 × 해리포터 한정판 7종 출시 & 성수 팝업 오픈",
+      "summary": "호그와트 네 기숙사를 테마로 한 바이오던스 해리포터 한정판 7종이 12월 31일 전국 올리브영 온·오프라인에서 출시되며, 성수에서 단독·연합 팝업이 함께 열립니다.",
+      "location": "전국 올리브영 온·오프라인 / 서울 성수 올리브영 뷰티맨션·N성수 트렌드팟",
+      "schedule": "출시 2026.12.31 / 단독 팝업 2026.12.31 ~ 2027.01.31 / 연합 팝업 2026.12.31 ~ 2027.01.13",
+      "highlights": [
+        "리얼 딥 마스크 7+1매 기획 4종: 정가 35,000원(세일가 29,900원~), 기숙사별 후크 걸이 증정",
+        "콜라겐(그리핀도르)·세라놀(래번클로)·씨 켈프(슬리데린)·비타(후플푸프) 4종 구성",
+        "일정 금액 이상 구매 시 '해피버스데이 해리 케이크 무드등' 증정 예정",
+        "성수 단독 팝업에서 스탬프 투어·체험존·포토존 운영"
+      ],
+      "tags": ["바이오던스", "해리포터", "올리브영", "한정판에디션", "성수팝업"],
+      "imageUrl": "",
+      "sourceNote": "뉴스탭 (https://www.newstap.co.kr/news/articleView.html?idxno=341165), 올리브영 공식몰 (https://m.oliveyoung.co.kr/m/goods/getGoodsDetail.do?goodsNo=A000000221807)"
+    },
+    {
+      "id": "20261230-slot3-anua-barrier-reboot",
+      "category": "뷰티",
+      "categories": ["뷰티", "스킨케어", "라이프스타일"],
+      "region": "전국",
+      "slot": "3회차",
+      "date": "2026-12-30",
+      "title": "아누아, 피부 장벽 신상 '배리어 리부트' 3종 출시 & 올영 최대 66% 할인",
+      "summary": "아누아가 독자 성분 'ML3 프리커서'를 적용한 피부 장벽 특화 스킨케어 '배리어 리부트' 3종을 12월 30일 출시했습니다. 12월 31일부터 전국 올리브영 '1월 올영픽' 행사에서 한정 기획세트와 할인을 진행합니다.",
+      "location": "전국 올리브영 온·오프라인",
+      "schedule": "출시 2026.12.30 / 1월 올영픽 2026.12.31 ~ 2027.01.31 / 주요 제품 할인 ~2027.01.07",
+      "highlights": [
+        "데일리 모이스처라이저·인텐시브 크림·데일리 로션 3종 구성",
+        "국내 전용 데일리 로션은 4세 이상 어린이부터 성인까지 사용 가능",
+        "2027년 1월 7일까지 주요 제품 최대 66% 할인 행사 진행",
+        "품목별 상세 가격은 올리브영 공식몰·매장 확인"
+      ],
+      "tags": ["아누아", "배리어리부트", "올리브영", "올영픽", "더마스킨케어"],
+      "imageUrl": "",
+      "sourceNote": "뉴스핌 (https://www.newspim.com/news/view/20261230000311)"
+    },
+    {
+      "id": "20261230-slot3-t1-ohtnyc-starbound",
+      "category": "패션",
+      "categories": ["패션", "콜라보", "팝업스토어"],
+      "region": "서울 여의도",
+      "slot": "3회차",
+      "date": "2026-12-30",
+      "title": "T1 × OHTNYC 협업 패션·주얼리 컬렉션 '스타바운드' 공개 & 팝업",
+      "summary": "e스포츠 게임단 T1이 뉴욕 기반 주얼리·패션 브랜드 OHTNYC와 손잡고 의류·액세서리·선수별 펜던트 등을 담은 협업 컬렉션 '스타바운드(STARBOUND)'를 12월 30일 공개했습니다.",
+      "location": "더현대 서울 지하 2층 팝업스토어",
+      "schedule": "발표 2026.12.30 / 팝업스토어 2026.12.31 ~ 2027.01.06",
+      "highlights": [
+        "T1과 OHTNYC 시그니처 '별' 모티프를 결합한 협업 컬렉션",
+        "의류·액세서리부터 선수별 펜던트·반지·귀걸이 라인업 구성",
+        "더현대 서울 지하 2층 오프라인 팝업스토어 운영",
+        "제품별 상세 가격은 팝업 현장 및 공식 안내 확인"
+      ],
+      "tags": ["T1", "OHTNYC", "스타바운드", "더현대서울", "패션콜라보"],
+      "imageUrl": "",
+      "sourceNote": "연합뉴스 (https://www.yna.co.kr/view/AKR20261230063400017)"
+    }
+  ];
+
+  var SLOT_OPTS = ['전체', '1회차', '2회차', '3회차'];
+  var CAT_GROUPS = {
+    '디저트·카페': ['디저트', '카페'],
+    '덕질템·콜라보': ['덕질템', '콜라보'],
+    '뷰티·패션': ['뷰티', '패션'],
+    '팝업스토어': ['팝업스토어']
+  };
+  var CAT_OPTS = ['전체'].concat(Object.keys(CAT_GROUPS));
+  var REGION_OPTS = ['전체', '전국', '서울 성수', '서울 여의도'];
+
+  var state = { slot: '전체', cat: '전체', region: '전체', q: '' };
+
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var filterBox = document.getElementById('filters');
+  var shown = document.getElementById('shown');
+  var qInput = document.getElementById('q');
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function matchSlot(it, v){ return v === '전체' || it.slot === v; }
+  function matchCat(it, v){
+    if (v === '전체') return true;
+    var set = [it.category].concat(it.categories || []);
+    return CAT_GROUPS[v].some(function(c){ return set.indexOf(c) >= 0; });
+  }
+  function matchRegion(it, v){
+    if (v === '전체') return true;
+    if (v === '전국') return it.region.indexOf('전국') >= 0;
+    if (v === '서울 성수') return it.region.indexOf('성수') >= 0;
+    if (v === '서울 여의도') return it.region.indexOf('여의도') >= 0;
+    return true;
+  }
+  function matchQ(it, q){
+    if (!q) return true;
+    var hay = [it.title, it.summary, (it.tags || []).join(' '), it.location].join(' ').toLowerCase();
+    return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){ return hay.indexOf(w) >= 0; });
+  }
+  function passes(it, st){
+    return matchSlot(it, st.slot) && matchCat(it, st.cat) && matchRegion(it, st.region) && matchQ(it, st.q);
+  }
+
+  function sourceHTML(note){
+    var re = /([^,(]+?)\s*\((https?:\/\/[^)\s]+)\)/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(note))) {
+      if (m.index > last) out += esc(note.slice(last, m.index));
+      var name = m[1].trim();
+      var url = m[2].trim();
+      out += '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(name) + ' ↗</a>';
+      last = re.lastIndex;
+    }
+    if (last < note.length) out += esc(note.slice(last));
+    return out;
+  }
+
+  function cardHTML(it){
+    var cats = (it.categories || [it.category]).map(function(c){
+      return '<span class="b-cat">' + esc(c) + '</span>';
+    }).join('');
+    var hls = (it.highlights || []).map(function(h){
+      return '<li>' + esc(h) + '</li>';
+    }).join('');
+    var tags = (it.tags || []).map(function(t){
+      return '<span>#' + esc(t) + '</span>';
+    }).join('');
+    return '<article class="card" id="' + esc(it.id) + '">'
+      + '<div class="card-top"><div class="badges"><span class="b-slot">' + esc(it.slot) + '</span>' + cats + '</div>'
+      + '<span class="region">' + esc(it.region) + '</span></div>'
+      + '<h2 class="title">' + esc(it.title) + '</h2>'
+      + '<p class="summary">' + esc(it.summary) + '</p>'
+      + '<div class="meta">'
+      + '<div class="mrow"><span class="k">일정</span><span class="v">' + esc(it.schedule) + '</span></div>'
+      + '<div class="mrow"><span class="k">장소</span><span class="v">' + esc(it.location) + '</span></div>'
+      + '</div>'
+      + '<ul class="hl">' + hls + '</ul>'
+      + '<div class="tags">' + tags + '</div>'
+      + '<div class="src"><span class="k">공식 출처</span><span class="sv">' + sourceHTML(it.sourceNote) + '</span></div>'
+      + '</article>';
+  }
+
+  function optionsFor(group){
+    if (group === 'slot') return SLOT_OPTS;
+    if (group === 'cat') return CAT_OPTS;
+    return REGION_OPTS;
+  }
+  function countsFor(group){
+    var out = {};
+    optionsFor(group).forEach(function(o){
+      var st = { slot: state.slot, cat: state.cat, region: state.region, q: state.q };
+      st[group] = o;
+      out[o] = ITEMS.filter(function(it){ return passes(it, st); }).length;
+    });
+    return out;
+  }
+  function chipRow(label, group, opts, val, counts){
+    var html = '<div class="frow"><span class="flabel">' + label + '</span><div class="chips" role="group" aria-label="' + label + ' 필터">';
+    opts.forEach(function(o){
+      html += '<button type="button" class="chip" data-group="' + group + '" data-val="' + esc(o) + '" aria-pressed="' + (o === val ? 'true' : 'false') + '">'
+        + esc(o) + '<span class="n">' + counts[o] + '</span></button>';
+    });
+    return html + '</div></div>';
+  }
+
+  function render(){
+    var list = ITEMS.filter(function(it){ return passes(it, state); });
+    grid.innerHTML = list.map(cardHTML).join('');
+    grid.style.display = list.length ? '' : 'none';
+    empty.style.display = list.length ? 'none' : 'block';
+    shown.textContent = list.length;
+    filterBox.innerHTML =
+      chipRow('회차', 'slot', SLOT_OPTS, state.slot, countsFor('slot')) +
+      chipRow('카테고리', 'cat', CAT_OPTS, state.cat, countsFor('cat')) +
+      chipRow('지역', 'region', REGION_OPTS, state.region, countsFor('region'));
+  }
+
+  filterBox.addEventListener('click', function(e){
+    var b = e.target.closest('button.chip');
+    if (!b) return;
+    var group = b.getAttribute('data-group');
+    var val = b.getAttribute('data-val');
+    if (group === 'slot') state.slot = val;
+    else if (group === 'cat') state.cat = val;
+    else if (group === 'region') state.region = val;
+    render();
+  });
+
+  qInput.addEventListener('input', function(){
+    state.q = qInput.value || '';
+    render();
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    state = { slot: '전체', cat: '전체', region: '전체', q: '' };
+    qInput.value = '';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
