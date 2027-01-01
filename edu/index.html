@@ -1865,6 +1865,12 @@
         </button>
       </div>
       <p class="hero-shot-note">👆 누르면 72쪽 PDF 중 앞 5쪽을 무료로 넘겨볼 수 있어요.</p>
+      <button type="button" class="qd-launch" id="qdLaunch" aria-expanded="false" aria-controls="qdOverlay">
+        <span class="qd-badge">1분 진단</span>
+        <span class="qd-ltxt"><b>⏱️ 우리 아이 생각력·문해력 5문항 빠른 체크</b><span>로그인 없이 5개만 누르면 약한 힘과 오늘 10분 루틴이 나와요</span></span>
+        <span class="qd-lgo" aria-hidden="true">→</span>
+      </button>
+      <div class="qd-last" id="qdLast" hidden></div>
       <nav class="m-paths" aria-label="시작 길 4개">
         <a class="mpath m1" id="mpToday" href="#/g1/kor/g1-kor-02">
           <span class="mp-no" aria-hidden="true">1</span>
@@ -8678,6 +8684,166 @@ window.__EDU={UNITS:UNITS,SITES:SITES,SRC:SRC,GMAP:GMAP,UMAP:UMAP,isDone:isDone,
 })();
 </script>
 
+<style id="qdStyle">
+  .qd-launch{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 6px;padding:14px 16px;border:2.2px solid var(--ink);border-radius:16px;background:var(--my);color:var(--ink);text-align:left;cursor:pointer;font-family:var(--body);box-shadow:0 3px 0 rgba(27,27,27,.14);transition:transform .12s ease}
+  .qd-launch:hover{transform:translateY(-1px)}
+  .qd-badge{flex:0 0 auto;padding:5px 9px;border-radius:999px;background:var(--ink);color:#FEF08A;font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .qd-ltxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .qd-ltxt b{font-size:15.5px;font-weight:900;line-height:1.25}
+  .qd-ltxt span{font-size:12.5px;color:#3F3E36;line-height:1.3}
+  .qd-lgo{flex:0 0 auto;font-size:20px;font-weight:900}
+  .qd-last{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#FFFFFF;border:1.5px solid rgba(27,27,27,.18);font-size:12.5px;color:var(--ink2);text-align:left}
+  .qd-last b{color:var(--ink)}
+  .qd-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,20,18,.58);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+  .qd-overlay[hidden]{display:none}
+  @media(min-width:640px){.qd-overlay{align-items:center}}
+  .qd-sheet{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:#FFFFFF;border:2.5px solid var(--ink);border-radius:20px;padding:20px 18px 22px;box-shadow:0 16px 40px rgba(0,0,0,.22);color:var(--ink);font-family:var(--body)}
+  .qd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .qd-top b{font-size:17px;font-weight:900}
+  .qd-close{border:1.8px solid var(--ink);background:#FBFAF6;color:var(--ink);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .qd-prog{height:8px;background:#EEECE4;border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .qd-prog i{display:block;height:100%;background:var(--ink);transition:width .2s ease}
+  .qd-step-k{display:inline-block;padding:3px 8px;border-radius:6px;background:var(--my);font-size:12px;font-weight:800;margin-bottom:8px}
+  .qd-q{font-size:18px;font-weight:900;line-height:1.38;margin:0 0 14px;letter-spacing:-.02em}
+  .qd-opts{display:flex;flex-direction:column;gap:9px}
+  .qd-opt{width:100%;padding:13px 14px;border:2px solid rgba(27,27,27,.22);border-radius:13px;background:#FBFAF6;color:var(--ink);font-size:14.5px;font-weight:700;text-align:left;cursor:pointer;line-height:1.35;transition:border-color .12s,background .12s}
+  .qd-opt:hover{border-color:var(--ink);background:#FEF9C3}
+  .qd-back{margin-top:12px;background:none;border:none;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
+  .qd-res-head{padding:14px;border-radius:14px;background:#FBFAF6;border:2px solid var(--ink);margin-bottom:14px}
+  .qd-res-score{font-size:26px;font-weight:900;margin:0 0 4px}
+  .qd-res-sub{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.45}
+  .qd-bars{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .qd-brow{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+  .qd-btrack{height:10px;background:#EEECE4;border-radius:999px;overflow:hidden}
+  .qd-bfill{height:100%;border-radius:999px;background:#6FA84B}
+  .qd-bfill.low{background:#E4572E}
+  .qd-bfill.mid{background:#E5A100}
+  .qd-pick{padding:13px 14px;border-radius:14px;background:#FEF9C3;border:2px solid var(--ink);margin-bottom:12px}
+  .qd-pick h4{margin:0 0 5px;font-size:14.5px;font-weight:900}
+  .qd-pick p{margin:0;font-size:13.5px;line-height:1.48;color:#2E2D27}
+  .qd-acts{display:flex;flex-direction:column;gap:8px}
+  .qd-go{display:block;width:100%;text-align:center;text-decoration:none;padding:13px 14px;border-radius:13px;background:var(--ink);color:#FEF08A;font-size:15px;font-weight:900;border:2px solid var(--ink);cursor:pointer}
+  .qd-subact{display:block;width:100%;text-align:center;padding:11px 14px;border-radius:13px;background:#FFFFFF;color:var(--ink);font-size:13.5px;font-weight:800;border:1.8px solid rgba(27,27,27,.28);cursor:pointer}
+  .qd-sunday{margin-top:10px;font-size:12px;color:var(--ink2);text-align:center;line-height:1.45}
+</style>
+<div class="qd-overlay" id="qdOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="qdTitle">
+  <div class="qd-sheet">
+    <div class="qd-top">
+      <b id="qdTitle">⏱️ 생각력·문해력 5문항 빠른 체크</b>
+      <button type="button" class="qd-close" id="qdClose">닫기</button>
+    </div>
+    <div class="qd-prog" aria-hidden="true"><i id="qdProgBar" style="width:20%"></i></div>
+    <div id="qdBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var QS=[
+    {key:"lit",label:"문해력·어휘",q:"아이가 짧은 글을 읽고 '무슨 뜻이야?'라고 물었을 때, 자기 말로 다시 설명하나요?",
+      opts:[{t:"거의 못 하거나 낱말 하나만 말해요",s:0},{t:"힌트를 주면 절반쯤 이어 말해요",s:1},{t:"줄거리와 핵심 뜻을 자기 말로 말해요",s:2}],
+      tip:"오늘은 '한자·어휘 열쇠'에서 낱말 1개만 뽑아, 아이가 엄마에게 10초 설명하게 해 보세요.",
+      cta:"🔑 어휘·독서 10분 탐구 바로 열기",href:"#/lab/vocab"},
+    {key:"hav",label:"하브루타 질문",q:"책이나 영상을 본 뒤, 아이가 스스로 '왜?' 또는 '만약에?' 질문을 꺼내나요?",
+      opts:[{t:"질문 없이 '재밌었어'로 끝나요",s:0},{t:"엄마가 먼저 물으면 짧게 답해요",s:1},{t:"자기 생각이나 반박 질문을 이어가요",s:2}],
+      tip:"정답 대신 '사실 1개 → 상상 1개 → 생활 적용 1개' 딱 3줄만 5분간 주고받아 보세요.",
+      cta:"💬 독서 탐구 노트 바로 열기",href:"#/lab/read"},
+    {key:"ib",label:"개념·연결",q:"새로운 내용을 배울 때 예전에 알던 경험이나 다른 과목과 연결해 말하나요?",
+      opts:[{t:"그날 배운 것만 외우고 금방 잊어요",s:0},{t:"옆에서 '저번에 본 거랑 비슷하지?' 하면 떠올려요",s:1},{t:"스스로 비슷한 사례나 이유를 붙여요",s:2}],
+      tip:"오늘 추천 1단원만 열고, 마지막에 '이건 우리 집 어디에 쓰일까?' 질문 1개를 붙여 보세요.",
+      cta:"🎒 오늘의 추천 1단원 바로 시작",href:"#/g1/kor/g1-kor-02"},
+    {key:"res",label:"역경 수습",q:"준비물을 빼먹거나 문제가 막혔을 때, 스스로 다음 방법을 먼저 찾아보나요?",
+      opts:[{t:"바로 포기하거나 엄마·선생님을 불러요",s:0},{t:"짜증을 내다가 방법을 알려 주면 해요",s:1},{t:"'이거 말고 이렇게 해 볼까?' 대안을 말해요",s:2}],
+      tip:"망친 상황에서 바로 대신 해 주지 말고, 5초만 기다린 뒤 '지금 할 수 있는 1가지'를 고르게 해 보세요.",
+      cta:"🌳 큰 나무에서 초1 단원 보기",href:"#/g1"},
+    {key:"ai",label:"팩트·AI 검증",q:"유튜브·AI가 알려 준 내용을 볼 때 '진짜 맞아?' 하고 한 번 확인해 본 적이 있나요?",
+      opts:[{t:"화면에 나오면 그대로 다 믿어요",s:0},{t:"엄마가 '진짜일까?' 물어야 멈칫해요",s:1},{t:"다른 책이나 공식 사이트에서 다시 찾아봐요",s:2}],
+      tip:"이번 주 무료 공식 학습 사이트 1곳만 아이와 같이 열어 '출처가 어디인지' 찾는 놀이를 해 보세요.",
+      cta:"🎁 무료 꿀사이트 29곳 보러 가기",href:"#/free"}
+  ];
+  var KEY="edu_qd_v1";
+  var overlay=document.getElementById("qdOverlay"),body=document.getElementById("qdBody"),bar=document.getElementById("qdProgBar"),launch=document.getElementById("qdLaunch"),lastEl=document.getElementById("qdLast"),closeBtn=document.getElementById("qdClose");
+  if(!overlay||!body||!launch) return;
+  var step=0,ans=[];
+
+  function loadLast(){
+    try{
+      var raw=localStorage.getItem(KEY); if(!raw) return;
+      var d=JSON.parse(raw); if(!d||typeof d.total!=="number") return;
+      lastEl.hidden=false;
+      lastEl.innerHTML="최근 체크(<b>"+d.date+"</b>): <b>"+d.total+"/10점</b> · 먼저 키울 힘 <b>"+d.weakLabel+"</b>";
+    }catch(e){}
+  }
+  function todayStr(){
+    var now=new Date(),m=now.getMonth()+1,day=now.getDate();
+    return now.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day;
+  }
+  function open(){
+    step=0; ans=[]; overlay.hidden=false; launch.setAttribute("aria-expanded","true"); renderQ();
+  }
+  function close(){
+    overlay.hidden=true; launch.setAttribute("aria-expanded","false");
+  }
+  function renderQ(){
+    var q=QS[step];
+    bar.style.width=((step+1)/QS.length*100)+"%";
+    var h='<span class="qd-step-k">질문 '+(step+1)+' / '+QS.length+' · '+q.label+'</span>'+
+          '<h3 class="qd-q">'+q.q+'</h3>'+
+          '<div class="qd-opts">';
+    q.opts.forEach(function(o,idx){
+      h+='<button type="button" class="qd-opt" data-qd-pick="'+idx+'">'+o.t+'</button>';
+    });
+    h+='</div>';
+    if(step>0) h+='<button type="button" class="qd-back" id="qdBack">← 이전 질문</button>';
+    body.innerHTML=h;
+  }
+  function renderRes(){
+    bar.style.width="100%";
+    var total=0,weakIdx=0,minS=99;
+    ans.forEach(function(s,i){ total+=s; if(s<minS){ minS=s; weakIdx=i; } });
+    var weak=QS[weakIdx];
+    var level=total>=8?"탄탄한 생각력!":total>=5?"균형 잡는 중!":"기초 루틴 시작!";
+    var sub=total>=8?"이미 잘 크고 있어요. 가장 낮은 영역만 주 2회 가볍게 보완하면 충분합니다."
+           :total>=5?"지금 딱 습관 붙이기 좋은 시기예요. 아래 1가지만 오늘 10분 해 보세요."
+           :"학원 늘리기 전에 매일 10분 말로 꺼내는 루틴부터 시작하면 확 달라져요.";
+    try{ localStorage.setItem(KEY,JSON.stringify({date:todayStr(),total:total,weakLabel:weak.label})); }catch(e){}
+    loadLast();
+
+    var bars='';
+    QS.forEach(function(q,i){
+      var s=ans[i],pct=s===0?16:(s===1?55:100),cls=s===0?"low":(s===1?"mid":"");
+      bars+='<div class="qd-brow"><span>'+q.label+'</span><span class="qd-btrack"><i class="qd-bfill '+cls+'" style="display:block;width:'+pct+'%"></i></span><span>'+s+'/2</span></div>';
+    });
+
+    body.innerHTML=
+      '<div class="qd-res-head"><p class="qd-res-score">'+total+' / 10점 · '+level+'</p><p class="qd-res-sub">'+sub+'</p></div>'+
+      '<div class="qd-bars">'+bars+'</div>'+
+      '<div class="qd-pick"><h4>🎯 먼저 키울 힘: '+weak.label+'</h4><p>'+weak.tip+'</p></div>'+
+      '<div class="qd-acts">'+
+        '<a class="qd-go" id="qdGoLink" href="'+weak.href+'">'+weak.cta+' →</a>'+
+        '<button type="button" class="qd-subact" id="qdRetry">다시 체크하기</button>'+
+      '</div>'+
+      '<p class="qd-sunday">💡 <b>일요일 저녁 10분 루틴</b>: 매주 한 번 다시 눌러 점수 변화를 확인해 보세요. 기록은 이 기기에만 자동 저장됩니다.</p>';
+  }
+
+  launch.addEventListener("click",open);
+  closeBtn.addEventListener("click",close);
+  overlay.addEventListener("click",function(e){ if(e.target===overlay) close(); });
+  body.addEventListener("click",function(e){
+    var p=e.target.closest("[data-qd-pick]");
+    if(p){
+      var idx=parseInt(p.getAttribute("data-qd-pick"),10);
+      ans[step]=QS[step].opts[idx].s;
+      if(step<QS.length-1){ step++; renderQ(); } else { renderRes(); }
+      return;
+    }
+    if(e.target.id==="qdBack"){ if(step>0){ step--; renderQ(); } return; }
+    if(e.target.id==="qdRetry"){ step=0; ans=[]; renderQ(); return; }
+    if(e.target.id==="qdGoLink"){ close(); }
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!overlay.hidden) close(); });
+  loadLast();
+})();
+</script>
 </body>
 
 </html>
