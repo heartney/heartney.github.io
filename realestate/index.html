@@ -879,6 +879,50 @@
   .fl-row.fin .fl-k{color:#BE123C;padding-top:3px}
   .fl-row.fin .fl-v{color:#111827;font-weight:900}
   .fl-row.fin .fl-v b{color:#BE123C}
+
+  /* ---------- ⑨ 정비사업 / ⑩ 도시개발·교통 (밝은 흰 바탕 · 3색 상태 표 · 예상 결과+인사이트) ---------- */
+  .dev-no{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:6px;background:#111827;color:#FFE45C;
+    font-family:var(--font-num);font-size:15px;flex:0 0 auto;
+  }
+  .dev-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+  @media (max-width:620px){.dev-grid3{grid-template-columns:1fr}}
+  .dev-col{background:#FFFFFF;border:1.5px solid var(--line-strong);border-radius:6px;overflow:hidden}
+  .dev-col-h{padding:7px 10px;color:#FFFFFF;font-size:12px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+  .dev-col-h.g{background:#0A6B45}
+  .dev-col-h.a{background:#B45309}
+  .dev-col-h.r{background:#B91C1C}
+  .dev-col-b{padding:8px 10px;font-size:11.5px;line-height:1.5}
+  .dev-col-b .it{padding:5px 0;border-bottom:1px dashed var(--line)}
+  .dev-col-b .it:last-child{border-bottom:0}
+  .dev-col-b b{color:#111827}
+  .dev-mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+  @media (max-width:620px){.dev-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .dev-tile{background:#FFFFFF;border:1.5px solid var(--line-strong);border-radius:6px;padding:8px 6px;text-align:center}
+  .dev-tile .gu{font-size:10px;color:var(--ink-faint);font-weight:700}
+  .dev-tile .nm{font-size:12.5px;font-weight:900;color:#111827;margin:1px 0}
+  .dev-tile .pr{font-family:var(--font-num);font-size:18px;line-height:1.15;color:#111827}
+  .dev-tile .dl{font-size:10px;font-weight:800;margin-top:2px}
+  .dev-tile .dl.dn{color:#1D4ED8}
+  .dev-tile .dl.up{color:#C22026}
+  .dev-tile .dl.eq{color:#6B7280}
+  .dev-tbl{width:100%;border-collapse:collapse;background:#FFFFFF;border:1.5px solid var(--line-strong);border-radius:6px;overflow:hidden;font-size:11.5px;margin:10px 0}
+  .dev-tbl th{background:#15181B;color:#FFFDF6;font-weight:800;padding:8px 7px;text-align:left;font-size:11px;white-space:nowrap}
+  .dev-tbl td{padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45;word-break:keep-all}
+  .dev-tbl tr:last-child td{border-bottom:0}
+  .st-pill{display:inline-block;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+  .st-pill.g{background:#DDF1E5;color:#0A6B45}
+  .st-pill.a{background:#FEF3C7;color:#92400E}
+  .st-pill.r{background:#FEE2E2;color:#991B1B}
+  .st-pill.b{background:#E7EFF9;color:#123C7A}
+  .insight-box{
+    background:#FFFBEB;border:1.5px solid #F59E0B;border-left:5px solid #111827;
+    border-radius:6px;padding:11px 13px;margin:10px 0 4px;font-size:12.5px;line-height:1.58;
+  }
+  .insight-box .ih{font-weight:900;color:#111827;margin-bottom:5px;font-size:12.5px}
+  .insight-box ul{margin:0;padding-left:16px}
+  .insight-box li{margin-bottom:4px;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -1363,6 +1407,165 @@
     </div>
     <p class="gloss"><b>낙찰가율</b> = <i>감정가의 몇 %에 낙찰됐나</i>. <b>100% 아래</b>면 감정가보다 싸게, <b>위</b>면 비싸게 팔린 경매입니다. <b>유찰</b>은 입찰자가 없어 다음 기일로 넘어간 것.</p>
     <div id="auctionBox"></div>
+  </section>
+
+  <!-- ============ 9. 재건축·재개발 정비사업 시트 (2027-01-02 추가) ============ -->
+  <section class="sec" id="redev">
+    <div class="sec-h">
+      <span class="dev-no">9</span>
+      <h2>재건축·재개발 정비사업</h2>
+      <span class="note">🏗️ 서울 신통기획 · 소요기간 · 실거주 면제 호가 (2027.01.02)</span>
+    </div>
+    <p class="gloss"><b>핵심 질문</b> = <i>"발표만 보고 들어가도 되나, 몇 년이나 묶이나?"</i> 실거주 의무 없는 재개발 호가와 실제 입주까지 걸린 평균 기간, 2027년 핵심 일정을 <b>예상 결과 + 인사이트</b>까지 한 장에 묶었습니다.</p>
+
+    <div class="dev-grid3">
+      <div class="dev-col">
+        <div class="dev-col-h g"><span>접도 충족 유력 · 우선 체크</span><span>6곳</span></div>
+        <div class="dev-col-b">
+          <div class="it"><b>중곡 B4·B5·C3·C4</b> · 노후도 68~82%, 능동로 25m 접도</div>
+          <div class="it"><b>사당동419</b> · 노후도 60.5%, 남부순환로 40m</div>
+          <div class="it"><b>서초동1546</b> · 노후도 77.9%, 반포대로 40m</div>
+        </div>
+      </div>
+      <div class="dev-col">
+        <div class="dev-col-h a"><span>판정 보류 · 추가 대조 필수</span><span>4곳</span></div>
+        <div class="dev-col-b">
+          <div class="it"><b>천호한강2</b> · 올림픽로/천중로 시설폭 20m</div>
+          <div class="it"><b>신대방1동</b> · 대림로 20m (TOPIS 보조간선)</div>
+          <div class="it"><b>삼전동1·3</b> · 탄천동로 시설폭 10~12m 대조</div>
+        </div>
+      </div>
+      <div class="dev-col">
+        <div class="dev-col-h r"><span>미충족 우세 · 지연 주의</span><span>6곳</span></div>
+        <div class="dev-col-b">
+          <div class="it"><b>삼성동30-1</b> · 선릉로 25~30m 계획도로</div>
+          <div class="it"><b>도선동390 · 삼전동2</b> · 이면도로/협소폭</div>
+          <div class="it"><b>석촌고분1·2 · 원효로2가2</b> · 간선 미확인</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="gloss" style="margin-top:8px"><b>실거주 필요 없는 재개발 주요 매물 호가</b> (2026.12.26 조회 · 12.19 대비 · 실거래가 아닌 최저 호가 기준)</p>
+    <div class="dev-mini-grid">
+      <div class="dev-tile"><div class="gu">용산구</div><div class="nm">한남5</div><div class="pr">30억</div><div class="dl dn">▼3억</div></div>
+      <div class="dev-tile"><div class="gu">서초구</div><div class="nm">방배15</div><div class="pr">29억</div><div class="dl eq">동일</div></div>
+      <div class="dev-tile"><div class="gu">송파구</div><div class="nm">마천3</div><div class="pr">10억</div><div class="dl up">▲0.5억</div></div>
+      <div class="dev-tile"><div class="gu">동대문구</div><div class="nm">전농8</div><div class="pr">9억</div><div class="dl dn">▼0.8억</div></div>
+      <div class="dev-tile"><div class="gu">관악구</div><div class="nm">봉천14</div><div class="pr">8.5억</div><div class="dl dn">▼0.5억</div></div>
+      <div class="dev-tile"><div class="gu">송파구</div><div class="nm">마천1</div><div class="pr">7.7억</div><div class="dl eq">동일</div></div>
+      <div class="dev-tile"><div class="gu">성북구</div><div class="nm">장위14</div><div class="pr">5.9억</div><div class="dl up">▲0.4억</div></div>
+      <div class="dev-tile"><div class="gu">관악구</div><div class="nm">신림1</div><div class="pr">3.6억</div><div class="dl eq">동일·무허가</div></div>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table class="dev-tbl" aria-label="정비사업 핵심 구역 일정과 예상 결과">
+        <thead>
+          <tr><th>구역 · 사업</th><th>규모</th><th>현재 단계 · 다음 일정</th><th>예상 결과</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>태릉CC 공공주택지구</b><br><span style="color:#6B7280;font-size:10px">노원 공릉·구리 갈매</span></td>
+            <td>6,800호<br><span style="color:#6B7280;font-size:10px">(LH 계획 6,315호)</span></td>
+            <td><span class="st-pill g">유산평가 완료</span><br><b>2027.2 지구지정</b> → 2028 상반기 지구계획</td>
+            <td><b>2029.9 착공</b>(공공분양 1,029호 착공 2030년). <b>2027년엔 청약 없음.</b> 최고 15층·용적률 175% 이하 저밀도.</td>
+          </tr>
+          <tr>
+            <td><b>잠실주공5 · 올림픽선수촌 · 장미1·2·3</b><br><span style="color:#6B7280;font-size:10px">송파구 신통기획</span></td>
+            <td>20,712세대<br><span style="color:#6B7280;font-size:10px">(6,411+9,218+5,083)</span></td>
+            <td><span class="st-pill b">통합심의·고시</span><br>잠실5 통합심의 / 장미 정비계획고시</td>
+            <td>중장기 송파 대단지 공급 파이프라인. 이주·착공 시점까지 최소 5~8년, <b>단기 전세난 압력</b> 변수.</td>
+          </tr>
+          <tr>
+            <td><b>이문·휘경뉴타운 6구역</b><br><span style="color:#6B7280;font-size:10px">동대문구 실측 기준</span></td>
+            <td>입주 5곳 실측<br><span style="color:#6B7280;font-size:10px">이문4 철거 중</span></td>
+            <td><span class="st-pill a">기간 벤치마크</span><br>조합설립→입주 실제 소요</td>
+            <td>최단 <b>9년 6개월</b>(휘경1) ~ 최장 <b>16년 11개월</b>(이문3). <b>평균 13년 11개월</b> 소요가 현실 기준.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="ih">💡 정비사업 예상 결과 & 지금 얻을 인사이트</div>
+      <ul>
+        <li><b>'발표=단기 입주' 착각 금지</b>: 재개발 평균 <b>13년 11개월</b>, 태릉CC도 <b>2027년엔 청약 미실시(2029.9 착공)</b>. '예정' 뉴스만 보고 현금을 묶으면 기회비용이 큼.</li>
+        <li><b>접도·노후도 미충족 = 탈락 리스크</b>: 초기 구역(민도복 16곳 중 유력 6·미충족 6)은 <b>법정 요건 대조 전 매수 금지</b>.</li>
+        <li><b>실거주 면제 호가 하락 구간 활용법</b>: 한남5(▼3억)·전농8(▼0.8억)·봉천14(▼0.5억)처럼 조정 나온 곳은 호가만 보지 말고 <b>예상 추가분담금 + 공사비 상승분</b>을 합친 '입주까지 총 현금'으로 비교.</li>
+      </ul>
+    </div>
+    <p class="auc-src">출처: 서울시 정비사업 정보몽땅(cleanup.seoul.go.kr, 2026-07 기준) · 국토부 2026-12-30 브리핑/연합뉴스 · LH 내집어디 · 재개발닷컴/@Asset_1page(2026-12-26·27 호가·소요기간 표, 실거래 아님) · 참고용 기록, 투자 권유 아님.</p>
+  </section>
+
+  <!-- ============ 10. 서울시 도시개발·철도·지하철·고속버스 계획 (2027-01-02 추가) ============ -->
+  <section class="sec" id="urbantransit">
+    <div class="sec-h">
+      <span class="dev-no">10</span>
+      <h2>서울시 도시개발 · 철도·교통계획</h2>
+      <span class="note">🚇 GTX · 경전철 · 트램 · 고속버스터미널 (2027.01.02)</span>
+    </div>
+    <p class="gloss"><b>핵심 질문</b> = <i>"우리 동네 새 역·터미널, 진짜 언제 열리고 뭐가 달라지나?"</i> 공식 공정률과 <b>지연 이력 → 예상 결과 → 실전 인사이트</b>를 한 표로 정리했습니다.</p>
+
+    <div style="overflow-x:auto">
+      <table class="dev-tbl" aria-label="서울시 주요 철도 및 도시개발 계획표">
+        <thead>
+          <tr><th>노선 · 사업</th><th>공정률 · 상태</th><th>당초 → 현재 목표</th><th>예상 결과 (완공·지연 시)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>위례선 트램</b><br><span style="color:#6B7280;font-size:10px">마천~복정·남위례 5.4km</span></td>
+            <td><span class="st-pill g">97% · 막바지</span><br>차량 반입 완료</td>
+            <td>2025.9 → 2026.12<br>→ <b>2027 상반기 일정 발표</b></td>
+            <td>2027.3 안전진단 통과 후 개통. <b>송파·위례 5호선·8호선 직결</b>, 당장 가장 가까운 실제 교통 변화.</td>
+          </tr>
+          <tr>
+            <td><b>GTX-A 서울역~수서</b><br><span style="color:#6B7280;font-size:10px">삼성역 무정차·정차</span></td>
+            <td><span class="st-pill g">98~99.9%</span><br>기둥 80본 보강</td>
+            <td>2026.6 무정차 →<br><b>2027 상반기(5~6월) 목표</b></td>
+            <td>운정~동탄 직결은 2027 상반기 가능. 단 <b>삼성역 정차(완전 개통)는 2028.10 이후 지연 불가피</b>.</td>
+          </tr>
+          <tr>
+            <td><b>동서울터미널 현대화</b><br><span style="color:#6B7280;font-size:10px">구의동 · 고속버스 지하화</span></td>
+            <td><span class="st-pill b">인허가·임시이전</span><br>신세계PFV 39층</td>
+            <td>2027 상반기 테크노마트<br>임시정류소 → <b>2031 준공</b></td>
+            <td><b>고속·광역버스 지하화 + 스타필드·별마당 + 한강 보행데크</b>. 공사 중 강변역 일대 교통 불편은 감수 필요.</td>
+          </tr>
+          <tr>
+            <td><b>동북선 경전철</b><br><span style="color:#6B7280;font-size:10px">왕십리~상계 13.4km</span></td>
+            <td><span class="st-pill a">81.3% · 지연</span><br>민원·자재 수급</td>
+            <td>2026.7 → 2027.11<br>→ <b>2028.8 준공 목표</b></td>
+            <td>2년+ 지연. 준공 시 노원·강북→왕십리 환승 시간 단축(지연 시 시공단 지체상금 부과 협의).</td>
+          </tr>
+          <tr>
+            <td><b>신안산선 1단계</b><br><span style="color:#6B7280;font-size:10px">여의도~안산·광명</span></td>
+            <td><span class="st-pill r">74.7% · 사고복구</span><br>광명 5-2공구 68.9%</td>
+            <td>2025.4 → 2026.12<br>→ <b>2028 말 예상</b></td>
+            <td>붕괴 사고 복구·전동차 납기(2028.12) 때문에 <b>2030년 이후 추가 지연 우려</b> 상존.</td>
+          </tr>
+          <tr>
+            <td><b>GTX-C</b><br><span style="color:#6B7280;font-size:10px">덕정~수원</span></td>
+            <td><span class="st-pill a">본공사 착수</span><br>사업비 +3,188억</td>
+            <td>2028 말 →<br><b>2031 하반기 목표</b></td>
+            <td>공사비 갈등으로 3년 밀림. 개통 기대감의 <b>선반영 구간(이자 부담 기간)</b>이 길어짐.</td>
+          </tr>
+          <tr>
+            <td><b>위례신사선 · 서부선</b><br><span style="color:#6B7280;font-size:10px">서울 경전철 신규</span></td>
+            <td><span class="st-pill r">착공 전 · 미정</span><br>재정전환·재공고</td>
+            <td>당초 2028~29 →<br><b>개통 연도 미정</b></td>
+            <td>위례신사선은 신속예타 통과 후 기본계획 중, 서부선은 민자 재공고. <b>실제 착공 전까진 개통 시점 예측 불가</b>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="ih">💡 도시개발·교통계획 예상 결과 & 실전 인사이트</div>
+      <ul>
+        <li><b>서울 철도의 공식 규칙 = '당초 목표 + 1~3년'</b>: 동북선(+2년 1개월)·위례선(+1년 6개월+)·GTX-C(+3년)·신안산선(+3년 8개월+) 전부 밀렸음. <b>공정률 80% 미만 노선은 보수적으로 +2년</b> 잡고 자금 계획 수립.</li>
+        <li><b>2027년 진짜 체감되는 수혜 2곳</b>: ① <b>위례선 트램(97%)</b> — 송파·위례 생활권 직결 ② <b>GTX-A 서울역~수서 무정차(98~99%)</b> — 단 삼성역 정차 지연으로 '삼성역 직결 프리미엄'은 아직 이른 단계.</li>
+        <li><b>고속버스·광역교통 거점 변화</b>: <b>동서울터미널(2027 임시이전→2031 준공)</b>은 단기엔 공사 혼잡, 장기엔 스타필드+강변북로 직결램프+한강 보행데크로 동부권 랜드마크 재편.</li>
+      </ul>
+    </div>
+    <p class="auc-src">출처: 국토교통부(2026-12-21 GTX-A 발표)·서울시 도시철도국·서울시 보도자료(2026-10-28 위례선·동서울터미널 현대화)·데일리안(2026-11-05)·뉴스핌·비즈워치(2026-09) · 투자 권유 아님.</p>
   </section>
 
   <!-- ============ 9. CTA / SOURCES ============ -->
